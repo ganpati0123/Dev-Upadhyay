@@ -1602,22 +1602,6 @@ export default function App() {
           </Canvas>
         </CanvasErrorBoundary>
 
-        {loaderVisible && <LoadingScreen fading={loaderFading} />}
-        <Navbar activeSection={activeNav} onNav={navigateTo} />
-        <FillerBar progress={fillerProgress} label={activeSection} />
-        <HomePanel
-          visible={atHome && !activeSection}
-          onEnter={() => navigateTo('schedule')}
-          time={time}
-        />
-        <ScrollIndicator visible={true} />
-        {ready && (
-          <SectionPanel
-            section={activeSection}
-            visible={!!activeSection}
-            scrollsLeft={scrollsLeft}
-          />
-        )}
       </div>
     </>
   )
