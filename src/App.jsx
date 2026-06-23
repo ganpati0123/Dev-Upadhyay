@@ -628,49 +628,120 @@ function HomePanel({ visible, onEnter, time }) {
 
 // ─── Scroll-to-move indicator ────────────────────────────────────────────────
 function ScrollIndicator({ visible }) {
-  const chevron = (opacity, flip) => (
-    <div style={{
-      width:'12px', height:'12px',
-      borderRight:`2px solid rgba(0,245,255,${opacity})`,
-      borderBottom:`2px solid rgba(0,245,255,${opacity})`,
-      transform: flip ? 'rotate(225deg)' : 'rotate(45deg)',
-    }}/>
-  )
   return (
     <div style={{
-      position:'fixed', bottom:'28px', left:'50%',
+      position:'fixed', bottom:'32px', left:'50%',
       transform:'translateX(-50%)',
       zIndex:150, pointerEvents:'none',
-      display:'flex', flexDirection:'column', alignItems:'center', gap:'5px',
+      display:'flex', flexDirection:'column', alignItems:'center', gap:'0px',
       opacity: visible ? 1 : 0,
-      transition:'opacity 0.5s ease',
+      transition:'opacity 0.6s ease',
     }}>
-      {/* up arrows */}
-      <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'-2px',animation:'arrowUp 1.5s ease-in-out infinite'}}>
-        {chevron(0.3, true)}
-        {chevron(0.6, true)}
+
+      {/* Cascading up chevrons */}
+      {[0,1,2].map(i => (
+        <div key={i} style={{
+          width:'14px', height:'14px',
+          borderRight: `1.8px solid rgba(0,245,255,${0.2 + i*0.25})`,
+          borderTop: `1.8px solid rgba(0,245,255,${0.2 + i*0.25})`,
+          transform:'rotate(-45deg)',
+          marginBottom:'-4px',
+          animation:`siChevronUp 1.8s ease-in-out infinite`,
+          animationDelay:`${i * 0.18}s`,
+          filter:`drop-shadow(0 0 ${3+i*2}px rgba(0,245,255,${0.3+i*0.2}))`,
+        }}/>
+      ))}
+
+      {/* Outer pulsing halo ring */}
+      <div style={{
+        position:'relative', width:'80px', height:'80px',
+        display:'flex', alignItems:'center', justifyContent:'center',
+        margin:'6px 0',
+      }}>
+        {/* Rotating orbit ring */}
+        <div style={{
+          position:'absolute', width:'76px', height:'76px', borderRadius:'50%',
+          border:'1px solid transparent',
+          borderTop:'1.5px solid rgba(0,245,255,0.8)',
+          borderRight:'1.5px solid rgba(255,0,128,0.5)',
+          animation:'siOrbit 2.4s linear infinite',
+          filter:'drop-shadow(0 0 6px rgba(0,245,255,0.6))',
+        }}/>
+        {/* Counter-rotating orbit ring */}
+        <div style={{
+          position:'absolute', width:'64px', height:'64px', borderRadius:'50%',
+          border:'1px solid transparent',
+          borderBottom:'1px solid rgba(0,245,255,0.4)',
+          borderLeft:'1px solid rgba(255,0,128,0.3)',
+          animation:'siOrbitReverse 3.2s linear infinite',
+        }}/>
+        {/* Pulsing glow backdrop */}
+        <div style={{
+          position:'absolute', width:'50px', height:'50px', borderRadius:'50%',
+          background:'radial-gradient(circle, rgba(0,245,255,0.08) 0%, transparent 70%)',
+          animation:'siPulseGlow 2s ease-in-out infinite',
+        }}/>
+
+        {/* MOUSE ICON SVG — ultra detailed */}
+        <svg width='28' height='44' viewBox='0 0 28 44' fill='none' style={{position:'relative',zIndex:2,filter:'drop-shadow(0 0 8px rgba(0,245,255,0.7)) drop-shadow(0 0 20px rgba(0,245,255,0.3))'}}>
+          {/* Outer body glow layer */}
+          <rect x='2' y='2' width='24' height='36' rx='12' stroke='rgba(0,245,255,0.15)' strokeWidth='4'/>
+          {/* Main body */}
+          <rect x='2' y='2' width='24' height='36' rx='12' stroke='url(#mouseGrad)' strokeWidth='1.8'/>
+          {/* Inner fill subtle */}
+          <rect x='3.5' y='3.5' width='21' height='33' rx='10.5' fill='rgba(0,245,255,0.03)'/>
+          {/* Center divider line */}
+          <line x1='14' y1='2' x2='14' y2='14' stroke='rgba(0,245,255,0.25)' strokeWidth='1'/>
+          {/* Scroll wheel */}
+          <rect x='11' y='7' width='6' height='10' rx='3' fill='url(#wheelGrad)' style={{animation:'siWheelDrop 1.6s ease-in-out infinite'}}/>
+          {/* Bottom indicator dot */}
+          <circle cx='14' cy='33' r='2' fill='rgba(0,245,255,0.3)' style={{animation:'siDotBlink 2s ease-in-out infinite'}}/>
+          {/* Scan line sweep */}
+          <rect x='3.5' y='20' width='21' height='1.5' rx='0.75' fill='rgba(0,245,255,0.15)' style={{animation:'siScan 2.2s ease-in-out infinite'}}/>
+          <defs>
+            <linearGradient id='mouseGrad' x1='0' y1='0' x2='28' y2='44' gradientUnits='userSpaceOnUse'>
+              <stop offset='0%' stopColor='#00f5ff' stopOpacity='0.9'/>
+              <stop offset='50%' stopColor='#ff0080' stopOpacity='0.6'/>
+              <stop offset='100%' stopColor='#00f5ff' stopOpacity='0.9'/>
+            </linearGradient>
+            <linearGradient id='wheelGrad' x1='0' y1='0' x2='0' y2='10' gradientUnits='userSpaceOnUse'>
+              <stop offset='0%' stopColor='#ffffff' stopOpacity='0.95'/>
+              <stop offset='100%' stopColor='#00f5ff' stopOpacity='0.7'/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        {/* 4 corner spark dots */}
+        {[
+          {top:'4px', left:'4px', delay:'0s'},
+          {top:'4px', right:'4px', delay:'0.5s'},
+          {bottom:'4px', left:'4px', delay:'1s'},
+          {bottom:'4px', right:'4px', delay:'1.5s'},
+        ].map((s,i) => (
+          <div key={i} style={{
+            position:'absolute', width:'4px', height:'4px', borderRadius:'50%',
+            background:'#00f5ff',
+            boxShadow:'0 0 6px #00f5ff, 0 0 12px rgba(0,245,255,0.8)',
+            animation:'siSparkBlink 2s ease-in-out infinite',
+            animationDelay:s.delay,
+            ...s,
+          }}/>
+        ))}
       </div>
 
-      {/* mouse icon */}
-      <svg width='20' height='32' viewBox='0 0 20 32' fill='none' style={{margin:'2px 0'}}>
-        <rect x='1' y='1' width='18' height='26' rx='9' stroke='rgba(0,245,255,0.55)' strokeWidth='1.5'/>
-        <rect x='8' y='5' width='4' height='7' rx='2' fill='rgba(0,245,255,0.8)'
-          style={{animation:'scrollWheel 1.5s ease-in-out infinite'}}/>
-      </svg>
-
-      {/* label */}
-      <span style={{
-        color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
-        fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.2em', fontWeight:600,
-        textShadow:'0 0 10px rgba(0,245,255,0.4)',
-        whiteSpace:'nowrap',
-      }}></span>
-
-      {/* down arrows */}
-      <div style={{display:'flex',flexDirection:'column',alignItems:'center',animation:'arrowDown 1.5s ease-in-out infinite'}}>
-        {chevron(0.6, false)}
-        {chevron(0.3, false)}
-      </div>
+      {/* Cascading down chevrons */}
+      {[2,1,0].map(i => (
+        <div key={i} style={{
+          width:'14px', height:'14px',
+          borderRight: `1.8px solid rgba(0,245,255,${0.2 + i*0.25})`,
+          borderBottom: `1.8px solid rgba(0,245,255,${0.2 + i*0.25})`,
+          transform:'rotate(45deg)',
+          marginTop:'-4px',
+          animation:`siChevronDown 1.8s ease-in-out infinite`,
+          animationDelay:`${(2-i) * 0.18}s`,
+          filter:`drop-shadow(0 0 ${3+i*2}px rgba(0,245,255,${0.3+i*0.2}))`,
+        }}/>
+      ))}
     </div>
   )
 }
@@ -1563,6 +1634,46 @@ export default function App() {
         @keyframes arrowUp {
           0%,100% { transform: translateY(0); opacity: 0.5 }
           50% { transform: translateY(-5px); opacity: 1 }
+        }
+        @keyframes siOrbit {
+          from { transform: rotate(0deg) }
+          to   { transform: rotate(360deg) }
+        }
+        @keyframes siOrbitReverse {
+          from { transform: rotate(0deg) }
+          to   { transform: rotate(-360deg) }
+        }
+        @keyframes siPulseGlow {
+          0%,100% { transform: scale(1); opacity: 0.6 }
+          50%     { transform: scale(1.4); opacity: 1 }
+        }
+        @keyframes siWheelDrop {
+          0%   { transform: translateY(0px); opacity: 1 }
+          60%  { transform: translateY(8px); opacity: 0 }
+          61%  { transform: translateY(0px); opacity: 0 }
+          100% { transform: translateY(0px); opacity: 1 }
+        }
+        @keyframes siDotBlink {
+          0%,100% { opacity: 0.3; transform: scale(1) }
+          50%     { opacity: 1;   transform: scale(1.5) }
+        }
+        @keyframes siScan {
+          0%   { transform: translateY(-18px); opacity: 0 }
+          20%  { opacity: 0.6 }
+          80%  { opacity: 0.6 }
+          100% { transform: translateY(18px); opacity: 0 }
+        }
+        @keyframes siSparkBlink {
+          0%,100% { opacity: 0.2; transform: scale(0.6) }
+          50%     { opacity: 1;   transform: scale(1.2) }
+        }
+        @keyframes siChevronUp {
+          0%,100% { transform: rotate(-45deg) translateY(0px); opacity: 0.3 }
+          50%     { transform: rotate(-45deg) translateY(-5px); opacity: 1 }
+        }
+        @keyframes siChevronDown {
+          0%,100% { transform: rotate(45deg) translateY(0px); opacity: 0.3 }
+          50%     { transform: rotate(45deg) translateY(5px); opacity: 1 }
         }
         @keyframes revealUp {
           from { opacity: 0; transform: translateY(14px) }
