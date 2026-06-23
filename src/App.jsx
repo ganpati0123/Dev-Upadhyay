@@ -104,41 +104,9 @@ function catmullRomYaw(t,wps){
   return y1+m1*f+(-3*d12+2*m1+m2)*t2+(2*d12-m1-m2)*t3
 }
 
-// ─── Switch to 2D Button (small, below Enter Games) ─────────────────────────
+// ─── Switch to 2D Button (disabled) ─────────────────────────────────────────
 function Switch2DBar() {
-  return (
-    <div
-      onClick={() => { window.top.location.href = 'https://www.rivierafest.online/' }}
-      style={{
-        position:'fixed', top:'60px', right:'24px',
-        zIndex:99999,
-        display:'flex', alignItems:'center', gap:'6px',
-        padding:'7px 18px',
-        background:'transparent',
-        border:'1px solid rgba(0,245,255,0.6)',
-        borderRadius:'3px',
-        cursor:'pointer',
-        transition:'all 0.2s ease',
-        backdropFilter:'blur(8px)',
-      }}
-      onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,245,255,0.12)';e.currentTarget.style.borderColor='rgba(0,245,255,0.9)'}}
-      onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(0,245,255,0.55)'}}
-    >
-      <svg width='10' height='10' viewBox='0 0 10 10' fill='none'>
-        <rect x='0.5' y='0.5' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-        <rect x='6' y='0.5' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-        <rect x='0.5' y='6' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-        <rect x='6' y='6' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-      </svg>
-      <span style={{
-        fontFamily:"'Rajdhani',sans-serif",
-        fontSize:'0.72rem', fontWeight:700,
-        letterSpacing:'0.1em', color:'#00f5ff',
-        textTransform:'uppercase',
-        whiteSpace:'nowrap',
-      }}></span>
-    </div>
-  )
+  return null
 }
 
 // ─── Loading Screen ─────────────────────────────────────────────────────────
@@ -165,24 +133,6 @@ function LoadingScreen({ fading }) {
       transition: fading ? 'opacity 0.9s ease' : 'none',
       pointerEvents: fading ? 'none' : 'auto',
     }}>
-      {/* Scan line effect */}
-      <div style={{
-        position:'absolute', inset:0, pointerEvents:'none',
-        background:'repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,0.015) 2px,rgba(0,245,255,0.015) 4px)',
-      }}/>
-      {/* Corner decorations */}
-      <div style={{position:'absolute',top:'24px',left:'24px',width:'40px',height:'40px',
-        borderTop:'2px solid rgba(0,245,255,0.6)',borderLeft:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
-      <div style={{position:'absolute',top:'24px',right:'24px',width:'40px',height:'40px',
-        borderTop:'2px solid rgba(0,245,255,0.6)',borderRight:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
-      <div style={{position:'absolute',bottom:'24px',left:'24px',width:'40px',height:'40px',
-        borderBottom:'2px solid rgba(0,245,255,0.6)',borderLeft:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
-      <div style={{position:'absolute',bottom:'24px',right:'24px',width:'40px',height:'40px',
-        borderBottom:'2px solid rgba(0,245,255,0.6)',borderRight:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
 
       {/* Logo / title */}
       <div style={{
@@ -211,22 +161,6 @@ function LoadingScreen({ fading }) {
         letterSpacing:'0.3em', marginBottom:'48px',
       }}></div>
 
-      {/* Progress bar */}
-      <div style={{width:'clamp(220px,40vw,380px)', marginBottom:'12px'}}>
-        <div style={{
-          height:'2px', background:'rgba(0,245,255,0.1)',
-          borderRadius:'2px', overflow:'hidden',
-          position:'relative',
-        }}>
-          <div style={{
-            position:'absolute', top:0, left:0, height:'100%',
-            width:`${progress}%`,
-            background:'linear-gradient(90deg,#00f5ff,#ff0080)',
-            boxShadow:'0 0 12px rgba(0,245,255,0.8)',
-            transition:'width 0.3s ease',
-          }}/>
-        </div>
-      </div>
 
       <div style={{
         color:'rgba(0,245,255,0.5)', fontSize:'0.5rem',
