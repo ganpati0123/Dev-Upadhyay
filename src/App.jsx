@@ -442,7 +442,6 @@ function Navbar({ activeSection, onNav }) {
       </div>
     )}
   </>
-    </>
   )
 }
 
