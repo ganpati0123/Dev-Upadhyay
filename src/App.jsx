@@ -32,7 +32,7 @@ const ROAD_YAWS = [
 ]
 
 // Nav sections → waypoint index
-const NAV_WP = { home:0, schedule:1, activities:2, sponsors:3, gallery:4, contact:7 }
+const NAV_WP = { home:0, schedule:1, activities:2, sponsors:3, gallery:4, contact:11 }
 
 // Section panels shown at these waypoint indices
 const SECTION_AT = {
@@ -42,7 +42,7 @@ const SECTION_AT = {
   4: 'gallery',
   5: 'gallery2',
   6: 'gallery3',
-  7: 'contact',
+  11: 'contact',
 }
 
 // How many scrolls to fill before advancing
@@ -104,41 +104,9 @@ function catmullRomYaw(t,wps){
   return y1+m1*f+(-3*d12+2*m1+m2)*t2+(2*d12-m1-m2)*t3
 }
 
-// ─── Switch to 2D Button (small, below Enter Games) ─────────────────────────
+// ─── Switch to 2D Button (disabled) ─────────────────────────────────────────
 function Switch2DBar() {
-  return (
-    <div
-      onClick={() => { window.top.location.href = 'https://www.rivierafest.online/' }}
-      style={{
-        position:'fixed', top:'52px', right:'24px',
-        zIndex:99999,
-        display:'flex', alignItems:'center', gap:'6px',
-        padding:'7px 18px',
-        background:'transparent',
-        border:'1px solid rgba(0,245,255,0.6)',
-        borderRadius:'3px',
-        cursor:'pointer',
-        transition:'all 0.2s ease',
-        backdropFilter:'blur(8px)',
-      }}
-      onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,245,255,0.12)';e.currentTarget.style.borderColor='rgba(0,245,255,0.9)'}}
-      onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(0,245,255,0.55)'}}
-    >
-      <svg width='10' height='10' viewBox='0 0 10 10' fill='none'>
-        <rect x='0.5' y='0.5' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-        <rect x='6' y='0.5' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-        <rect x='0.5' y='6' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-        <rect x='6' y='6' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
-      </svg>
-      <span style={{
-        fontFamily:"'Rajdhani',sans-serif",
-        fontSize:'0.72rem', fontWeight:700,
-        letterSpacing:'0.1em', color:'#00f5ff',
-        textTransform:'uppercase',
-        whiteSpace:'nowrap',
-      }}>SWITCH TO 2D</span>
-    </div>
-  )
+  return null
 }
 
 // ─── Loading Screen ─────────────────────────────────────────────────────────
@@ -165,38 +133,20 @@ function LoadingScreen({ fading }) {
       transition: fading ? 'opacity 0.9s ease' : 'none',
       pointerEvents: fading ? 'none' : 'auto',
     }}>
-      {/* Scan line effect */}
-      <div style={{
-        position:'absolute', inset:0, pointerEvents:'none',
-        background:'repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,0.015) 2px,rgba(0,245,255,0.015) 4px)',
-      }}/>
-      {/* Corner decorations */}
-      <div style={{position:'absolute',top:'24px',left:'24px',width:'40px',height:'40px',
-        borderTop:'2px solid rgba(0,245,255,0.6)',borderLeft:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
-      <div style={{position:'absolute',top:'24px',right:'24px',width:'40px',height:'40px',
-        borderTop:'2px solid rgba(0,245,255,0.6)',borderRight:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
-      <div style={{position:'absolute',bottom:'24px',left:'24px',width:'40px',height:'40px',
-        borderBottom:'2px solid rgba(0,245,255,0.6)',borderLeft:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
-      <div style={{position:'absolute',bottom:'24px',right:'24px',width:'40px',height:'40px',
-        borderBottom:'2px solid rgba(0,245,255,0.6)',borderRight:'2px solid rgba(0,245,255,0.6)',
-        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
 
       {/* Logo / title */}
       <div style={{
         color:'rgba(0,245,255,0.5)', fontSize:'0.6rem',
         letterSpacing:'0.4em', marginBottom:'16px',
         animation:'blinkDot 1.5s ease-in-out infinite',
-      }}>◉ SYSTEM BOOT</div>
+      }}></div>
 
       <div style={{
         fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
         color:'#ffffff', letterSpacing:'0.08em',
         textShadow:'0 0 40px rgba(255,255,255,0.15)',
         lineHeight:1,
-      }}>RIVIERA</div>
+      }}></div>
       <div style={{
         fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
         letterSpacing:'0.08em', lineHeight:1,
@@ -204,34 +154,18 @@ function LoadingScreen({ fading }) {
         WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
         filter:'drop-shadow(0 0 18px #ff008077)',
         marginBottom:'8px',
-      }}>FEST 2026</div>
+      }}></div>
 
       <div style={{
         color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
         letterSpacing:'0.3em', marginBottom:'48px',
-      }}>ENTERING THE DIGITAL ARENA</div>
+      }}></div>
 
-      {/* Progress bar */}
-      <div style={{width:'clamp(220px,40vw,380px)', marginBottom:'12px'}}>
-        <div style={{
-          height:'2px', background:'rgba(0,245,255,0.1)',
-          borderRadius:'2px', overflow:'hidden',
-          position:'relative',
-        }}>
-          <div style={{
-            position:'absolute', top:0, left:0, height:'100%',
-            width:`${progress}%`,
-            background:'linear-gradient(90deg,#00f5ff,#ff0080)',
-            boxShadow:'0 0 12px rgba(0,245,255,0.8)',
-            transition:'width 0.3s ease',
-          }}/>
-        </div>
-      </div>
 
       <div style={{
         color:'rgba(0,245,255,0.5)', fontSize:'0.5rem',
         letterSpacing:'0.2em',
-      }}>LOADING ENVIRONMENT{dots}</div>
+      }}></div>
     </div>
   )
 }
@@ -302,10 +236,16 @@ function Scene({ sharedRefs, onReady }) {
       const diff=sharedRefs.targetT.current-sharedRefs.pathT.current
       sharedRefs.pathT.current+=diff*Math.min(1,2.2*dt)
       sharedRefs.vel.current=0
+      const destWpIdx=Math.round(sharedRefs.targetT.current)
+      if(destWpIdx>=0 && destWpIdx<ROAD_YAWS.length){
+        sharedRefs.yaw.current=lerpAngle(sharedRefs.yaw.current,ROAD_YAWS[destWpIdx],Math.min(1,3.5*dt))
+      }
       if(Math.abs(diff)<0.0005){
         sharedRefs.pathT.current=sharedRefs.targetT.current
         sharedRefs.targetT.current=-1
         sharedRefs.autoYaw.current=false
+        if(destWpIdx>=0 && destWpIdx<ROAD_YAWS.length)
+          sharedRefs.yaw.current=ROAD_YAWS[destWpIdx]
       }
     } else {
       sharedRefs.pathT.current+=sharedRefs.vel.current
@@ -315,9 +255,17 @@ function Scene({ sharedRefs, onReady }) {
       if(Math.abs(sharedRefs.vel.current)<0.000006)sharedRefs.vel.current=0
     }
     camera.position.copy(catmullRomPoint(sharedRefs.pathT.current,wps.current))
-    if(sharedRefs.autoYaw.current){
-      const py=catmullRomYaw(sharedRefs.pathT.current,wps.current)
+    const tNow=sharedRefs.pathT.current
+    const roundedWp=Math.round(tNow)
+    const nearWp=Math.abs(tNow-roundedWp)<0.3 && roundedWp>=0 && roundedWp<ROAD_YAWS.length
+    const moving=Math.abs(sharedRefs.vel.current)>0.0003 || sharedRefs.targetT.current>=0
+    if(sharedRefs.autoYaw.current && moving){
+      const py=catmullRomYaw(tNow,wps.current)
       sharedRefs.yaw.current=lerpAngle(sharedRefs.yaw.current,py,Math.min(1,3*dt))
+    }
+    if(nearWp && !moving){
+      const targetYaw=ROAD_YAWS[roundedWp]
+      sharedRefs.yaw.current=lerpAngle(sharedRefs.yaw.current,targetYaw,Math.min(1,5*dt))
     }
     const cp=Math.max(-Math.PI*.44,Math.min(Math.PI*.44,sharedRefs.pitch.current))
     camera.rotation.order='YXZ'
@@ -353,7 +301,7 @@ function NeonCorners({ color='#00f5ff', size=28, thick=3 }) {
 
 // ─── Riviera Navbar ─────────────────────────────────────────────────────────
 function Navbar({ activeSection, onNav }) {
-  const links = ['Home','Schedule','Activities','Sponsors','Gallery','Contact']
+  const links = ['','','','','','']
   const [menuOpen, setMenuOpen] = useState(false)
   const w = useWindowWidth()
   const isMobile = w <= 500
@@ -384,17 +332,18 @@ function Navbar({ activeSection, onNav }) {
             fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.22em',
             textTransform:'uppercase',
             textShadow:'0 0 12px rgba(200,30,30,0.4)',
-          }}>RIVIERA</span>
+          }}></span>
         </div>
 
         {/* Desktop links */}
         {!isMobile && (
           <div style={{display:'flex', alignItems:'center', gap:'2px'}}>
-            {links.map(link => {
-              const key = link.toLowerCase()
+            {links.map((link, idx) => {
+              const navKeys = ['home','schedule','activities','sponsors','gallery','contact']
+              const key = navKeys[idx]
               const isActive = activeSection === key
               return (
-                <button key={link} onClick={() => handleNav(key)} style={{
+                <button key={idx} onClick={() => handleNav(key)} style={{
                   background:'none',
                   border: isActive ? '1px solid rgba(220,50,50,0.55)' : '1px solid transparent',
                   borderRadius:'3px', cursor:'pointer', padding:'5px 16px',
@@ -426,34 +375,12 @@ function Navbar({ activeSection, onNav }) {
           onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(200,40,40,0.6)'}}
           onClick={() => onNav('schedule')}
         >
-          ENTER GAMES
+          
           <svg width='9' height='9' viewBox='0 0 10 10' fill='none'>
             <path d='M2 8L8 2M8 2H3M8 2V7' stroke='rgba(255,255,255,0.7)' strokeWidth='1.4' strokeLinecap='round'/>
           </svg>
         </button>
 
-        <a href='https://www.rivierafest.online/' target='_blank' rel='noopener noreferrer'
-          style={{
-            background:'transparent',
-            border:'1px solid rgba(0,200,220,0.5)',
-            borderRadius:'3px', padding:'5px 18px',
-            color:'rgba(0,220,255,0.85)', fontSize:'0.65rem',
-            fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.1em', fontWeight:600,
-            cursor:'pointer',
-            display:'flex', alignItems:'center', justifyContent:'center', gap:'5px',
-            transition:'all 0.2s ease',
-            textDecoration:'none',
-            whiteSpace:'nowrap',
-          }}
-          onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,200,220,0.12)';e.currentTarget.style.borderColor='rgba(0,220,255,0.9)'}}
-          onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(0,200,220,0.5)'}}
-        >
-          <svg width='8' height='8' viewBox='0 0 10 10' fill='none'>
-            <rect x='1' y='1' width='8' height='8' rx='1' stroke='rgba(0,220,255,0.7)' strokeWidth='1.3'/>
-            <path d='M3 5h4M5 3l2 2-2 2' stroke='rgba(0,220,255,0.7)' strokeWidth='1.2' strokeLinecap='round'/>
-          </svg>
-          SWITCH TO 2D
-        </a>
       </div>
 
       {/* Mobile hamburger */}
@@ -515,6 +442,7 @@ function Navbar({ activeSection, onNav }) {
       </div>
     )}
   </>
+    </>
   )
 }
 
@@ -526,7 +454,7 @@ function CountdownBox({ time, isMobile }) {
       border:'1.5px solid rgba(0,245,255,0.35)',
       borderRadius:'10px',
       background:'linear-gradient(160deg,rgba(0,10,20,0.9),rgba(0,20,30,0.85))',
-      padding: isMobile ? '10px 12px' : '18px 22px',
+      padding: isMobile ? '6px 8px' : '18px 22px',
       backdropFilter:'blur(8px)',
       position:'relative',
       boxShadow:'0 0 30px rgba(0,245,255,0.1), inset 0 0 30px rgba(0,0,0,0.5)',
@@ -538,37 +466,36 @@ function CountdownBox({ time, isMobile }) {
         display:'flex', alignItems:'center', justifyContent:'space-between',
         marginBottom:'4px',
       }}>
-        <span style={{color:'rgba(0,245,255,0.6)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.2em'}}>◉ SYSTEM INTERFACE</span>
+        <span style={{color:'rgba(0,245,255,0.6)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.2em'}}></span>
         <span style={{color:'#00ff88',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em',
-          textShadow:'0 0 8px #00ff88', animation:'blinkDot 1.2s ease-in-out infinite'}}>◈ ACTIVE</span>
+          textShadow:'0 0 8px #00ff88', animation:'blinkDot 1.2s ease-in-out infinite'}}></span>
       </div>
       <div style={{height:'1px',background:'rgba(0,245,255,0.15)',margin: isMobile ? '5px 0 8px' : '8px 0 14px'}}/>
       <div style={{textAlign:'center',marginBottom: isMobile ? '4px' : '8px'}}>
         <span style={{
-          color:'#ffee00', fontSize: isMobile ? '1.6rem' : '2.6rem', fontWeight:900,
+          color:'#ffee00', fontSize: isMobile ? '1rem' : '2.6rem', fontWeight:900,
           fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
           textShadow:'0 0 24px rgba(255,238,0,0.7)',
         }}>
-          {pad(time.d)}:{pad(time.h)}:{pad(time.m)}
         </span>
       </div>
       <div style={{display:'flex',justifyContent:'center',gap: isMobile ? '20px' : '38px',marginBottom: isMobile ? '8px' : '14px'}}>
-        {['DAYS','HOURS','MINUTES'].map((l,i)=>(
+        {['','',''].map((l,i)=>(
           <span key={i} style={{color:'rgba(255,255,255,0.45)',fontSize:'0.45rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{l}</span>
         ))}
       </div>
       <div style={{display:'flex',justifyContent:'space-between',marginTop:'4px'}}>
         <div>
-          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}>EVENT DATE</div>
-          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}>18 - 20 MAY</div>
+          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}></div>
+          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}></div>
         </div>
         <div style={{textAlign:'right'}}>
-          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}>LOCATION</div>
-          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}>HIT HALDIA</div>
+          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}></div>
+          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}></div>
         </div>
       </div>
       <div style={{display:'flex',gap:'8px',marginTop:'12px'}}>
-        {['ENTRY OPEN','PROTOCOL READY'].map((t,i)=>(
+        {['',''].map((t,i)=>(
           <div key={i} style={{
             flex:1, textAlign:'center',
             border:`1px solid ${i===0?'rgba(0,245,255,0.4)':'rgba(255,0,128,0.4)'}`,
@@ -589,69 +516,72 @@ function HomePanel({ visible, onEnter, time }) {
 
   if (isMobile) return (
     <div style={{
-      position:'fixed', inset:0, zIndex:100,
+      position:'fixed', bottom:0, left:0, right:0, zIndex:100,
       pointerEvents: visible ? 'auto' : 'none',
       transition:'opacity 0.6s ease',
       opacity: visible ? 1 : 0,
-      display:'flex', flexDirection:'column', justifyContent:'flex-end',
-      padding:'62px 18px 24px',
-      background: visible ? 'linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.82) 60%)' : 'transparent',
+      display:'flex', flexDirection:'column',
+      padding:'12px 10px env(safe-area-inset-bottom, 10px)',
+      background:'linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.88) 25%)',
+      transform:'translateZ(0)',
+      WebkitTransform:'translateZ(0)',
+      willChange:'transform',
     }}>
       <div style={{
-        color:'rgba(0,245,255,0.6)', fontSize:'0.48rem',
-        fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em',
-        marginBottom:'8px', textAlign:'center',
-      }}>◉ PROTOCOL INITIATED</div>
+        color:'rgba(0,245,255,0.6)', fontSize:'0.38rem',
+        fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.22em',
+        marginBottom:'5px', textAlign:'center',
+      }}></div>
 
       <div style={{
         fontFamily:"'Orbitron',sans-serif", fontWeight:900,
-        fontSize:'2.2rem', lineHeight:1.0, color:'#ffffff',
+        fontSize:'0.85rem', lineHeight:1.0, color:'#ffffff',
         letterSpacing:'0.04em', textAlign:'center',
         textShadow:'0 0 30px rgba(255,255,255,0.2)',
         animation:'titleFlicker 6s ease-in-out infinite',
-      }}>RIVIERA FEST</div>
+      }}></div>
 
       <div style={{
         fontFamily:"'Orbitron',sans-serif", fontWeight:900,
-        fontSize:'1.9rem', lineHeight:1.0, textAlign:'center',
+        fontSize:'0.75rem', lineHeight:1.0, textAlign:'center',
         background:'linear-gradient(90deg,#ff0080,#ff6600)',
         WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
         filter:'drop-shadow(0 0 16px #ff008088)',
-        marginBottom:'10px',
-      }}>2026</div>
+        marginBottom:'6px',
+      }}></div>
 
       <div style={{
-        color:'rgba(0,245,255,0.8)', fontSize:'0.55rem',
+        color:'rgba(0,245,255,0.8)', fontSize:'0.42rem',
         fontFamily:"'Orbitron',sans-serif", fontWeight:700,
-        letterSpacing:'0.22em', marginBottom:'14px', textAlign:'center',
-      }}>ENTER THE DIGITAL ARENA</div>
+        letterSpacing:'0.18em', marginBottom:'8px', textAlign:'center',
+      }}></div>
 
       <CountdownBox time={time} isMobile={true}/>
 
-      <div style={{display:'flex',gap:'10px',marginTop:'14px'}}>
+      <div style={{display:'flex',gap:'8px',marginTop:'8px'}}>
         <button onClick={onEnter} style={{
           flex:1,
           background:'linear-gradient(135deg,#ff0080,#cc0066)',
-          border:'none', borderRadius:'6px', padding:'11px 0',
-          color:'#fff', fontSize:'0.62rem',
-          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:700,
+          border:'none', borderRadius:'6px', padding:'5px 0',
+          color:'#fff', fontSize:'0.42rem',
+          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700,
           cursor:'pointer', boxShadow:'0 0 20px rgba(255,0,128,0.4)',
-        }}>⚡ ENTER GAMES</button>
+        }}></button>
         <button style={{
           flex:1,
           background:'transparent', border:'1.5px solid rgba(0,245,255,0.4)',
-          borderRadius:'6px', padding:'11px 0',
-          color:'rgba(0,245,255,0.85)', fontSize:'0.62rem',
-          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em',
+          borderRadius:'6px', padding:'5px 0',
+          color:'rgba(0,245,255,0.85)', fontSize:'0.42rem',
+          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
           cursor:'pointer',
-        }}>◈ PROTOCOL</button>
+        }}></button>
       </div>
 
-      <div style={{display:'flex',justifyContent:'center',gap:'24px',marginTop:'14px'}}>
-        {[['3','DAYS'],['50+','EVENTS'],['10K+','PLAYERS']].map(([val,lbl],i)=>(
+      <div style={{display:'flex',justifyContent:'center',gap:'18px',marginTop:'8px'}}>
+        {[['',''],['',''],['','']].map(([val,lbl],i)=>(
           <div key={i} style={{textAlign:'center'}}>
-            <div style={{color:'#fff',fontSize:'1.1rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif"}}>{val}</div>
-            <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.45rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}>{lbl}</div>
+            <div style={{color:'#fff',fontSize:'0.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif"}}>{val}</div>
+            <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.3rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{lbl}</div>
           </div>
         ))}
       </div>
@@ -660,13 +590,16 @@ function HomePanel({ visible, onEnter, time }) {
 
   return (
     <div style={{
-      position:'fixed', inset:0, zIndex:100,
+      position:'fixed', bottom:0, left:0, right:0, zIndex:100,
       pointerEvents: visible ? 'auto' : 'none',
       transition:'opacity 0.6s ease',
       opacity: visible ? 1 : 0,
-      display:'flex', alignItems:'center',
-      padding:'30px 60px 40px',
-      background: visible ? 'linear-gradient(90deg,rgba(0,0,0,0.72) 45%,rgba(0,0,0,0.2) 100%)' : 'transparent',
+      display:'flex', alignItems:'flex-end',
+      padding:'20px 40px 32px',
+      background: visible ? 'linear-gradient(0deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.4) 70%,transparent 100%)' : 'transparent',
+      transform:'translateZ(0)',
+      WebkitTransform:'translateZ(0)',
+      willChange:'transform',
     }}>
       <div style={{flex:1, maxWidth:'520px'}}>
         <div style={{
@@ -675,7 +608,7 @@ function HomePanel({ visible, onEnter, time }) {
           marginBottom:'14px', display:'flex', alignItems:'center', gap:'10px',
         }}>
           <span style={{display:'inline-block',width:'40px',height:'1px',background:'rgba(0,245,255,0.5)'}}/>
-          PROTOCOL INITIATED
+          
           <span style={{display:'inline-block',width:'40px',height:'1px',background:'rgba(0,245,255,0.5)'}}/>
         </div>
 
@@ -685,7 +618,7 @@ function HomePanel({ visible, onEnter, time }) {
           lineHeight:1.0, color:'#ffffff', letterSpacing:'0.04em',
           textShadow:'0 0 40px rgba(255,255,255,0.2)', marginBottom:'2px',
           animation:'titleFlicker 6s ease-in-out infinite',
-        }}>RIVIERA<br/>FEST</div>
+        }}></div>
 
         <div style={{
           fontFamily:"'Orbitron',sans-serif", fontWeight:900,
@@ -694,22 +627,19 @@ function HomePanel({ visible, onEnter, time }) {
           WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
           letterSpacing:'0.04em', marginBottom:'18px',
           filter:'drop-shadow(0 0 20px #ff008088)',
-        }}>2026</div>
+        }}></div>
 
         <div style={{
           color:'rgba(0,245,255,0.9)', fontSize:'0.85rem',
           fontFamily:"'Orbitron',sans-serif", fontWeight:700,
           letterSpacing:'0.26em', marginBottom:'20px',
           textShadow:'0 0 16px #00f5ff66',
-        }}>ENTER THE DIGITAL ARENA</div>
+        }}></div>
 
         <p style={{
           color:'rgba(255,255,255,0.6)', fontSize:'0.9rem', lineHeight:1.75,
           maxWidth:'420px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif",
         }}>
-          The arena awaits. A convergence of technology, innovation,
-          and relentless competition — where only the extraordinary survive.
-          Three days. One protocol. No mercy.
         </p>
 
         <div style={{display:'flex',gap:'14px',flexWrap:'wrap',marginBottom:'40px'}}>
@@ -724,7 +654,7 @@ function HomePanel({ visible, onEnter, time }) {
             onMouseEnter={e=>{e.currentTarget.style.boxShadow='0 0 48px rgba(255,0,128,0.7)'}}
             onMouseLeave={e=>{e.currentTarget.style.boxShadow='0 0 28px rgba(255,0,128,0.45)'}}
           >
-            ENTER THE GAMES <span style={{fontSize:'1rem'}}>→</span>
+            <span style={{fontSize:'1rem'}}></span>
           </button>
           <button style={{
             background:'transparent', border:'1.5px solid rgba(0,245,255,0.45)',
@@ -735,11 +665,11 @@ function HomePanel({ visible, onEnter, time }) {
           }}
             onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.9)';e.currentTarget.style.color='#00f5ff'}}
             onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.45)';e.currentTarget.style.color='rgba(0,245,255,0.85)'}}
-          >◈ VIEW PROTOCOL</button>
+          ></button>
         </div>
 
         <div style={{display:'flex',gap:'32px'}}>
-          {[['3','DAYS'],['50+','EVENTS'],['10K+','PLAYERS']].map(([val,lbl],i)=>(
+          {[['',''],['',''],['','']].map(([val,lbl],i)=>(
             <div key={i}>
               <div style={{color:'#ffffff',fontSize:'1.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif",textShadow:'0 0 20px rgba(255,255,255,0.3)'}}>{val}</div>
               <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.18em'}}>{lbl}</div>
@@ -756,49 +686,226 @@ function HomePanel({ visible, onEnter, time }) {
 }
 
 // ─── Scroll-to-move indicator ────────────────────────────────────────────────
-function ScrollIndicator({ visible }) {
-  const chevron = (opacity, flip) => (
-    <div style={{
-      width:'12px', height:'12px',
-      borderRight:`2px solid rgba(0,245,255,${opacity})`,
-      borderBottom:`2px solid rgba(0,245,255,${opacity})`,
-      transform: flip ? 'rotate(225deg)' : 'rotate(45deg)',
-    }}/>
-  )
+function ScrollIndicator({ visible, sharedRefs }) {
+  const [hoverTop, setHoverTop] = useState(false)
+  const [hoverBot, setHoverBot] = useState(false)
+  const [ripple,   setRipple]   = useState(null) // 'top' | 'bot' | null
+  const [wheelDir, setWheelDir] = useState(0)    // 1=fwd, -1=bck, 0=idle
+
+  const navigate = (dir) => {
+    if (!sharedRefs) return
+    sharedRefs.vel.current += dir * 0.0018
+    sharedRefs.targetT.current = -1
+    sharedRefs.autoYaw.current = true
+    setWheelDir(dir)
+    setTimeout(() => setWheelDir(0), 600)
+  }
+
+  const handleClick = (dir) => {
+    navigate(dir)
+    setRipple(dir === 1 ? 'top' : 'bot')
+    setTimeout(() => setRipple(null), 500)
+  }
+
+  const cyan  = (a) => `rgba(0,245,255,${a})`
+  const pink  = (a) => `rgba(255,0,128,${a})`
+
   return (
     <div style={{
       position:'fixed', bottom:'28px', left:'50%',
       transform:'translateX(-50%)',
-      zIndex:150, pointerEvents:'none',
-      display:'flex', flexDirection:'column', alignItems:'center', gap:'5px',
+      zIndex:150,
+      display:'flex', flexDirection:'column', alignItems:'center', gap:'0px',
       opacity: visible ? 1 : 0,
-      transition:'opacity 0.5s ease',
+      transition:'opacity 0.6s ease',
     }}>
-      {/* up arrows */}
-      <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'-2px',animation:'arrowUp 1.5s ease-in-out infinite'}}>
-        {chevron(0.3, true)}
-        {chevron(0.6, true)}
+
+      {/* ── UP chevrons — click = forward ── */}
+      <div
+        onClick={() => handleClick(1)}
+        onMouseEnter={() => setHoverTop(true)}
+        onMouseLeave={() => setHoverTop(false)}
+        style={{
+          display:'flex', flexDirection:'column', alignItems:'center', gap:'1px',
+          cursor:'pointer', padding:'6px 14px',
+          position:'relative',
+        }}
+      >
+        {[0,1,2].map(i => (
+          <div key={i} style={{
+            width: hoverTop ? '17px' : '13px',
+            height: hoverTop ? '17px' : '13px',
+            borderRight: `${hoverTop?2.2:1.6}px solid ${cyan(hoverTop ? 0.95 : 0.2 + i*0.25)}`,
+            borderTop:   `${hoverTop?2.2:1.6}px solid ${cyan(hoverTop ? 0.95 : 0.2 + i*0.25)}`,
+            transform:'rotate(-45deg)',
+            marginBottom:'-5px',
+            animation:'siChevronUp 1.8s ease-in-out infinite',
+            animationDelay:`${i * 0.15}s`,
+            filter:`drop-shadow(0 0 ${hoverTop ? 8 : 3+i*2}px ${cyan(hoverTop ? 0.9 : 0.3+i*0.2)})`,
+            transition:'all 0.2s ease',
+          }}/>
+        ))}
+        {/* hover label */}
+        {hoverTop && (
+          <div style={{
+            position:'absolute', top:'-18px',
+            fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif",
+            letterSpacing:'0.2em', color:cyan(0.85),
+            textShadow:`0 0 8px ${cyan(0.6)}`,
+            whiteSpace:'nowrap', pointerEvents:'none',
+            animation:'siReveal 0.2s ease forwards',
+          }}>FORWARD</div>
+        )}
+        {/* click ripple */}
+        {ripple==='top' && (
+          <div style={{
+            position:'absolute', inset:0, borderRadius:'50%',
+            border:`1.5px solid ${cyan(0.9)}`,
+            animation:'siRipple 0.5s ease-out forwards',
+            pointerEvents:'none',
+          }}/>
+        )}
       </div>
 
-      {/* mouse icon */}
-      <svg width='20' height='32' viewBox='0 0 20 32' fill='none' style={{margin:'2px 0'}}>
-        <rect x='1' y='1' width='18' height='26' rx='9' stroke='rgba(0,245,255,0.55)' strokeWidth='1.5'/>
-        <rect x='8' y='5' width='4' height='7' rx='2' fill='rgba(0,245,255,0.8)'
-          style={{animation:'scrollWheel 1.5s ease-in-out infinite'}}/>
-      </svg>
+      {/* ── ORBIT + MOUSE core ── */}
+      <div style={{
+        position:'relative', width:'88px', height:'88px',
+        display:'flex', alignItems:'center', justifyContent:'center',
+        margin:'2px 0',
+        pointerEvents:'none',
+      }}>
+        {/* Outer orbit ring cyan */}
+        <div style={{
+          position:'absolute', width:'84px', height:'84px', borderRadius:'50%',
+          border:'1px solid transparent',
+          borderTop:`1.8px solid ${cyan(0.85)}`,
+          borderRight:`1.8px solid ${pink(0.55)}`,
+          animation:'siOrbit 2.4s linear infinite',
+          filter:`drop-shadow(0 0 6px ${cyan(0.5)})`,
+        }}/>
+        {/* Inner counter-orbit pink */}
+        <div style={{
+          position:'absolute', width:'68px', height:'68px', borderRadius:'50%',
+          border:'1px solid transparent',
+          borderBottom:`1.2px solid ${cyan(0.45)}`,
+          borderLeft:`1.2px solid ${pink(0.35)}`,
+          animation:'siOrbitReverse 3.2s linear infinite',
+        }}/>
+        {/* Pulsing radial glow */}
+        <div style={{
+          position:'absolute', width:'54px', height:'54px', borderRadius:'50%',
+          background:`radial-gradient(circle, ${cyan(0.1)} 0%, transparent 70%)`,
+          animation:'siPulseGlow 2s ease-in-out infinite',
+        }}/>
 
-      {/* label */}
-      <span style={{
-        color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
-        fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.2em', fontWeight:600,
-        textShadow:'0 0 10px rgba(0,245,255,0.4)',
-        whiteSpace:'nowrap',
-      }}>SCROLL TO MOVE</span>
+        {/* MOUSE SVG */}
+        <svg width='30' height='46' viewBox='0 0 30 46' fill='none' style={{
+          position:'relative', zIndex:2,
+          filter:`drop-shadow(0 0 8px ${cyan(0.75)}) drop-shadow(0 0 22px ${cyan(0.3)})`,
+        }}>
+          {/* Glow halo body */}
+          <rect x='2' y='2' width='26' height='38' rx='13' stroke={cyan(0.12)} strokeWidth='5'/>
+          {/* Main body gradient border */}
+          <rect x='2' y='2' width='26' height='38' rx='13' stroke='url(#siMG)' strokeWidth='1.8'/>
+          {/* Body fill */}
+          <rect x='3.5' y='3.5' width='23' height='35' rx='11.5' fill={cyan(0.04)}/>
+          {/* Divider line top */}
+          <line x1='15' y1='2' x2='15' y2='16' stroke={cyan(0.28)} strokeWidth='1'/>
+          {/* Scroll wheel — animates based on wheelDir */}
+          <rect x='12' y='7' width='6' height='11' rx='3' fill='url(#siWG)'
+            style={{
+              animation: wheelDir===1 ? 'siWheelFwd 0.5s ease forwards'
+                       : wheelDir===-1 ? 'siWheelBck 0.5s ease forwards'
+                       : 'siWheelDrop 1.6s ease-in-out infinite',
+            }}
+          />
+          {/* Left click zone highlight (top half) */}
+          <rect x='3.5' y='3.5' width='10.5' height='17' rx='9' fill={hoverTop ? cyan(0.12) : 'transparent'}
+            style={{transition:'fill 0.2s'}}/>
+          {/* Right click zone highlight (bottom half - reversed for back) */}
+          <rect x='3.5' y='21' width='23' height='17' rx='9' fill={hoverBot ? pink(0.1) : 'transparent'}
+            style={{transition:'fill 0.2s'}}/>
+          {/* Bottom indicator pulse dot */}
+          <circle cx='15' cy='35' r='2.2' fill={cyan(0.35)} style={{animation:'siDotBlink 2s ease-in-out infinite'}}/>
+          {/* Scan line */}
+          <rect x='3.5' y='22' width='23' height='1.5' rx='0.75' fill={cyan(0.15)}
+            style={{animation:'siScan 2.2s ease-in-out infinite'}}/>
+          <defs>
+            <linearGradient id='siMG' x1='0' y1='0' x2='30' y2='46' gradientUnits='userSpaceOnUse'>
+              <stop offset='0%'   stopColor='#00f5ff' stopOpacity='0.95'/>
+              <stop offset='50%'  stopColor='#ff0080' stopOpacity='0.65'/>
+              <stop offset='100%' stopColor='#00f5ff' stopOpacity='0.95'/>
+            </linearGradient>
+            <linearGradient id='siWG' x1='0' y1='0' x2='0' y2='11' gradientUnits='userSpaceOnUse'>
+              <stop offset='0%'   stopColor='#ffffff' stopOpacity='0.98'/>
+              <stop offset='100%' stopColor='#00f5ff' stopOpacity='0.7'/>
+            </linearGradient>
+          </defs>
+        </svg>
 
-      {/* down arrows */}
-      <div style={{display:'flex',flexDirection:'column',alignItems:'center',animation:'arrowDown 1.5s ease-in-out infinite'}}>
-        {chevron(0.6, false)}
-        {chevron(0.3, false)}
+        {/* 4 corner spark dots */}
+        {[
+          {top:'6px',    left:'6px',    delay:'0s'},
+          {top:'6px',    right:'6px',   delay:'0.5s'},
+          {bottom:'6px', left:'6px',    delay:'1s'},
+          {bottom:'6px', right:'6px',   delay:'1.5s'},
+        ].map((s,i) => (
+          <div key={i} style={{
+            position:'absolute', width:'4px', height:'4px', borderRadius:'50%',
+            background:'#00f5ff',
+            boxShadow:`0 0 6px ${cyan(1)}, 0 0 14px ${cyan(0.8)}`,
+            animation:'siSparkBlink 2s ease-in-out infinite',
+            animationDelay:s.delay,
+            ...s,
+          }}/>
+        ))}
+      </div>
+
+      {/* ── DOWN chevrons — click = backward ── */}
+      <div
+        onClick={() => handleClick(-1)}
+        onMouseEnter={() => setHoverBot(true)}
+        onMouseLeave={() => setHoverBot(false)}
+        style={{
+          display:'flex', flexDirection:'column', alignItems:'center', gap:'1px',
+          cursor:'pointer', padding:'6px 14px',
+          position:'relative',
+        }}
+      >
+        {[2,1,0].map(i => (
+          <div key={i} style={{
+            width: hoverBot ? '17px' : '13px',
+            height: hoverBot ? '17px' : '13px',
+            borderRight:  `${hoverBot?2.2:1.6}px solid ${hoverBot ? pink(0.9) : cyan(0.2 + i*0.25)}`,
+            borderBottom: `${hoverBot?2.2:1.6}px solid ${hoverBot ? pink(0.9) : cyan(0.2 + i*0.25)}`,
+            transform:'rotate(45deg)',
+            marginTop:'-5px',
+            animation:'siChevronDown 1.8s ease-in-out infinite',
+            animationDelay:`${(2-i) * 0.15}s`,
+            filter:`drop-shadow(0 0 ${hoverBot ? 8 : 3+i*2}px ${hoverBot ? pink(0.8) : cyan(0.3+i*0.2)})`,
+            transition:'all 0.2s ease',
+          }}/>
+        ))}
+        {/* hover label */}
+        {hoverBot && (
+          <div style={{
+            position:'absolute', bottom:'-18px',
+            fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif",
+            letterSpacing:'0.2em', color:pink(0.85),
+            textShadow:`0 0 8px ${pink(0.6)}`,
+            whiteSpace:'nowrap', pointerEvents:'none',
+            animation:'siReveal 0.2s ease forwards',
+          }}>BACK</div>
+        )}
+        {/* click ripple */}
+        {ripple==='bot' && (
+          <div style={{
+            position:'absolute', inset:0, borderRadius:'50%',
+            border:`1.5px solid ${pink(0.9)}`,
+            animation:'siRipple 0.5s ease-out forwards',
+            pointerEvents:'none',
+          }}/>
+        )}
       </div>
     </div>
   )
@@ -878,12 +985,12 @@ function SectionPanel({ section, visible, scrollsLeft }) {
       position:'fixed', inset:0, zIndex:100,
       display:'flex', alignItems:'center', justifyContent:'center',
       pointerEvents: closing ? 'none' : 'auto',
-      padding: isMobile ? '58px 8px 8px' : '64px 40px 56px',
+      padding: isMobile ? '54px 6px 6px' : '64px 40px 56px',
       animation: closing ? 'overlayClose 0.52s ease forwards' : 'overlayOpen 0.38s ease forwards',
     }}>
       <div style={{
         width:'100%', maxWidth:'1060px',
-        maxHeight:'calc(100vh - 124px)',
+        maxHeight: isMobile ? 'calc(100vh - 70px)' : 'calc(100vh - 124px)',
         background:'linear-gradient(150deg,rgba(0,4,14,0.99) 0%,rgba(0,12,26,0.98) 55%,rgba(0,6,16,0.99) 100%)',
         borderRadius:'3px',
         border:'1.5px solid rgba(0,245,255,0.55)',
@@ -970,7 +1077,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
 
         {/* Header */}
         <div style={{
-          padding: isMobile ? '10px 16px 10px' : '16px 52px 14px', position:'relative', zIndex:5,
+          padding: isMobile ? '6px 10px 6px' : '16px 52px 14px', position:'relative', zIndex:5,
           borderBottom:'1px solid rgba(0,245,255,0.1)',
           flexShrink:0,
           display:'flex', alignItems:'flex-start', justifyContent:'space-between',
@@ -983,17 +1090,17 @@ function SectionPanel({ section, visible, scrollsLeft }) {
               marginBottom: isMobile ? '4px' : '8px', display:'flex', alignItems:'center', gap:'8px',
             }}>
               {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
-              ◈ {info.tag} ◈
+              
               {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
             </div>
             <h2 style={{
               color:'#00f5ff', margin:0,
-              fontSize: isMobile ? '1.3rem' : 'clamp(1.7rem,3.2vw,2.5rem)',
+              fontSize: isMobile ? '0.8rem' : 'clamp(1.7rem,3.2vw,2.5rem)',
               fontWeight:900,
               fontFamily:"'Orbitron',sans-serif",
               letterSpacing:'0.1em',
               animation:'titleGlitch 8s ease-in-out infinite',
-            }}>{info.title}</h2>
+            }}></h2>
           </div>
 
           {/* Scroll counter */}
@@ -1013,13 +1120,13 @@ function SectionPanel({ section, visible, scrollsLeft }) {
               fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.13em', marginLeft:'10px',
               whiteSpace:'nowrap',
             }}>
-              {scrollsLeft>0 ? `${scrollsLeft} TO ADVANCE` : 'SCROLL ›'}
+              {''}
             </span>
           </div>
         </div>
 
         {/* Scrollable content */}
-        <div style={{flex:1, minHeight:0, overflowY:'auto', padding: isMobile ? '12px 14px 20px' : '22px 52px 36px', position:'relative', zIndex:5}}>
+        <div style={{flex:1, minHeight:0, overflowY:'auto', padding: isMobile ? '6px 8px 10px' : '22px 52px 36px', position:'relative', zIndex:5}}>
           {panels[shownSection]}
         </div>
 
@@ -1043,7 +1150,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
             color:'rgba(0,245,255,0.3)', fontSize:'0.44rem',
             fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em',
             whiteSpace:'nowrap', flexShrink:0,
-          }}>◉ RIVIERA 2026</span>
+          }}></span>
         </div>
 
         {/* Bottom scan bar */}
@@ -1060,22 +1167,22 @@ function SectionPanel({ section, visible, scrollsLeft }) {
 // ─── Schedule Content ────────────────────────────────────────────────────────
 function ScheduleContent() {
   const [day, setDay] = useState(0)
-  const days = ['SECTOR 01','SECTOR 02','FINAL PHASE']
+  const days = ['','','']
   const events = [
     [
-      { time:'09:00', title:'Digital Combat', desc:'Enter the arena where strategy, skill, and survival instincts collide in a brutal gaming showdown.', num:'01', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'11:00', title:'Hidden Protocol R-I', desc:'Navigate through layers of mystery and deception — the first elimination round begins.', num:'02', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'14:00', title:'Crimson Runway', desc:'Style meets danger on the stage where fashion becomes a weapon of self-expression.', num:'03', venue:'Checkpoint 01', seats:'Sector PM' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
     ],
     [
-      { time:'10:00', title:'Opening Protocol', desc:'The games are formally declared active — the culling begins now.', num:'01', venue:'Checkpoint 02', seats:'Sector PM' },
-      { time:'11:30', title:'Synchronized Assault', desc:'Coordinated movement, relentless energy — the stage trembles under collective force.', num:'02', venue:'Checkpoint 02', seats:'Sector PM' },
-      { time:'14:00', title:'Open Domain', desc:'Raw talent, unfiltered voices — step into the arena and claim your moment.', num:'03', venue:'Checkpoint 02', seats:'Sector PM' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
     ],
     [
-      { time:'07:30', title:'Hidden Protocol — Final', desc:'The last survivors face the ultimate treasure pursuit. No second chances.', num:'01', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'14:30', title:'Digital Combat — Finals', desc:'Championship combat. The strongest players battle for the title.', num:'02', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'20:00', title:'Crimson Stage', desc:'The grand cultural showdown — where art, music, and performance ignite the final night.', num:'03', venue:'Checkpoint 01', seats:'Sector PM' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
     ],
   ]
   return (
@@ -1115,13 +1222,13 @@ function ScheduleContent() {
             }}>{ev.num}</div>
             <div style={{flex:1}}>
               <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'3px'}}>
-                <span style={{color:'rgba(0,245,255,0.5)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>ACTIVATION — {ev.time}</span>
+                <span style={{color:'rgba(0,245,255,0.5)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
               </div>
               <div style={{color:'#ffffff',fontSize:'0.95rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom:'3px',textTransform:'uppercase'}}>{ev.title}</div>
               <div style={{color:'rgba(255,255,255,0.5)',fontSize:'0.75rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.4,marginBottom:'6px'}}>{ev.desc}</div>
               <div style={{display:'flex',gap:'14px'}}>
-                <span style={{color:'rgba(0,245,255,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◉ {ev.venue}</span>
-                <span style={{color:'rgba(255,0,128,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◈ {ev.seats}</span>
+                <span style={{color:'rgba(0,245,255,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}></span>
+                <span style={{color:'rgba(255,0,128,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}></span>
               </div>
             </div>
           </div>
@@ -1133,6 +1240,8 @@ function ScheduleContent() {
 
 // ─── Activities Content ──────────────────────────────────────────────────────
 function ActivitiesContent() {
+  const pw = useWindowWidth()
+  const m = pw <= 500
   const activities = [
     {
       sector:'RECON-01', tag:'TREASURE HUNT', num:'01',
@@ -1190,13 +1299,25 @@ function ActivitiesContent() {
       <div style={{textAlign:'center',marginBottom:'24px'}}>
         <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ COMBAT DOMAINS ◈</div>
         <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Each domain is a unique trial of skill, strategy, and survival. Choose your battlefield wisely.</p>
+    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
+    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
+    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
+  ]
+  return (
+    <div>
+      <div style={{textAlign:'center',marginBottom: m ? '8px' : '22px'}}>
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize: m ? '0.42rem' : '0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom: m ? '4px' : '8px'}}></div>
+        {!m && <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>}
       </div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'16px'}}>
+      <div style={{display:'grid',gridTemplateColumns: m ? 'repeat(3,1fr)' : 'repeat(3,1fr)',gap: m ? '6px' : '16px'}}>
         {activities.map((a,i)=>(
           <div key={i} style={{
             padding:'20px 18px 18px', borderRadius:'8px',
             border:`1px solid rgba(${a.glow},0.18)`,
             background:`linear-gradient(160deg,rgba(0,8,18,0.95),rgba(0,4,12,0.85))`,
+            padding: m ? '8px 6px' : '22px 18px', borderRadius:'4px',
+            border:'1px solid rgba(0,245,255,0.15)',
+            background:'linear-gradient(160deg,rgba(0,10,20,0.8),rgba(0,5,15,0.6))',
             position:'relative', overflow:'hidden',
             animation:`revealUp 0.45s ${i*0.12}s both`,
             transition:'all 0.3s ease',
@@ -1271,6 +1392,23 @@ function ActivitiesContent() {
               onMouseEnter={e=>{e.currentTarget.style.background=`rgba(${a.glow},0.15)`;e.currentTarget.style.boxShadow=`0 0 16px rgba(${a.glow},0.25)`}}
               onMouseLeave={e=>{e.currentTarget.style.background=`rgba(${a.glow},0.06)`;e.currentTarget.style.boxShadow='none'}}
             >ACCESS DOMAIN <span style={{fontSize:'0.8rem'}}>→</span></button>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom: m ? '4px' : '12px'}}>
+              <span style={{color:'rgba(0,245,255,0.35)',fontSize: m ? '0.36rem' : '0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em'}}></span>
+              <span style={{
+                color:'#00ff88', fontSize: m ? '0.32rem' : '0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em',
+                border:'1px solid rgba(0,255,136,0.3)',borderRadius:'3px',padding: m ? '1px 3px' : '1px 5px',
+              }}></span>
+            </div>
+            <div style={{fontSize: m ? '1rem' : '1.8rem',marginBottom: m ? '4px' : '10px',filter:'drop-shadow(0 0 10px rgba(0,245,255,0.6))'}}>{a.icon}</div>
+            <div style={{color:'#ffffff',fontSize: m ? '0.6rem' : '1.1rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom: m ? '3px' : '8px',textTransform:'uppercase'}}>{a.name}</div>
+            <div style={{color:'rgba(255,255,255,0.5)',fontSize: m ? '0.5rem' : '0.8rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.4,marginBottom: m ? '6px' : '18px',flex:1}}>{a.desc}</div>
+            <button style={{
+              background:'transparent',border:'1px solid rgba(0,245,255,0.3)',
+              borderRadius:'3px',padding: m ? '3px 4px' : '6px 12px',
+              color:'rgba(0,245,255,0.7)',fontSize: m ? '0.36rem' : '0.52rem',
+              fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
+              cursor:'pointer',width:'100%',
+            }}></button>
           </div>
         ))}
       </div>
@@ -1285,12 +1423,16 @@ function SponsorsContent() {
     { tier:'TIER — ALPHA', name:'Coca-Cola', bg:'linear-gradient(135deg,#b5151c,#e61c24,#ff2832)', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', accent:'#ff5566', glow:'230,28,36' },
     { tier:'TIER — BRAVO', name:'Fanta', bg:'linear-gradient(135deg,#e05a00,#ff6b00,#ff8c2a)', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", accent:'#ffa040', glow:'255,107,0' },
     { tier:'TIER — BRAVO', name:'Pepsi', bg:'linear-gradient(135deg,#00378a,#004b93,#0062bb)', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", accent:'#4488ff', glow:'0,75,147' },
+    { tier:'', name:'', bg:'#00a651', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
+    { tier:'', name:'', bg:'#e61c24', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
+    { tier:'', name:'', bg:'#ff6b00', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
+    { tier:'', name:'', bg:'#004b93', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
   ]
   return (
     <div>
       <div style={{textAlign:'center',marginBottom:'28px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ STRATEGIC ALLIES ◈</div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Organizations powering the games from behind the line.</p>
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}></div>
+        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'16px'}}>
         {sponsors.map((sp,i)=>(
@@ -1317,6 +1459,8 @@ function SponsorsContent() {
                 <div style={{width:'6px',height:'6px',borderRadius:'50%',background:'#00ff88',boxShadow:'0 0 6px #00ff8888'}}/>
                 <span style={{color:'#00ff88',fontSize:'0.44rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>ALLIED</span>
               </div>
+              <span style={{color:'rgba(255,255,255,0.45)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}></span>
+              <span style={{color:'#00ff88',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
             </div>
 
             {/* Brand area */}
@@ -1350,6 +1494,8 @@ function SponsorsContent() {
             }}>
               <span style={{color:'rgba(255,255,255,0.35)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>{sp.name.toUpperCase()} CORP</span>
               <span style={{color:`rgba(${sp.glow},0.7)`,fontSize:'0.44rem',fontFamily:"'Orbitron',sans-serif"}}>◈ CONFIRMED</span>
+              <span style={{color:'rgba(255,255,255,0.4)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
+              <span style={{color:'rgba(255,0,128,0.6)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif"}}></span>
             </div>
           </div>
         ))}
@@ -1383,7 +1529,7 @@ function GalleryGrid({ images, subtitle }) {
   return (
     <>
       <div style={{marginBottom:'10px'}}>
-        <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.82rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.5}}>{subtitle}</p>
+        <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.82rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.5}}></p>
       </div>
       <div style={{
         display:'grid',
@@ -1419,7 +1565,7 @@ function GalleryGrid({ images, subtitle }) {
               background:'rgba(0,0,0,0.55)',border:'1px solid rgba(0,245,255,0.3)',
               borderRadius:'3px',padding:'1px 6px',
               color:'rgba(0,245,255,0.7)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",
-            }}>FILE {String(i+1).padStart(2,'0')}</div>
+            }}></div>
           </div>
         ))}
       </div>
@@ -1476,7 +1622,7 @@ function GalleryContent() {
   return (
     <GalleryGrid
       images={images}
-      subtitle="Electrifying performances and relentless energy from the main combat stage."
+      subtitle=""
     />
   )
 }
@@ -1492,7 +1638,7 @@ function Gallery2Content() {
   return (
     <GalleryGrid
       images={images}
-      subtitle="Tactical creativity, strategic gaming, and high-stakes challenges beyond the digital battlefield."
+      subtitle=""
     />
   )
 }
@@ -1508,7 +1654,7 @@ function Gallery3Content() {
   return (
     <GalleryGrid
       images={images}
-      subtitle="The crowd ignited as the bass dropped in the final arena showdown."
+      subtitle=""
     />
   )
 }
@@ -1518,12 +1664,16 @@ function ContactContent() {
   const people = [
     { name:'HARSHITA', role:'Event Coordinator', phone:'7209593922', photo:'/contact/harshita.jpg', color:'#00f5ff' },
     { name:'BIBHUTI BISHAL', role:'Technical Lead', phone:'6201371315', photo:'/contact/bibhuti.jpg', color:'#ff0080' },
+    { name:'', phone:'', photo:'/contact/harshita.jpg' },
+    { name:'', phone:'', photo:'/contact/bibhuti.jpg' },
   ]
   return (
     <div>
       <div style={{textAlign:'center',marginBottom:'28px'}}>
         <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ COMMAND UNITS ◈</div>
         <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Direct line to the commanders. Reach out for queries, registrations & collabs.</p>
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}></div>
+        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'24px',maxWidth:'600px',margin:'0 auto'}}>
         {people.map((p,i)=>(
@@ -2183,31 +2333,35 @@ export default function App() {
     if (wp === undefined) return
     sharedRefs.targetT.current = wp
     sharedRefs.autoYaw.current = false
-    const wpData = sharedRefs.wpsRef.current[wp]
-    if (wpData) {
-      sharedRefs.yaw.current = wpData.yaw
-      sharedRefs.pitch.current = -0.04
-    }
+    sharedRefs.pitch.current = -0.04
     scrollLock.current = { lockedWpIdx: -1, count: 0 }
     setScrollsLeft(SCROLL_THRESHOLD)
     setActiveNav(key)
   }, [])
 
   useEffect(() => {
-    let lastX = null, lastY = null
+    let pressed = false, lastX = 0, lastY = 0
+    const onDown = e => { pressed = true; lastX = e.clientX; lastY = e.clientY }
+    const onUp   = () => { pressed = false }
     const onMove = e => {
-      if (lastX !== null) {
-        const dx = e.clientX - lastX
-        const dy = e.clientY - lastY
-        sharedRefs.yaw.current   -= dx * 0.0016
-        sharedRefs.pitch.current -= dy * 0.0016
-        sharedRefs.pitch.current  = Math.max(-1.35, Math.min(1.35, sharedRefs.pitch.current))
-        sharedRefs.autoYaw.current = false
-      }
+      if (!pressed) return
+      if (sharedRefs.targetT.current >= 0) return
+      const dx = e.clientX - lastX
+      const dy = e.clientY - lastY
       lastX = e.clientX; lastY = e.clientY
+      sharedRefs.yaw.current   -= dx * 0.0016
+      sharedRefs.pitch.current -= dy * 0.0016
+      sharedRefs.pitch.current  = Math.max(-1.0, Math.min(1.0, sharedRefs.pitch.current))
+      sharedRefs.autoYaw.current = false
     }
+    window.addEventListener('mousedown', onDown)
+    window.addEventListener('mouseup',   onUp)
     window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
+    return () => {
+      window.removeEventListener('mousedown', onDown)
+      window.removeEventListener('mouseup',   onUp)
+      window.removeEventListener('mousemove', onMove)
+    }
   }, [])
 
   useEffect(() => {
@@ -2215,18 +2369,24 @@ export default function App() {
     const onTouchStart = e => {
       const t = e.touches[0]
       dragState.active = true; dragState.x = t.clientX; dragState.y = t.clientY
-      sharedRefs.autoYaw.current = false
     }
     const onTouchMove = e => {
       if (!dragState.active) return
       const t = e.touches[0]
       const dx = t.clientX - dragState.x, dy = t.clientY - dragState.y
       dragState.x = t.clientX; dragState.y = t.clientY
-      sharedRefs.yaw.current   -= dx * 0.0038
-      sharedRefs.pitch.current -= dy * 0.0038
-      sharedRefs.pitch.current  = Math.max(-1.35, Math.min(1.35, sharedRefs.pitch.current))
+      if (sharedRefs.targetT.current >= 0) return
+      sharedRefs.vel.current -= dy * 0.0003
+      sharedRefs.yaw.current -= dx * 0.0022
+      if (Math.abs(dy) > Math.abs(dx)) {
+        sharedRefs.autoYaw.current = true
+      } else {
+        sharedRefs.autoYaw.current = false
+      }
     }
-    const onTouchEnd = () => { dragState.active = false }
+    const onTouchEnd = () => {
+      dragState.active = false
+    }
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove',  onTouchMove,  { passive: true })
     window.addEventListener('touchend',   onTouchEnd)
@@ -2351,6 +2511,68 @@ export default function App() {
           0%,100% { transform: translateY(0); opacity: 0.5 }
           50% { transform: translateY(-5px); opacity: 1 }
         }
+        @keyframes siOrbit {
+          from { transform: rotate(0deg) }
+          to   { transform: rotate(360deg) }
+        }
+        @keyframes siOrbitReverse {
+          from { transform: rotate(0deg) }
+          to   { transform: rotate(-360deg) }
+        }
+        @keyframes siPulseGlow {
+          0%,100% { transform: scale(1); opacity: 0.6 }
+          50%     { transform: scale(1.4); opacity: 1 }
+        }
+        @keyframes siWheelDrop {
+          0%   { transform: translateY(0px); opacity: 1 }
+          60%  { transform: translateY(8px); opacity: 0 }
+          61%  { transform: translateY(0px); opacity: 0 }
+          100% { transform: translateY(0px); opacity: 1 }
+        }
+        @keyframes siDotBlink {
+          0%,100% { opacity: 0.3; transform: scale(1) }
+          50%     { opacity: 1;   transform: scale(1.5) }
+        }
+        @keyframes siScan {
+          0%   { transform: translateY(-18px); opacity: 0 }
+          20%  { opacity: 0.6 }
+          80%  { opacity: 0.6 }
+          100% { transform: translateY(18px); opacity: 0 }
+        }
+        @keyframes siSparkBlink {
+          0%,100% { opacity: 0.2; transform: scale(0.6) }
+          50%     { opacity: 1;   transform: scale(1.2) }
+        }
+        @keyframes siChevronUp {
+          0%,100% { transform: rotate(-45deg) translateY(0px); opacity: 0.3 }
+          50%     { transform: rotate(-45deg) translateY(-5px); opacity: 1 }
+        }
+        @keyframes siChevronDown {
+          0%,100% { transform: rotate(45deg) translateY(0px); opacity: 0.3 }
+          50%     { transform: rotate(45deg) translateY(5px); opacity: 1 }
+        }
+        @keyframes siRipple {
+          0%   { transform: scale(0.4); opacity: 1 }
+          100% { transform: scale(2.8); opacity: 0 }
+        }
+        @keyframes siReveal {
+          from { opacity: 0; transform: translateY(4px) }
+          to   { opacity: 1; transform: translateY(0px) }
+        }
+        @keyframes siWheelFwd {
+          0%   { transform: translateY(0px) scaleY(1); opacity: 1 }
+          40%  { transform: translateY(10px) scaleY(0.5); opacity: 0.2 }
+          41%  { transform: translateY(-4px) scaleY(1.3); opacity: 0 }
+          70%  { transform: translateY(0px) scaleY(1); opacity: 1 }
+          100% { transform: translateY(0px) scaleY(1); opacity: 1 }
+        }
+        @keyframes siWheelBck {
+          0%   { transform: translateY(0px) scaleY(1); opacity: 1 }
+          40%  { transform: translateY(-10px) scaleY(0.5); opacity: 0.2 }
+          41%  { transform: translateY(4px) scaleY(1.3); opacity: 0 }
+          70%  { transform: translateY(0px) scaleY(1); opacity: 1 }
+          100% { transform: translateY(0px) scaleY(1); opacity: 1 }
+        }
         @keyframes revealUp {
           from { opacity: 0; transform: translateY(14px) }
           to { opacity: 1; transform: translateY(0) }
@@ -2463,11 +2685,12 @@ export default function App() {
         marginLeft: termOpen ? '50vw' : 0,
         transition:'width 0.38s cubic-bezier(0.22,1,0.36,1), margin-left 0.38s cubic-bezier(0.22,1,0.36,1)',
       }}>
+      <div style={{ position:'fixed', top:0, left:0, right:0, bottom:0, overflow:'hidden', background:'#030a0f', transform:'translateZ(0)', WebkitTransform:'translateZ(0)' }}>
         <CanvasErrorBoundary>
           <Canvas
             camera={{ fov:65, near:1, far:9000000 }}
             gl={{ antialias:true }}
-            style={{ width:'100%', height:'100%', position:'absolute', inset:0 }}
+            style={{ width:'100%', height:'100%', display:'block' }}
             onCreated={({ gl }) => { gl.outputColorSpace = THREE.SRGBColorSpace }}
           >
             <color attach="background" args={['#030a12']} />
@@ -2479,25 +2702,7 @@ export default function App() {
             </Suspense>
           </Canvas>
         </CanvasErrorBoundary>
-
-        {loaderVisible && <LoadingScreen fading={loaderFading} />}
-        <Navbar activeSection={activeNav} onNav={navigateTo} />
-        <FillerBar progress={fillerProgress} label={activeSection} />
-        <HomePanel
-          visible={atHome && !activeSection}
-          onEnter={() => navigateTo('schedule')}
-          time={time}
-        />
-        {ready && (
-          <>
-            <SectionPanel
-              section={activeSection}
-              visible={!!activeSection}
-              scrollsLeft={scrollsLeft}
-            />
-            <ScrollIndicator visible={!activeSection} />
-          </>
-        )}
+        <ScrollIndicator visible={true} sharedRefs={sharedRefs} />
       </div>
     </>
   )
