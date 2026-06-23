@@ -17,7 +17,6 @@ const WP_NAMES = [
   'Object_1099',
   'Object_1033',
   'Object_1108',
-  'Bus_stop001_87',
   'Object_628',
   'Object_13',
   'Object_619',
@@ -28,7 +27,7 @@ const WP_NAMES = [
 ]
 const ROAD_YAWS = [
   -Math.PI/2, -Math.PI/2, 0, -Math.PI/2, -Math.PI/2,
-  -Math.PI/2, Math.PI, Math.PI, Math.PI/2, Math.PI/2,
+  Math.PI, Math.PI, Math.PI/2, Math.PI/2,
   0, 0, 0,
 ]
 
@@ -51,6 +50,16 @@ const SCROLL_THRESHOLD = 3
 
 // ─── Target date for countdown (change as needed) ─────────────────────────
 const EVENT_DATE = new Date('2026-05-18T00:00:00')
+
+function useWindowWidth() {
+  const [w, setW] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024)
+  useEffect(() => {
+    const h = () => setW(window.innerWidth)
+    window.addEventListener('resize', h)
+    return () => window.removeEventListener('resize', h)
+  }, [])
+  return w
+}
 
 function useCountdown() {
   const [time, setTime] = useState({ d:0, h:0, m:0, s:0 })
@@ -93,6 +102,138 @@ function catmullRomYaw(t,wps){
   const d01=lerpAngle(0,y1-y0,1),d12=lerpAngle(0,y2-y1,1),d23=lerpAngle(0,y3-y2,1)
   const m1=.5*(d01+d12),m2=.5*(d12+d23),t2=f*f,t3=t2*f
   return y1+m1*f+(-3*d12+2*m1+m2)*t2+(2*d12-m1-m2)*t3
+}
+
+// ─── Switch to 2D Button (small, below Enter Games) ─────────────────────────
+function Switch2DBar() {
+  return (
+    <div
+      onClick={() => { window.top.location.href = 'https://www.rivierafest.online/' }}
+      style={{
+        position:'fixed', top:'52px', right:'24px',
+        zIndex:99999,
+        display:'flex', alignItems:'center', gap:'6px',
+        padding:'7px 18px',
+        background:'transparent',
+        border:'1px solid rgba(0,245,255,0.6)',
+        borderRadius:'3px',
+        cursor:'pointer',
+        transition:'all 0.2s ease',
+        backdropFilter:'blur(8px)',
+      }}
+      onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,245,255,0.12)';e.currentTarget.style.borderColor='rgba(0,245,255,0.9)'}}
+      onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(0,245,255,0.55)'}}
+    >
+      <svg width='10' height='10' viewBox='0 0 10 10' fill='none'>
+        <rect x='0.5' y='0.5' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
+        <rect x='6' y='0.5' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
+        <rect x='0.5' y='6' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
+        <rect x='6' y='6' width='3.5' height='3.5' rx='0.4' stroke='#00f5ff' strokeWidth='1.1'/>
+      </svg>
+      <span style={{
+        fontFamily:"'Rajdhani',sans-serif",
+        fontSize:'0.72rem', fontWeight:700,
+        letterSpacing:'0.1em', color:'#00f5ff',
+        textTransform:'uppercase',
+        whiteSpace:'nowrap',
+      }}>SWITCH TO 2D</span>
+    </div>
+  )
+}
+
+// ─── Loading Screen ─────────────────────────────────────────────────────────
+function LoadingScreen({ fading }) {
+  const [dots, setDots] = useState('')
+  const [progress, setProgress] = useState(0)
+  useEffect(() => {
+    const dotInterval = setInterval(() => {
+      setDots(d => d.length >= 3 ? '' : d + '.')
+    }, 400)
+    const progInterval = setInterval(() => {
+      setProgress(p => p >= 95 ? 95 : p + Math.random() * 8)
+    }, 300)
+    return () => { clearInterval(dotInterval); clearInterval(progInterval) }
+  }, [])
+  return (
+    <div style={{
+      position:'fixed', inset:0, zIndex:999,
+      background:'#030a12',
+      display:'flex', flexDirection:'column',
+      alignItems:'center', justifyContent:'center',
+      fontFamily:"'Orbitron',sans-serif",
+      opacity: fading ? 0 : 1,
+      transition: fading ? 'opacity 0.9s ease' : 'none',
+      pointerEvents: fading ? 'none' : 'auto',
+    }}>
+      {/* Scan line effect */}
+      <div style={{
+        position:'absolute', inset:0, pointerEvents:'none',
+        background:'repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,0.015) 2px,rgba(0,245,255,0.015) 4px)',
+      }}/>
+      {/* Corner decorations */}
+      <div style={{position:'absolute',top:'24px',left:'24px',width:'40px',height:'40px',
+        borderTop:'2px solid rgba(0,245,255,0.6)',borderLeft:'2px solid rgba(0,245,255,0.6)',
+        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
+      <div style={{position:'absolute',top:'24px',right:'24px',width:'40px',height:'40px',
+        borderTop:'2px solid rgba(0,245,255,0.6)',borderRight:'2px solid rgba(0,245,255,0.6)',
+        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
+      <div style={{position:'absolute',bottom:'24px',left:'24px',width:'40px',height:'40px',
+        borderBottom:'2px solid rgba(0,245,255,0.6)',borderLeft:'2px solid rgba(0,245,255,0.6)',
+        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
+      <div style={{position:'absolute',bottom:'24px',right:'24px',width:'40px',height:'40px',
+        borderBottom:'2px solid rgba(0,245,255,0.6)',borderRight:'2px solid rgba(0,245,255,0.6)',
+        filter:'drop-shadow(0 0 8px #00f5ff)'}}/>
+
+      {/* Logo / title */}
+      <div style={{
+        color:'rgba(0,245,255,0.5)', fontSize:'0.6rem',
+        letterSpacing:'0.4em', marginBottom:'16px',
+        animation:'blinkDot 1.5s ease-in-out infinite',
+      }}>◉ SYSTEM BOOT</div>
+
+      <div style={{
+        fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
+        color:'#ffffff', letterSpacing:'0.08em',
+        textShadow:'0 0 40px rgba(255,255,255,0.15)',
+        lineHeight:1,
+      }}>RIVIERA</div>
+      <div style={{
+        fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
+        letterSpacing:'0.08em', lineHeight:1,
+        background:'linear-gradient(90deg,#ff0080,#ff6600)',
+        WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
+        filter:'drop-shadow(0 0 18px #ff008077)',
+        marginBottom:'8px',
+      }}>FEST 2026</div>
+
+      <div style={{
+        color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
+        letterSpacing:'0.3em', marginBottom:'48px',
+      }}>ENTERING THE DIGITAL ARENA</div>
+
+      {/* Progress bar */}
+      <div style={{width:'clamp(220px,40vw,380px)', marginBottom:'12px'}}>
+        <div style={{
+          height:'2px', background:'rgba(0,245,255,0.1)',
+          borderRadius:'2px', overflow:'hidden',
+          position:'relative',
+        }}>
+          <div style={{
+            position:'absolute', top:0, left:0, height:'100%',
+            width:`${progress}%`,
+            background:'linear-gradient(90deg,#00f5ff,#ff0080)',
+            boxShadow:'0 0 12px rgba(0,245,255,0.8)',
+            transition:'width 0.3s ease',
+          }}/>
+        </div>
+      </div>
+
+      <div style={{
+        color:'rgba(0,245,255,0.5)', fontSize:'0.5rem',
+        letterSpacing:'0.2em',
+      }}>LOADING ENVIRONMENT{dots}</div>
+    </div>
+  )
 }
 
 // ─── Scene ──────────────────────────────────────────────────────────────────
@@ -213,64 +354,62 @@ function NeonCorners({ color='#00f5ff', size=28, thick=3 }) {
 // ─── Riviera Navbar ─────────────────────────────────────────────────────────
 function Navbar({ activeSection, onNav }) {
   const links = ['Home','Schedule','Activities','Sponsors','Gallery','Contact']
+  const [menuOpen, setMenuOpen] = useState(false)
+  const w = useWindowWidth()
+  const isMobile = w <= 500
+
+  const handleNav = (key) => { onNav(key); setMenuOpen(false) }
+
   return (
-    <nav style={{
-      position:'fixed', top:0, left:0, right:0, zIndex:200,
-      display:'flex', alignItems:'center', justifyContent:'space-between',
-      padding:'0 24px',
-      height:'52px',
-      background:'rgba(8,4,4,0.92)',
-      borderBottom:'1px solid rgba(180,20,20,0.18)',
-      backdropFilter:'blur(10px)',
-    }}>
-      <div style={{
-        display:'flex', alignItems:'center', gap:'8px',
-        cursor:'pointer',
-      }} onClick={() => onNav('home')}>
+    <>
+      <nav style={{
+        position:'fixed', top:0, left:0, right:0, zIndex:200,
+        display:'flex', alignItems:'center', justifyContent:'space-between',
+        padding:'0 16px',
+        height:'52px',
+        background:'rgba(8,4,4,0.95)',
+        borderBottom:'1px solid rgba(180,20,20,0.18)',
+        backdropFilter:'blur(10px)',
+      }}>
+        {/* Logo */}
         <div style={{
-          width:'28px', height:'28px',
-          display:'flex', alignItems:'center', justifyContent:'center',
-        }}>
-          <svg width='28' height='28' viewBox='0 0 28 28' fill='none'>
+          display:'flex', alignItems:'center', gap:'8px', cursor:'pointer',
+        }} onClick={() => handleNav('home')}>
+          <svg width='24' height='24' viewBox='0 0 28 28' fill='none'>
             <polygon points='14,2 26,24 2,24' fill='none' stroke='#cc1a1a' strokeWidth='2.2'/>
             <polygon points='14,7 22,21 6,21' fill='#cc1a1a' opacity='0.3'/>
           </svg>
+          <span style={{
+            color:'#ffffff', fontSize: isMobile ? '0.9rem' : '1.05rem', fontWeight:800,
+            fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.22em',
+            textTransform:'uppercase',
+            textShadow:'0 0 12px rgba(200,30,30,0.4)',
+          }}>RIVIERA</span>
         </div>
-        <span style={{
-          color:'#ffffff', fontSize:'1.05rem', fontWeight:800,
-          fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.22em',
-          textTransform:'uppercase',
-          textShadow:'0 0 12px rgba(200,30,30,0.4)',
-        }}>RIVIERA</span>
-      </div>
 
-      <div style={{display:'flex', alignItems:'center', gap:'2px'}}>
-        {links.map(link => {
-          const key = link.toLowerCase()
-          const isActive = activeSection === key
-          return (
-            <button key={link} onClick={() => onNav(key)} style={{
-              background:'none',
-              border: isActive ? '1px solid rgba(220,50,50,0.55)' : '1px solid transparent',
-              borderRadius:'3px',
-              cursor:'pointer',
-              padding:'5px 16px',
-              color: isActive ? '#ffffff' : 'rgba(255,255,255,0.55)',
-              fontSize:'0.8rem',
-              fontFamily:"'Rajdhani',sans-serif",
-              letterSpacing:'0.06em',
-              fontWeight: isActive ? 600 : 400,
-              transition:'all 0.2s ease',
-              whiteSpace:'nowrap',
-            }}
-              onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = 'rgba(255,255,255,0.85)' }}
-              onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = 'rgba(255,255,255,0.55)' }}
-            >
-              {link}
-            </button>
-          )
-        })}
-      </div>
+        {/* Desktop links */}
+        {!isMobile && (
+          <div style={{display:'flex', alignItems:'center', gap:'2px'}}>
+            {links.map(link => {
+              const key = link.toLowerCase()
+              const isActive = activeSection === key
+              return (
+                <button key={link} onClick={() => handleNav(key)} style={{
+                  background:'none',
+                  border: isActive ? '1px solid rgba(220,50,50,0.55)' : '1px solid transparent',
+                  borderRadius:'3px', cursor:'pointer', padding:'5px 16px',
+                  color: isActive ? '#ffffff' : 'rgba(255,255,255,0.55)',
+                  fontSize:'0.8rem', fontFamily:"'Rajdhani',sans-serif",
+                  letterSpacing:'0.06em', fontWeight: isActive ? 600 : 400,
+                  transition:'all 0.2s ease', whiteSpace:'nowrap',
+                }}
+                  onMouseEnter={e => { if (!isActive) e.currentTarget.style.color='rgba(255,255,255,0.85)' }}
+                  onMouseLeave={e => { if (!isActive) e.currentTarget.style.color='rgba(255,255,255,0.55)' }}
+                >{link}</button>
+              )
+            })}
+          </div>
+        )}
 
       <div style={{display:'flex', flexDirection:'column', gap:'5px', alignItems:'stretch'}}>
         <button style={{
@@ -317,22 +456,24 @@ function Navbar({ activeSection, onNav }) {
         </a>
       </div>
     </nav>
+  </>
   )
 }
 
 // ─── Countdown Box ──────────────────────────────────────────────────────────
-function CountdownBox({ time }) {
+function CountdownBox({ time, isMobile }) {
   const pad = n => String(n).padStart(2,'0')
   return (
     <div style={{
       border:'1.5px solid rgba(0,245,255,0.35)',
       borderRadius:'10px',
       background:'linear-gradient(160deg,rgba(0,10,20,0.9),rgba(0,20,30,0.85))',
-      padding:'18px 22px',
+      padding: isMobile ? '10px 12px' : '18px 22px',
       backdropFilter:'blur(8px)',
       position:'relative',
       boxShadow:'0 0 30px rgba(0,245,255,0.1), inset 0 0 30px rgba(0,0,0,0.5)',
-      minWidth:'300px',
+      minWidth: isMobile ? 'auto' : '300px',
+      width: isMobile ? '100%' : 'auto',
     }}>
       <NeonCorners color='#00f5ff' size={16} thick={2}/>
       <div style={{
@@ -343,19 +484,19 @@ function CountdownBox({ time }) {
         <span style={{color:'#00ff88',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em',
           textShadow:'0 0 8px #00ff88', animation:'blinkDot 1.2s ease-in-out infinite'}}>◈ ACTIVE</span>
       </div>
-      <div style={{height:'1px',background:'rgba(0,245,255,0.15)',margin:'8px 0 14px'}}/>
-      <div style={{textAlign:'center',marginBottom:'8px'}}>
+      <div style={{height:'1px',background:'rgba(0,245,255,0.15)',margin: isMobile ? '5px 0 8px' : '8px 0 14px'}}/>
+      <div style={{textAlign:'center',marginBottom: isMobile ? '4px' : '8px'}}>
         <span style={{
-          color:'#ffee00', fontSize:'2.6rem', fontWeight:900,
+          color:'#ffee00', fontSize: isMobile ? '1.6rem' : '2.6rem', fontWeight:900,
           fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
           textShadow:'0 0 24px rgba(255,238,0,0.7)',
         }}>
           {pad(time.d)}:{pad(time.h)}:{pad(time.m)}
         </span>
       </div>
-      <div style={{display:'flex',justifyContent:'center',gap:'38px',marginBottom:'14px'}}>
+      <div style={{display:'flex',justifyContent:'center',gap: isMobile ? '20px' : '38px',marginBottom: isMobile ? '8px' : '14px'}}>
         {['DAYS','HOURS','MINUTES'].map((l,i)=>(
-          <span key={i} style={{color:'rgba(255,255,255,0.45)',fontSize:'0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.16em'}}>{l}</span>
+          <span key={i} style={{color:'rgba(255,255,255,0.45)',fontSize:'0.45rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{l}</span>
         ))}
       </div>
       <div style={{display:'flex',justifyContent:'space-between',marginTop:'4px'}}>
@@ -385,6 +526,80 @@ function CountdownBox({ time }) {
 
 // ─── HOME Panel (shown at waypoint 0) ───────────────────────────────────────
 function HomePanel({ visible, onEnter, time }) {
+  const w = useWindowWidth()
+  const isMobile = w <= 500
+
+  if (isMobile) return (
+    <div style={{
+      position:'fixed', inset:0, zIndex:100,
+      pointerEvents: visible ? 'auto' : 'none',
+      transition:'opacity 0.6s ease',
+      opacity: visible ? 1 : 0,
+      display:'flex', flexDirection:'column', justifyContent:'flex-end',
+      padding:'62px 18px 24px',
+      background: visible ? 'linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.82) 60%)' : 'transparent',
+    }}>
+      <div style={{
+        color:'rgba(0,245,255,0.6)', fontSize:'0.48rem',
+        fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em',
+        marginBottom:'8px', textAlign:'center',
+      }}>◉ PROTOCOL INITIATED</div>
+
+      <div style={{
+        fontFamily:"'Orbitron',sans-serif", fontWeight:900,
+        fontSize:'2.2rem', lineHeight:1.0, color:'#ffffff',
+        letterSpacing:'0.04em', textAlign:'center',
+        textShadow:'0 0 30px rgba(255,255,255,0.2)',
+        animation:'titleFlicker 6s ease-in-out infinite',
+      }}>RIVIERA FEST</div>
+
+      <div style={{
+        fontFamily:"'Orbitron',sans-serif", fontWeight:900,
+        fontSize:'1.9rem', lineHeight:1.0, textAlign:'center',
+        background:'linear-gradient(90deg,#ff0080,#ff6600)',
+        WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
+        filter:'drop-shadow(0 0 16px #ff008088)',
+        marginBottom:'10px',
+      }}>2026</div>
+
+      <div style={{
+        color:'rgba(0,245,255,0.8)', fontSize:'0.55rem',
+        fontFamily:"'Orbitron',sans-serif", fontWeight:700,
+        letterSpacing:'0.22em', marginBottom:'14px', textAlign:'center',
+      }}>ENTER THE DIGITAL ARENA</div>
+
+      <CountdownBox time={time} isMobile={true}/>
+
+      <div style={{display:'flex',gap:'10px',marginTop:'14px'}}>
+        <button onClick={onEnter} style={{
+          flex:1,
+          background:'linear-gradient(135deg,#ff0080,#cc0066)',
+          border:'none', borderRadius:'6px', padding:'11px 0',
+          color:'#fff', fontSize:'0.62rem',
+          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:700,
+          cursor:'pointer', boxShadow:'0 0 20px rgba(255,0,128,0.4)',
+        }}>⚡ ENTER GAMES</button>
+        <button style={{
+          flex:1,
+          background:'transparent', border:'1.5px solid rgba(0,245,255,0.4)',
+          borderRadius:'6px', padding:'11px 0',
+          color:'rgba(0,245,255,0.85)', fontSize:'0.62rem',
+          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em',
+          cursor:'pointer',
+        }}>◈ PROTOCOL</button>
+      </div>
+
+      <div style={{display:'flex',justifyContent:'center',gap:'24px',marginTop:'14px'}}>
+        {[['3','DAYS'],['50+','EVENTS'],['10K+','PLAYERS']].map(([val,lbl],i)=>(
+          <div key={i} style={{textAlign:'center'}}>
+            <div style={{color:'#fff',fontSize:'1.1rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif"}}>{val}</div>
+            <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.45rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}>{lbl}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+
   return (
     <div style={{
       position:'fixed', inset:0, zIndex:100,
@@ -409,23 +624,17 @@ function HomePanel({ visible, onEnter, time }) {
         <div style={{
           fontFamily:"'Orbitron',sans-serif", fontWeight:900,
           fontSize:'clamp(2.8rem,5vw,4.8rem)',
-          lineHeight:1.0,
-          color:'#ffffff',
-          letterSpacing:'0.04em',
-          textShadow:'0 0 40px rgba(255,255,255,0.2)',
-          marginBottom:'2px',
+          lineHeight:1.0, color:'#ffffff', letterSpacing:'0.04em',
+          textShadow:'0 0 40px rgba(255,255,255,0.2)', marginBottom:'2px',
           animation:'titleFlicker 6s ease-in-out infinite',
         }}>RIVIERA<br/>FEST</div>
 
         <div style={{
           fontFamily:"'Orbitron',sans-serif", fontWeight:900,
           fontSize:'clamp(2.4rem,4.5vw,4.2rem)',
-          lineHeight:1.0,
-          background:'linear-gradient(90deg,#ff0080,#ff6600)',
+          lineHeight:1.0, background:'linear-gradient(90deg,#ff0080,#ff6600)',
           WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-          letterSpacing:'0.04em',
-          textShadow:'none',
-          marginBottom:'18px',
+          letterSpacing:'0.04em', marginBottom:'18px',
           filter:'drop-shadow(0 0 20px #ff008088)',
         }}>2026</div>
 
@@ -437,10 +646,8 @@ function HomePanel({ visible, onEnter, time }) {
         }}>ENTER THE DIGITAL ARENA</div>
 
         <p style={{
-          color:'rgba(255,255,255,0.6)',
-          fontSize:'0.9rem', lineHeight:1.75,
-          maxWidth:'420px', marginBottom:'32px',
-          fontFamily:"'Rajdhani',sans-serif",
+          color:'rgba(255,255,255,0.6)', fontSize:'0.9rem', lineHeight:1.75,
+          maxWidth:'420px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif",
         }}>
           The arena awaits. A convergence of technology, innovation,
           and relentless competition — where only the extraordinary survive.
@@ -450,14 +657,11 @@ function HomePanel({ visible, onEnter, time }) {
         <div style={{display:'flex',gap:'14px',flexWrap:'wrap',marginBottom:'40px'}}>
           <button onClick={onEnter} style={{
             background:'linear-gradient(135deg,#ff0080,#cc0066)',
-            border:'none', borderRadius:'6px',
-            padding:'13px 28px',
+            border:'none', borderRadius:'6px', padding:'13px 28px',
             color:'#fff', fontSize:'0.72rem',
             fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', fontWeight:700,
-            cursor:'pointer',
-            boxShadow:'0 0 28px rgba(255,0,128,0.45)',
-            display:'flex', alignItems:'center', gap:'8px',
-            transition:'all 0.25s ease',
+            cursor:'pointer', boxShadow:'0 0 28px rgba(255,0,128,0.45)',
+            display:'flex', alignItems:'center', gap:'8px', transition:'all 0.25s ease',
           }}
             onMouseEnter={e=>{e.currentTarget.style.boxShadow='0 0 48px rgba(255,0,128,0.7)'}}
             onMouseLeave={e=>{e.currentTarget.style.boxShadow='0 0 28px rgba(255,0,128,0.45)'}}
@@ -465,8 +669,7 @@ function HomePanel({ visible, onEnter, time }) {
             ENTER THE GAMES <span style={{fontSize:'1rem'}}>→</span>
           </button>
           <button style={{
-            background:'transparent',
-            border:'1.5px solid rgba(0,245,255,0.45)',
+            background:'transparent', border:'1.5px solid rgba(0,245,255,0.45)',
             borderRadius:'6px', padding:'13px 28px',
             color:'rgba(0,245,255,0.85)', fontSize:'0.72rem',
             fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em',
@@ -474,19 +677,13 @@ function HomePanel({ visible, onEnter, time }) {
           }}
             onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.9)';e.currentTarget.style.color='#00f5ff'}}
             onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.45)';e.currentTarget.style.color='rgba(0,245,255,0.85)'}}
-          >
-            ◈ VIEW PROTOCOL
-          </button>
+          >◈ VIEW PROTOCOL</button>
         </div>
 
         <div style={{display:'flex',gap:'32px'}}>
           {[['3','DAYS'],['50+','EVENTS'],['10K+','PLAYERS']].map(([val,lbl],i)=>(
             <div key={i}>
-              <div style={{
-                color:'#ffffff',fontSize:'1.6rem',fontWeight:800,
-                fontFamily:"'Orbitron',sans-serif",
-                textShadow:'0 0 20px rgba(255,255,255,0.3)',
-              }}>{val}</div>
+              <div style={{color:'#ffffff',fontSize:'1.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif",textShadow:'0 0 20px rgba(255,255,255,0.3)'}}>{val}</div>
               <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.18em'}}>{lbl}</div>
             </div>
           ))}
@@ -494,7 +691,7 @@ function HomePanel({ visible, onEnter, time }) {
       </div>
 
       <div style={{display:'flex',flexDirection:'column',gap:'16px',alignItems:'flex-end',marginLeft:'auto'}}>
-        <CountdownBox time={time}/>
+        <CountdownBox time={time} isMobile={false}/>
       </div>
     </div>
   )
@@ -577,8 +774,25 @@ function FillerBar({ progress, label }) {
 // ─── Full-screen Section Panel ───────────────────────────────────────────────
 function SectionPanel({ section, visible, scrollsLeft }) {
   const absorbed = SCROLL_THRESHOLD - scrollsLeft
+  const pw = useWindowWidth()
+  const isMobile = pw <= 500
+  const [isOpen,      setIsOpen]      = useState(false)
+  const [closing,     setClosing]     = useState(false)
+  const [shownSection,setShownSection]= useState(section)
 
-  if (!section) return null
+  useEffect(() => {
+    if (visible && section) {
+      setShownSection(section)
+      setClosing(false)
+      setIsOpen(true)
+    } else if (isOpen) {
+      setClosing(true)
+      const t = setTimeout(() => { setIsOpen(false); setClosing(false) }, 520)
+      return () => clearTimeout(t)
+    }
+  }, [visible, section])
+
+  if (!isOpen && !closing) return null
 
   const panels = {
     schedule: <ScheduleContent />,
@@ -599,103 +813,186 @@ function SectionPanel({ section, visible, scrollsLeft }) {
     gallery3: { tag:'SECTOR—03', title:'FINAL DOMAIN' },
     contact: { tag:'COMMUNICATIONS', title:'CONTACT US' },
   }
-  const info = titles[section] || { tag:'', title:'' }
+  const info = titles[shownSection] || { tag:'', title:'' }
 
   return (
     <div style={{
       position:'fixed', inset:0, zIndex:100,
       display:'flex', alignItems:'center', justifyContent:'center',
-      pointerEvents: visible ? 'auto' : 'none',
-      transition:'opacity 0.5s ease',
-      opacity: visible ? 1 : 0,
-      padding:'70px 40px 60px',
-      background:'rgba(0,0,0,0.55)',
-      backdropFilter:'blur(3px)',
+      pointerEvents: closing ? 'none' : 'auto',
+      padding: isMobile ? '58px 8px 8px' : '64px 40px 56px',
+      animation: closing ? 'overlayClose 0.52s ease forwards' : 'overlayOpen 0.38s ease forwards',
     }}>
       <div style={{
-        width:'100%', maxWidth:'1000px',
-        maxHeight:'calc(100vh - 130px)',
-        background:'linear-gradient(160deg,rgba(0,8,16,0.97) 0%,rgba(0,15,25,0.97) 100%)',
-        borderRadius:'4px',
-        border:'1.5px solid rgba(0,245,255,0.35)',
-        boxShadow:'0 0 0 1px rgba(0,245,255,0.08), 0 0 60px rgba(0,245,255,0.12), inset 0 0 80px rgba(0,0,0,0.6)',
+        width:'100%', maxWidth:'1060px',
+        maxHeight:'calc(100vh - 124px)',
+        background:'linear-gradient(150deg,rgba(0,4,14,0.99) 0%,rgba(0,12,26,0.98) 55%,rgba(0,6,16,0.99) 100%)',
+        borderRadius:'3px',
+        border:'1.5px solid rgba(0,245,255,0.55)',
+        boxShadow:`
+          0 0 0 1px rgba(0,245,255,0.07),
+          0 0 60px rgba(0,245,255,0.14),
+          0 0 130px rgba(0,245,255,0.06),
+          0 30px 80px rgba(0,0,0,0.8),
+          inset 0 0 120px rgba(0,0,0,0.65)
+        `,
         position:'relative',
         overflow:'hidden',
         display:'flex', flexDirection:'column',
+        animation: closing
+          ? 'panelClose 0.52s cubic-bezier(0.4,0,1,1) forwards'
+          : 'panelOpen  0.46s cubic-bezier(0,0,0.2,1) forwards',
       }}>
-        <NeonCorners color='#00f5ff' size={32} thick={2.5}/>
 
+        {/* Circuit / grid background */}
         <div style={{
-          height:'2px',
-          background:'linear-gradient(90deg,transparent,#00f5ff,#ff0080,#00f5ff,transparent)',
-          animation:'scanLine 3s linear infinite',
-          backgroundSize:'200% 100%',
+          position:'absolute', inset:0, pointerEvents:'none', zIndex:0,
+          backgroundImage:`
+            repeating-linear-gradient(0deg,  transparent, transparent 47px, rgba(0,245,255,0.04) 47px, rgba(0,245,255,0.04) 48px),
+            repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(0,245,255,0.04) 47px, rgba(0,245,255,0.04) 48px)
+          `,
+          animation:'gridPulse 4s ease-in-out infinite',
         }}/>
 
+        {/* Radial glow center */}
         <div style={{
-          padding:'20px 36px 16px',
+          position:'absolute', inset:0, pointerEvents:'none', zIndex:0,
+          background:'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,245,255,0.04) 0%, transparent 70%)',
+        }}/>
+
+        {/* Opening scan sweep */}
+        {!closing && (
+          <div style={{
+            position:'absolute', left:0, right:0, height:'4px', zIndex:20,
+            background:'linear-gradient(90deg,transparent 5%,rgba(0,245,255,0.7) 35%,rgba(255,0,128,0.5) 50%,rgba(0,245,255,0.7) 65%,transparent 95%)',
+            boxShadow:'0 0 18px rgba(0,245,255,0.8)',
+            animation:'scanSweep 0.65s ease-out forwards',
+            pointerEvents:'none',
+          }}/>
+        )}
+
+        {/* Big corner brackets */}
+        {[
+          {top:0,    left:0,  borderTop:'2.5px solid #00f5ff', borderLeft:'2.5px solid #00f5ff'},
+          {top:0,    right:0, borderTop:'2.5px solid #00f5ff', borderRight:'2.5px solid #00f5ff'},
+          {bottom:0, left:0,  borderBottom:'2.5px solid #00f5ff', borderLeft:'2.5px solid #00f5ff'},
+          {bottom:0, right:0, borderBottom:'2.5px solid #00f5ff', borderRight:'2.5px solid #00f5ff'},
+        ].map((s,i)=>(
+          <div key={i} style={{
+            position:'absolute', width:'56px', height:'56px', zIndex:10, ...s,
+            animation:'cornerPulse 2.8s ease-in-out infinite',
+            animationDelay:`${i*0.18}s`,
+          }}/>
+        ))}
+
+        {/* Inner corner dots */}
+        {[
+          {top:'57px',  left:'57px'},
+          {top:'57px',  right:'57px'},
+          {bottom:'57px',left:'57px'},
+          {bottom:'57px',right:'57px'},
+        ].map((s,i)=>(
+          <div key={i} style={{
+            position:'absolute', width:'4px', height:'4px', borderRadius:'50%',
+            background:'#00f5ff', zIndex:10, ...s,
+            boxShadow:'0 0 8px #00f5ff, 0 0 16px rgba(0,245,255,0.6)',
+            animation:'dotBlink 2.5s ease-in-out infinite',
+            animationDelay:`${i*0.22}s`,
+          }}/>
+        ))}
+
+        {/* Top scan bar */}
+        <div style={{
+          height:'3px', flexShrink:0, zIndex:5, position:'relative',
+          background:'linear-gradient(90deg,transparent 0%,#00f5ff 25%,#ff0080 50%,#00f5ff 75%,transparent 100%)',
+          backgroundSize:'300% 100%',
+          animation:'topBarScan 2.5s linear infinite',
+          boxShadow:'0 0 16px rgba(0,245,255,0.7)',
+        }}/>
+
+        {/* Header */}
+        <div style={{
+          padding: isMobile ? '10px 16px 10px' : '16px 52px 14px', position:'relative', zIndex:5,
           borderBottom:'1px solid rgba(0,245,255,0.1)',
-          display:'flex', alignItems:'center', justifyContent:'space-between',
           flexShrink:0,
+          display:'flex', alignItems:'flex-start', justifyContent:'space-between',
+          background:'linear-gradient(90deg,rgba(0,245,255,0.03) 0%,transparent 60%)',
         }}>
           <div>
             <div style={{
-              color:'rgba(0,245,255,0.5)', fontSize:'0.52rem',
-              fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.3em',
-              marginBottom:'4px',
-            }}>◈ {info.tag}</div>
+              color:'rgba(0,245,255,0.55)', fontSize:'0.46rem',
+              fontFamily:"'Orbitron',sans-serif", letterSpacing: isMobile ? '0.2em' : '0.38em',
+              marginBottom: isMobile ? '4px' : '8px', display:'flex', alignItems:'center', gap:'8px',
+            }}>
+              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
+              ◈ {info.tag} ◈
+              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
+            </div>
             <h2 style={{
-              color:'#00f5ff', fontSize:'2rem', fontWeight:900,
-              fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
-              margin:0,
-              textShadow:'0 0 30px rgba(0,245,255,0.6)',
-              animation:'glowPulse 3s ease-in-out infinite',
+              color:'#00f5ff', margin:0,
+              fontSize: isMobile ? '1.3rem' : 'clamp(1.7rem,3.2vw,2.5rem)',
+              fontWeight:900,
+              fontFamily:"'Orbitron',sans-serif",
+              letterSpacing:'0.1em',
+              animation:'titleGlitch 8s ease-in-out infinite',
             }}>{info.title}</h2>
           </div>
-          <div style={{display:'flex',gap:'6px',alignItems:'center'}}>
+
+          {/* Scroll counter */}
+          <div style={{display:'flex',gap:'5px',alignItems:'center',flexShrink:0,paddingTop: isMobile ? '4px' : '10px'}}>
             {[0,1,2].map(i=>(
               <div key={i} style={{
-                width: i<absorbed?'24px':'10px', height:'10px',
+                width: i<absorbed?'30px':'10px', height:'10px',
                 borderRadius:'99px',
-                background: i<absorbed?'linear-gradient(90deg,#00f5ff,#ff0080)':'rgba(0,245,255,0.1)',
-                border:'1px solid rgba(0,245,255,0.3)',
-                transition:'all 0.4s ease',
-                boxShadow: i<absorbed?'0 0 10px rgba(0,245,255,0.6)':'none',
+                background: i<absorbed?'linear-gradient(90deg,#00f5ff,#ff0080)':'rgba(0,245,255,0.08)',
+                border:'1px solid rgba(0,245,255,0.28)',
+                transition:'all 0.45s cubic-bezier(0,0,0.2,1)',
+                boxShadow: i<absorbed?'0 0 14px rgba(0,245,255,0.75)':'none',
               }}/>
             ))}
             <span style={{
-              color:'rgba(0,245,255,0.5)', fontSize:'0.52rem',
-              fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em', marginLeft:'8px',
+              color:'rgba(0,245,255,0.4)', fontSize:'0.48rem',
+              fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.13em', marginLeft:'10px',
+              whiteSpace:'nowrap',
             }}>
-              {scrollsLeft>0 ? `${scrollsLeft} SCROLL${scrollsLeft>1?'S':''} TO ADVANCE` : 'SCROLL TO CONTINUE'}
+              {scrollsLeft>0 ? `${scrollsLeft} TO ADVANCE` : 'SCROLL ›'}
             </span>
           </div>
         </div>
 
-        <div style={{flex:1, minHeight:0, overflowY:'auto', padding:'24px 36px 24px', position:'relative'}}>
-          {panels[section]}
+        {/* Scrollable content */}
+        <div style={{flex:1, minHeight:0, overflowY:'auto', padding: isMobile ? '12px 14px 20px' : '22px 52px 36px', position:'relative', zIndex:5}}>
+          {panels[shownSection]}
         </div>
 
+        {/* Footer progress */}
         <div style={{
-          padding:'10px 36px 14px',
-          borderTop:'1px solid rgba(0,245,255,0.1)',
-          flexShrink:0,
-          background:'rgba(0,0,0,0.4)',
+          padding: isMobile ? '6px 14px 8px' : '8px 52px 12px', flexShrink:0, zIndex:5, position:'relative',
+          borderTop:'1px solid rgba(0,245,255,0.08)',
+          background:'rgba(0,0,0,0.55)',
+          display:'flex', alignItems:'center', gap:'16px',
         }}>
-          <div style={{height:'2px',borderRadius:'99px',background:'rgba(0,245,255,0.08)',overflow:'hidden'}}>
+          <div style={{flex:1,height:'2px',borderRadius:'99px',background:'rgba(0,245,255,0.06)',overflow:'hidden'}}>
             <div style={{
-              height:'100%',borderRadius:'99px',
+              height:'100%', borderRadius:'99px',
               width:`${Math.min(100,(absorbed/3)*100)}%`,
               background:'linear-gradient(90deg,#00f5ff,#ff0080)',
-              transition:'width 0.4s ease',
-              boxShadow:'0 0 12px rgba(0,245,255,0.7)',
+              transition:'width 0.45s ease',
+              boxShadow:'0 0 14px rgba(0,245,255,0.85)',
             }}/>
           </div>
+          <span style={{
+            color:'rgba(0,245,255,0.3)', fontSize:'0.44rem',
+            fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em',
+            whiteSpace:'nowrap', flexShrink:0,
+          }}>◉ RIVIERA 2026</span>
         </div>
 
+        {/* Bottom scan bar */}
         <div style={{
-          height:'2px',
-          background:'linear-gradient(90deg,transparent,#00f5ff,#ff0080,#00f5ff,transparent)',
+          height:'3px', flexShrink:0, zIndex:5,
+          background:'linear-gradient(90deg,transparent 0%,rgba(0,245,255,0.5) 30%,rgba(255,0,128,0.4) 50%,rgba(0,245,255,0.5) 70%,transparent 100%)',
+          boxShadow:'0 0 10px rgba(0,245,255,0.4)',
         }}/>
       </div>
     </div>
@@ -1114,6 +1411,497 @@ function ContactContent() {
   )
 }
 
+// ─── DSA Challenges ──────────────────────────────────────────────────────────
+const CHALLENGES = [
+  {
+    id:1,wp:1,fn:'reverseStr',
+    title:'STRING REVERSAL',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Reverse a string without using the built-in .reverse() method.',
+    examples:['reverseStr("hello")   →  "olleh"','reverseStr("ab")      →  "ba"'],
+    starter:`function reverseStr(s) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn reverseStr;')();if(fn('hello')!=='olleh')throw new Error("reverseStr('hello') → expected 'olleh'");if(fn('')!=='')throw new Error("reverseStr('') → expected ''");if(fn('ab')!=='ba')throw new Error("reverseStr('ab') → expected 'ba'")},
+  },
+  {
+    id:2,wp:2,fn:'findMax',
+    title:'FIND MAXIMUM',tag:'ARRAYS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return the maximum element in an array without using Math.max().',
+    examples:['findMax([3,1,4,1,5,9])  →  9','findMax([-5,-2,-8])     →  -2'],
+    starter:`function findMax(arr) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn findMax;')();if(fn([3,1,4,1,5,9,2,6])!==9)throw new Error('findMax([3,1,4,1,5,9,2,6]) → expected 9');if(fn([1])!==1)throw new Error('findMax([1]) → expected 1');if(fn([-5,-2,-8])!==-2)throw new Error('findMax([-5,-2,-8]) → expected -2')},
+  },
+  {
+    id:3,wp:3,fn:'fib',
+    title:'FIBONACCI NTH TERM',tag:'RECURSION',difficulty:'MEDIUM',diffColor:'#ffa500',
+    desc:'Return the nth Fibonacci number (0-indexed). fib(0)=0, fib(1)=1, fib(2)=1…',
+    examples:['fib(7)   →  13','fib(10)  →  55'],
+    starter:`function fib(n) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn fib;')();if(fn(0)!==0)throw new Error('fib(0) → expected 0');if(fn(1)!==1)throw new Error('fib(1) → expected 1');if(fn(7)!==13)throw new Error('fib(7) → expected 13');if(fn(10)!==55)throw new Error('fib(10) → expected 55')},
+  },
+  {
+    id:4,wp:4,fn:'isPalindrome',
+    title:'PALINDROME CHECK',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return true if the string reads the same backward as forward.',
+    examples:['isPalindrome("racecar")  →  true','isPalindrome("hello")    →  false'],
+    starter:`function isPalindrome(s) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn isPalindrome;')();if(fn('racecar')!==true)throw new Error("isPalindrome('racecar') → expected true");if(fn('hello')!==false)throw new Error("isPalindrome('hello') → expected false");if(fn('a')!==true)throw new Error("isPalindrome('a') → expected true")},
+  },
+  {
+    id:5,wp:5,fn:'sumArray',
+    title:'ARRAY SUM',tag:'ARRAYS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return the sum of all elements without using .reduce().',
+    examples:['sumArray([1,2,3,4,5])  →  15','sumArray([])           →  0'],
+    starter:`function sumArray(arr) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn sumArray;')();if(fn([1,2,3,4,5])!==15)throw new Error('sumArray([1,2,3,4,5]) → expected 15');if(fn([])!==0)throw new Error('sumArray([]) → expected 0');if(fn([-1,1])!==0)throw new Error('sumArray([-1,1]) → expected 0')},
+  },
+  {
+    id:6,wp:6,fn:'countVowels',
+    title:'COUNT VOWELS',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Count vowels (a,e,i,o,u) in a string. Case-insensitive.',
+    examples:['countVowels("riviera")  →  4','countVowels("HELLO")    →  2'],
+    starter:`function countVowels(s) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn countVowels;')();if(fn('riviera')!==4)throw new Error("countVowels('riviera') → expected 4");if(fn('hello')!==2)throw new Error("countVowels('hello') → expected 2");if(fn('AEIOU')!==5)throw new Error("countVowels('AEIOU') → expected 5")},
+  },
+  {
+    id:7,wp:7,fn:'factorial',
+    title:'FACTORIAL',tag:'MATH',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return factorial of n. factorial(0) = 1.',
+    examples:['factorial(5)  →  120','factorial(6)  →  720'],
+    starter:`function factorial(n) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn factorial;')();if(fn(0)!==1)throw new Error('factorial(0) → expected 1');if(fn(5)!==120)throw new Error('factorial(5) → expected 120');if(fn(6)!==720)throw new Error('factorial(6) → expected 720')},
+  },
+  {
+    id:8,wp:8,fn:'twoSum',
+    title:'TWO SUM',tag:'HASH MAP',difficulty:'MEDIUM',diffColor:'#ffa500',
+    desc:'Return indices [i,j] of two numbers that add up to target.',
+    examples:['twoSum([2,7,11,15], 9)  →  [0,1]','twoSum([3,2,4], 6)      →  [1,2]'],
+    starter:`function twoSum(arr, target) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn twoSum;')();if(JSON.stringify(fn([2,7,11,15],9))!==JSON.stringify([0,1]))throw new Error('twoSum([2,7,11,15],9) → expected [0,1]');if(JSON.stringify(fn([3,2,4],6))!==JSON.stringify([1,2]))throw new Error('twoSum([3,2,4],6) → expected [1,2]')},
+  },
+  {
+    id:9,wp:9,fn:'removeDuplicates',
+    title:'REMOVE DUPLICATES',tag:'ARRAYS',difficulty:'MEDIUM',diffColor:'#ffa500',
+    desc:'Return a new array with all duplicates removed, preserving order.',
+    examples:['removeDuplicates([1,2,2,3,3,4])  →  [1,2,3,4]','removeDuplicates([1,1,1])         →  [1]'],
+    starter:`function removeDuplicates(arr) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn removeDuplicates;')();if(JSON.stringify(fn([1,2,2,3,3,4]))!==JSON.stringify([1,2,3,4]))throw new Error('removeDuplicates([1,2,2,3,3,4]) → expected [1,2,3,4]');if(JSON.stringify(fn([1,1,1]))!==JSON.stringify([1]))throw new Error('removeDuplicates([1,1,1]) → expected [1]');if(JSON.stringify(fn([]))!==JSON.stringify([]))throw new Error('removeDuplicates([]) → expected []')},
+  },
+]
+
+// ─── Terminal Bar ─────────────────────────────────────────────────────────────
+function TerminalBar({ onClick }) {
+  const [blink, setBlink] = useState(true)
+  useEffect(() => { const id=setInterval(()=>setBlink(b=>!b),530); return ()=>clearInterval(id) }, [])
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        position:'fixed', top:'9px', left:'50%', transform:'translateX(-50%)',
+        zIndex:150,
+        background:'rgba(13,17,23,0.96)',
+        border:'1px solid rgba(0,245,255,0.32)',
+        borderRadius:'8px',
+        padding:'5px 18px 5px 12px',
+        display:'flex', alignItems:'center', gap:'10px',
+        cursor:'pointer',
+        backdropFilter:'blur(16px)',
+        boxShadow:'0 0 28px rgba(0,245,255,0.1), inset 0 1px 0 rgba(255,255,255,0.05)',
+        transition:'border-color 0.2s, box-shadow 0.2s',
+        userSelect:'none',
+      }}
+      onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.7)';e.currentTarget.style.boxShadow='0 0 36px rgba(0,245,255,0.22)'}}
+      onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.32)';e.currentTarget.style.boxShadow='0 0 28px rgba(0,245,255,0.1)'}}
+    >
+      <div style={{display:'flex',gap:'6px',alignItems:'center',flexShrink:0}}>
+        <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#ff5f56',boxShadow:'0 0 4px #ff5f5688'}}/>
+        <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#ffbd2e',boxShadow:'0 0 4px #ffbd2e88'}}/>
+        <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#27c93f',boxShadow:'0 0 4px #27c93f88'}}/>
+      </div>
+      <div style={{
+        width:'1px',height:'16px',
+        background:'rgba(0,245,255,0.2)',
+        flexShrink:0,
+      }}/>
+      <span style={{color:'rgba(0,245,255,0.55)',fontSize:'12px',fontFamily:"Consolas,'Courier New',monospace"}}>riviera@fest:~$</span>
+      <span style={{color:'#ffffff',fontSize:'12px',fontFamily:"Consolas,'Courier New',monospace"}}> ./solve_challenges.sh</span>
+      <span style={{
+        color:'#00f5ff',fontSize:'14px',
+        fontFamily:"Consolas,'Courier New',monospace",
+        opacity:blink?1:0, transition:'opacity 0.08s',
+        marginLeft:'-6px',
+      }}>▌</span>
+      <div style={{
+        borderLeft:'1px solid rgba(0,245,255,0.2)',
+        paddingLeft:'10px', marginLeft:'2px',
+        color:'rgba(0,245,255,0.38)',fontSize:'10px',
+        fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',
+        flexShrink:0,
+      }}>OPEN EDITOR</div>
+    </div>
+  )
+}
+
+// ─── Coding Terminal ──────────────────────────────────────────────────────────
+function CodingTerminal({ open, onSolve }) {
+  const [currentQ, setCurrentQ] = useState(0)
+  const [codes, setCodes] = useState(() => CHALLENGES.map(c=>c.starter))
+  const [output, setOutput] = useState([])
+  const [status, setStatus] = useState('idle')
+  const [qLeaving, setQLeaving] = useState(false)
+  const [qEntering, setQEntering] = useState(false)
+  const [solved, setSolved] = useState(() => Array(9).fill(false))
+  const [cursorPos, setCursorPos] = useState({ln:1,col:1})
+  const textareaRef = useRef(null)
+  const outputRef = useRef(null)
+
+  const challenge = CHALLENGES[Math.min(currentQ, 8)]
+  const lineCount = Math.max(14, (codes[currentQ]||'').split('\n').length + 3)
+
+  const updateCursor = ta => {
+    const val = ta.value.slice(0, ta.selectionStart)
+    const lines = val.split('\n')
+    setCursorPos({ln:lines.length, col:lines[lines.length-1].length+1})
+  }
+
+  const runCode = () => {
+    if (status==='running') return
+    setStatus('running')
+    setOutput([{t:'cmd',v:`$ node solution.js --test`},{t:'dim',v:'Compiling JavaScript...'}])
+    setTimeout(()=>{
+      try {
+        challenge.validate(codes[currentQ])
+        setStatus('success')
+        setOutput([
+          {t:'cmd',v:`$ node solution.js --test`},
+          {t:'ok',v:''},
+          {t:'ok',v:`  ✓  Test case 1 — passed`},
+          {t:'ok',v:`  ✓  Test case 2 — passed`},
+          {t:'ok',v:`  ✓  Test case 3 — passed`},
+          {t:'ok',v:''},
+          {t:'ok',v:`  ✓  All tests passed for ${challenge.fn}()`},
+          {t:'ok',v:'  ─────────────────────────────────────'},
+          {t:'ok',v:`  ✓  Code has been successfully compiled and run`},
+          {t:'dim',v:''},
+          {t:'nav',v:`  ▶  Navigating to WAYPOINT_0${challenge.id}...`},
+        ])
+        if(outputRef.current) setTimeout(()=>{if(outputRef.current)outputRef.current.scrollTop=9999},50)
+        setSolved(prev=>{const n=[...prev];n[currentQ]=true;return n})
+        setTimeout(()=>{
+          onSolve(challenge.wp)
+          if(currentQ<8){
+            setQLeaving(true)
+            setTimeout(()=>{
+              setCurrentQ(q=>q+1)
+              setQLeaving(false)
+              setQEntering(true)
+              setStatus('idle')
+              setOutput([])
+              setTimeout(()=>setQEntering(false),600)
+            },550)
+          }
+        },1500)
+      } catch(e) {
+        setStatus('error')
+        setOutput([
+          {t:'cmd',v:`$ node solution.js --test`},
+          {t:'err',v:''},
+          {t:'err',v:`  ✗  ${e.message}`},
+          {t:'dim',v:''},
+          {t:'dim',v:'  Fix your code and try again.'},
+        ])
+        if(outputRef.current) setTimeout(()=>{if(outputRef.current)outputRef.current.scrollTop=9999},50)
+      }
+    },750)
+  }
+
+  if (!open) return null
+
+  const C = { bg:'#0d1117', sb:'#161b22', border:'#30363d', text:'#e6edf3', dim:'#8b949e', accent:'#00f5ff', ln:'#484f58' }
+
+  return (
+    <div style={{
+      position:'fixed',top:0,left:0,width:'50vw',height:'100vh',
+      background:C.bg,zIndex:200,
+      display:'flex',flexDirection:'column',
+      borderRight:`1px solid rgba(0,245,255,0.25)`,
+      fontFamily:"Consolas,'Courier New',monospace",
+      fontSize:'13px',
+      animation:'termSlideIn 0.4s cubic-bezier(0.22,1,0.36,1) both',
+    }}>
+
+      {/* macOS title bar */}
+      <div style={{
+        height:'38px',background:'#1c2128',
+        display:'flex',alignItems:'center',padding:'0 14px',gap:'12px',
+        borderBottom:`1px solid ${C.border}`,flexShrink:0,userSelect:'none',
+      }}>
+        <div style={{display:'flex',gap:'7px',alignItems:'center',flexShrink:0}}>
+          <div style={{width:'12px',height:'12px',borderRadius:'50%',background:'#ff5f56',boxShadow:'0 0 5px #ff5f5666'}}/>
+          <div style={{width:'12px',height:'12px',borderRadius:'50%',background:'#ffbd2e',boxShadow:'0 0 5px #ffbd2e66'}}/>
+          <div style={{width:'12px',height:'12px',borderRadius:'50%',background:'#27c93f',boxShadow:'0 0 5px #27c93f66'}}/>
+        </div>
+        <div style={{flex:1,display:'flex',justifyContent:'center'}}>
+          <span style={{color:C.dim,fontSize:'12px',letterSpacing:'0.02em'}}>
+            riviera@fest-2026 — ~/challenges/q{String(currentQ+1).padStart(2,'0')}_{challenge.fn}.js
+          </span>
+        </div>
+        <div style={{
+          background:'rgba(0,245,255,0.1)',border:'1px solid rgba(0,245,255,0.3)',
+          borderRadius:'5px',padding:'2px 10px',
+          color:C.accent,fontSize:'10px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
+        }}>Q{currentQ+1}/9</div>
+      </div>
+
+      {/* Tab row */}
+      <div style={{
+        height:'35px',background:C.sb,
+        display:'flex',alignItems:'stretch',
+        borderBottom:`1px solid ${C.border}`,
+        flexShrink:0,
+      }}>
+        <div style={{
+          display:'flex',alignItems:'center',gap:'7px',padding:'0 16px',
+          background:C.bg,
+          borderTop:`2px solid ${C.accent}`,
+          borderRight:`1px solid ${C.border}`,
+        }}>
+          <span style={{color:'#e8c700',fontSize:'11px'}}>JS</span>
+          <span style={{color:C.text,fontSize:'12px'}}>solution.js</span>
+          <span style={{color:status==='success'?'#27c93f':status==='error'?'#ff5f56':C.dim,fontSize:'9px'}}>
+            {status==='success'?'✓':status==='error'?'✗':'●'}
+          </span>
+        </div>
+        <div style={{display:'flex',alignItems:'center',padding:'0 14px',color:'#484f58',fontSize:'12px'}}>README.md</div>
+        <div style={{display:'flex',alignItems:'center',padding:'0 14px',color:'#484f58',fontSize:'12px'}}>tests.js</div>
+        <div style={{marginLeft:'auto',display:'flex',alignItems:'center',padding:'0 12px',gap:'8px'}}>
+          <span style={{color:'#484f58',fontSize:'10px',fontFamily:"'Orbitron',sans-serif"}}>Ctrl+↵</span>
+          <button
+            onClick={runCode}
+            disabled={status==='running'}
+            style={{
+              background:status==='running'?'rgba(46,160,67,0.2)':'#238636',
+              border:`1px solid ${status==='running'?'#2ea04355':'#2ea043'}`,
+              borderRadius:'5px',padding:'4px 16px',
+              color:status==='running'?'rgba(255,255,255,0.4)':'#fff',
+              fontSize:'11px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',
+              cursor:status==='running'?'not-allowed':'pointer',
+              display:'flex',alignItems:'center',gap:'6px',
+              boxShadow:status==='running'?'none':'0 0 16px rgba(35,134,54,0.45)',
+              transition:'all 0.2s',
+            }}
+          >
+            {status==='running'?<>⏳ RUNNING</>:<>▶ RUN</>}
+          </button>
+        </div>
+      </div>
+
+      {/* Main area */}
+      <div style={{flex:1,display:'flex',overflow:'hidden'}}>
+
+        {/* Sidebar */}
+        <div style={{
+          width:'196px',background:C.sb,
+          borderRight:`1px solid ${C.border}`,
+          flexShrink:0,overflowY:'auto',
+        }}>
+          <div style={{padding:'10px 12px 4px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.12em',textTransform:'uppercase',fontFamily:"'Orbitron',sans-serif"}}>Explorer</div>
+
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>OPEN EDITORS</div>
+          <div style={{padding:'3px 8px 3px 22px',background:'rgba(0,245,255,0.07)',display:'flex',alignItems:'center',gap:'6px',color:C.text,fontSize:'12px'}}>
+            <span style={{color:'#e8c700',fontSize:'10px'}}>JS</span> solution.js
+          </div>
+
+          <div style={{height:'6px'}}/>
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>RIVIERA_2026</div>
+          <div style={{padding:'3px 8px 3px 14px',display:'flex',alignItems:'center',gap:'5px',color:'#8b949e',cursor:'default',fontSize:'11px'}}>
+            <span>▼</span><span>📁</span><span>challenges</span>
+          </div>
+
+          {CHALLENGES.map((c,i)=>(
+            <div
+              key={i}
+              onClick={()=>{if(solved[i]||i===currentQ){setCurrentQ(i);setStatus('idle');setOutput([])}}}
+              style={{
+                padding:'3px 8px 3px 28px',
+                display:'flex',alignItems:'center',gap:'5px',
+                color:i===currentQ?C.text:solved[i]?'#27c93f':'#484f58',
+                background:i===currentQ?'rgba(0,245,255,0.07)':'transparent',
+                cursor:solved[i]||i===currentQ?'pointer':'default',
+                fontSize:'11px',transition:'background 0.15s',
+              }}
+              onMouseEnter={e=>{if(solved[i]||i===currentQ)e.currentTarget.style.background='rgba(255,255,255,0.05)'}}
+              onMouseLeave={e=>{e.currentTarget.style.background=i===currentQ?'rgba(0,245,255,0.07)':'transparent'}}
+            >
+              <span style={{color:solved[i]?'#27c93f':'#30363d',fontSize:'9px',flexShrink:0}}>{solved[i]?'✓':'○'}</span>
+              <span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>q{String(i+1).padStart(2,'0')}_{c.fn}.js</span>
+            </div>
+          ))}
+
+          <div style={{height:'8px'}}/>
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>OUTLINE</div>
+          <div style={{padding:'3px 8px 3px 22px',color:'#484f58',fontSize:'11px'}}>
+            <span style={{color:'#d2a8ff'}}>ƒ</span> {challenge.fn}()
+          </div>
+          <div style={{padding:'3px 8px 3px 22px',color:'#484f58',fontSize:'11px'}}>
+            <span style={{color:'#79c0ff'}}>⇄</span> {challenge.tag}
+          </div>
+        </div>
+
+        {/* Editor + bottom panes */}
+        <div style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden'}}>
+
+          {/* Code editor */}
+          <div style={{flex:1,display:'flex',overflow:'hidden',minHeight:0}}>
+            {/* Line numbers */}
+            <div style={{
+              width:'44px',background:C.bg,
+              borderRight:'1px solid rgba(255,255,255,0.04)',
+              padding:'12px 0',textAlign:'right',paddingRight:'8px',
+              color:C.ln,fontSize:'12px',lineHeight:'20px',
+              overflowY:'hidden',userSelect:'none',flexShrink:0,
+            }}>
+              {Array.from({length:lineCount},(_,i)=>i+1).map(n=>(
+                <div key={n} style={{height:'20px',color:n===cursorPos.ln?'#adbac7':C.ln,background:n===cursorPos.ln?'rgba(255,255,255,0.03)':'transparent'}}>{n}</div>
+              ))}
+            </div>
+            {/* Code textarea */}
+            <div style={{flex:1,position:'relative',overflow:'hidden'}}>
+              <textarea
+                ref={textareaRef}
+                value={codes[currentQ]}
+                onChange={e=>{const nc=[...codes];nc[currentQ]=e.target.value;setCodes(nc);updateCursor(e.target)}}
+                onClick={e=>updateCursor(e.target)}
+                onKeyUp={e=>updateCursor(e.target)}
+                onKeyDown={e=>{
+                  if(e.key==='Tab'){e.preventDefault();const s=e.target.selectionStart,end=e.target.selectionEnd,v=codes[currentQ];const nc=[...codes];nc[currentQ]=v.slice(0,s)+'  '+v.slice(end);setCodes(nc);setTimeout(()=>{if(textareaRef.current){textareaRef.current.selectionStart=s+2;textareaRef.current.selectionEnd=s+2}},0)}
+                  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runCode()}
+                }}
+                spellCheck={false}
+                style={{
+                  width:'100%',height:'100%',
+                  background:'transparent',
+                  color:'#e6edf3',
+                  border:'none',outline:'none',
+                  fontFamily:"Consolas,'Courier New',monospace",
+                  fontSize:'13px',lineHeight:'20px',
+                  padding:'12px 16px',
+                  resize:'none',overflowY:'auto',
+                  caretColor:'#00f5ff',
+                  whiteSpace:'pre',
+                  tabSize:2,
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Bottom panes */}
+          <div style={{
+            height:'235px',background:'#161b22',
+            borderTop:`1px solid ${C.border}`,
+            display:'flex',flexShrink:0,
+          }}>
+            {/* Output panel */}
+            <div style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden',borderRight:`1px solid ${C.border}`}}>
+              <div style={{
+                height:'30px',background:'#1c2128',
+                borderBottom:`1px solid ${C.border}`,
+                display:'flex',alignItems:'stretch',padding:'0 4px',
+                flexShrink:0,
+              }}>
+                <div style={{display:'flex',alignItems:'center',padding:'0 12px',borderBottom:`1.5px solid ${C.accent}`,color:C.accent,fontSize:'11px',letterSpacing:'0.05em'}}>TERMINAL</div>
+                <div style={{display:'flex',alignItems:'center',padding:'0 10px',color:'#484f58',fontSize:'11px'}}>OUTPUT</div>
+                <div style={{display:'flex',alignItems:'center',padding:'0 10px',color:status==='error'?'#ff5f56':'#484f58',fontSize:'11px'}}>
+                  PROBLEMS{status==='error'&&<span style={{background:'#ff5f56',color:'#fff',borderRadius:'3px',padding:'0 4px',fontSize:'9px',marginLeft:'4px'}}>1</span>}
+                </div>
+              </div>
+              <div ref={outputRef} style={{
+                flex:1,padding:'8px 14px',overflowY:'auto',
+                fontFamily:"Consolas,'Courier New',monospace",fontSize:'12px',lineHeight:'19px',
+              }}>
+                {output.length===0&&(
+                  <span style={{color:'#484f58'}}>{'>'} Press <span style={{color:'#2ea043'}}>▶ RUN</span> or <span style={{color:C.accent}}>Ctrl+Enter</span> to execute</span>
+                )}
+                {output.map((line,i)=>(
+                  <div key={i} style={{color:line.t==='cmd'?C.accent:line.t==='ok'?'#27c93f':line.t==='err'?'#ff5f56':line.t==='nav'?'#ffa500':'#8b949e'}}>{line.v}</div>
+                ))}
+              </div>
+            </div>
+
+            {/* Challenge panel */}
+            <div style={{width:'235px',flexShrink:0,display:'flex',flexDirection:'column',overflow:'hidden'}}>
+              <div style={{
+                height:'30px',background:'#1c2128',
+                borderBottom:`1px solid ${C.border}`,
+                display:'flex',alignItems:'center',padding:'0 12px',
+                flexShrink:0,
+              }}>
+                <span style={{color:C.accent,fontSize:'11px',letterSpacing:'0.05em',paddingBottom:'4px',borderBottom:`1.5px solid ${C.accent}`}}>CHALLENGE</span>
+              </div>
+              <div style={{
+                flex:1,overflowY:'auto',padding:'10px 12px',
+                animation:qLeaving?'qOut 0.5s ease forwards':qEntering?'qIn 0.55s ease forwards':'none',
+              }}>
+                <div style={{display:'flex',alignItems:'center',gap:'5px',marginBottom:'5px',flexWrap:'wrap'}}>
+                  <span style={{color:'rgba(0,245,255,0.5)',fontSize:'10px',fontFamily:"'Orbitron',sans-serif"}}>Q{currentQ+1}/9</span>
+                  <span style={{
+                    color:challenge.diffColor,fontSize:'9px',
+                    border:`1px solid ${challenge.diffColor}44`,
+                    borderRadius:'3px',padding:'1px 5px',
+                    fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em',
+                  }}>{challenge.difficulty}</span>
+                  <span style={{color:'#484f58',fontSize:'9px',fontFamily:"'Orbitron',sans-serif"}}>{challenge.tag}</span>
+                </div>
+                <div style={{color:C.text,fontSize:'12px',fontWeight:600,marginBottom:'5px',letterSpacing:'0.03em'}}>{challenge.title}</div>
+                <div style={{color:C.dim,fontSize:'11px',lineHeight:'16px',marginBottom:'8px'}}>{challenge.desc}</div>
+                <div style={{borderTop:`1px solid ${C.border}`,paddingTop:'6px',marginBottom:'8px'}}>
+                  {challenge.examples.map((ex,i)=>(
+                    <div key={i} style={{color:'#a5d6ff',fontSize:'10px',fontFamily:"Consolas,monospace",marginBottom:'3px'}}>{ex}</div>
+                  ))}
+                </div>
+                <div style={{display:'flex',gap:'4px',flexWrap:'wrap'}}>
+                  {CHALLENGES.map((_,i)=>(
+                    <div key={i} title={`Q${i+1}`} style={{
+                      width:'9px',height:'9px',borderRadius:'50%',
+                      background:solved[i]?'#27c93f':i===currentQ?C.accent:'#21262d',
+                      border:`1px solid ${solved[i]?'#27c93f':i===currentQ?C.accent:'#30363d'}`,
+                      boxShadow:i===currentQ?`0 0 6px ${C.accent}55`:'none',
+                      transition:'all 0.3s',
+                    }}/>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Status bar */}
+      <div style={{
+        height:'24px',background:'rgba(0,245,255,0.11)',
+        borderTop:'1px solid rgba(0,245,255,0.2)',
+        display:'flex',alignItems:'center',padding:'0 12px',gap:'16px',
+        flexShrink:0,userSelect:'none',
+      }}>
+        <span style={{color:C.accent,fontSize:'11px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◈ RIVIERA FEST 2026</span>
+        <div style={{display:'flex',gap:'3px',alignItems:'center'}}>
+          <span style={{color:'#27c93f',fontSize:'10px'}}>◉</span>
+          <span style={{color:C.dim,fontSize:'11px'}}>main</span>
+        </div>
+        <span style={{color:C.dim,fontSize:'11px'}}>JavaScript</span>
+        <span style={{color:C.dim,fontSize:'11px'}}>UTF-8</span>
+        <span style={{color:C.dim,fontSize:'11px'}}>Ln {cursorPos.ln}, Col {cursorPos.col}</span>
+        <div style={{marginLeft:'auto'}}>
+          <span style={{
+            color:status==='success'?'#27c93f':status==='error'?'#ff5f56':status==='running'?'#ffa500':C.dim,
+            fontSize:'11px',fontFamily:"Consolas,monospace",
+          }}>
+            {status==='success'?'✓ ALL TESTS PASSED':status==='error'?'✗ TEST FAILED':status==='running'?'⏳ COMPILING...':'○ READY'}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
   const sharedRefs = useRef({
@@ -1129,14 +1917,36 @@ export default function App() {
 
   const [numWps,      setNumWps]      = useState(0)
   const [ready,       setReady]       = useState(false)
+  const [loaderVisible, setLoaderVisible] = useState(true)
+  const [loaderFading,  setLoaderFading]  = useState(false)
   const [currentWp,   setCurrentWp]   = useState(0)
   const [atHome,      setAtHome]      = useState(true)
   const [activeSection,setActiveSection] = useState(null)
   const [scrollsLeft, setScrollsLeft] = useState(SCROLL_THRESHOLD)
   const [activeNav,   setActiveNav]   = useState('home')
+  const [termOpen,    setTermOpen]    = useState(false)
 
   const scrollLock = useRef({ lockedWpIdx: -1, count: 0 })
   const time = useCountdown()
+
+  const navigateToWaypoint = useCallback((wpIdx) => {
+    sharedRefs.targetT.current = wpIdx
+    sharedRefs.autoYaw.current = false
+    const wpData = sharedRefs.wpsRef.current[wpIdx]
+    if (wpData) {
+      sharedRefs.yaw.current = wpData.yaw
+      sharedRefs.pitch.current = -0.04
+    }
+    scrollLock.current = { lockedWpIdx: -1, count: 0 }
+    setScrollsLeft(SCROLL_THRESHOLD)
+  }, [])
+
+  useEffect(() => {
+    if (!ready) return
+    setLoaderFading(true)
+    const t = setTimeout(() => setLoaderVisible(false), 950)
+    return () => clearTimeout(t)
+  }, [ready])
 
   const getDisplayWpIdx = useCallback((t) => {
     const rounded = Math.round(t)
@@ -1286,7 +2096,7 @@ export default function App() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { overflow: hidden; cursor: crosshair; }
         @keyframes scanLine {
@@ -1327,12 +2137,67 @@ export default function App() {
           98% { opacity: 1 }
           99% { opacity: 0.9 }
         }
+        @keyframes mobileMenuOpen {
+          from { opacity:0; transform:translateY(-8px); }
+          to   { opacity:1; transform:translateY(0); }
+        }
+        @keyframes termSlideIn {
+          from { transform: translateX(-100%); opacity: 0; }
+          to   { transform: translateX(0);     opacity: 1; }
+        }
+        @keyframes qOut {
+          from { transform: translateY(0);    opacity: 1; }
+          to   { transform: translateY(-55px); opacity: 0; }
+        }
+        @keyframes qIn {
+          from { transform: translateY(55px); opacity: 0; }
+          to   { transform: translateY(0);    opacity: 1; }
+        }
         ::-webkit-scrollbar { width: 4px }
         ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.25); border-radius: 4px }
         ::-webkit-scrollbar-track { background: transparent }
       `}</style>
 
-      <div style={{ width:'100vw', height:'100vh', overflow:'hidden', background:'#030a0f' }}>
+      {/* Terminal overlay (left half) */}
+      <CodingTerminal open={termOpen} onSolve={navigateToWaypoint} />
+
+      {/* Split divider + close button */}
+      {termOpen && (
+        <div style={{
+          position:'fixed', top:0, left:'50vw', zIndex:201,
+          width:'0', height:'100vh',
+        }}>
+          <button
+            onClick={()=>setTermOpen(false)}
+            title="Close terminal"
+            style={{
+              position:'absolute', top:'20px', left:'-18px',
+              width:'36px', height:'36px', borderRadius:'50%',
+              background:'#0d1117',
+              border:'1px solid rgba(0,245,255,0.5)',
+              color:'rgba(0,245,255,0.8)',
+              fontSize:'14px', cursor:'pointer',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              boxShadow:'0 0 20px rgba(0,245,255,0.2)',
+              transition:'all 0.2s',
+              zIndex:202,
+            }}
+            onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,245,255,0.15)';e.currentTarget.style.boxShadow='0 0 28px rgba(0,245,255,0.4)'}}
+            onMouseLeave={e=>{e.currentTarget.style.background='#0d1117';e.currentTarget.style.boxShadow='0 0 20px rgba(0,245,255,0.2)'}}
+          >✕</button>
+        </div>
+      )}
+
+      {/* Terminal bar (shown when closed) */}
+      {!termOpen && <TerminalBar onClick={()=>setTermOpen(true)} />}
+
+      <Switch2DBar />
+      <div style={{
+        width: termOpen ? '50vw' : '100vw',
+        height:'100vh', overflow:'hidden', background:'#030a0f', paddingTop:'38px',
+        marginLeft: termOpen ? '50vw' : 0,
+        transition:'width 0.38s cubic-bezier(0.22,1,0.36,1), margin-left 0.38s cubic-bezier(0.22,1,0.36,1)',
+      }}>
         <CanvasErrorBoundary>
           <Canvas
             camera={{ fov:65, near:1, far:9000000 }}
@@ -1350,6 +2215,7 @@ export default function App() {
           </Canvas>
         </CanvasErrorBoundary>
 
+        {loaderVisible && <LoadingScreen fading={loaderFading} />}
         <Navbar activeSection={activeNav} onNav={navigateTo} />
         <FillerBar progress={fillerProgress} label={activeSection} />
         <HomePanel
