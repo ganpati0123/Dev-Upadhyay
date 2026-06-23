@@ -456,6 +456,7 @@ function Navbar({ activeSection, onNav }) {
         </a>
       </div>
     </nav>
+  </>
   )
 }
 
@@ -1410,6 +1411,497 @@ function ContactContent() {
   )
 }
 
+// ─── DSA Challenges ──────────────────────────────────────────────────────────
+const CHALLENGES = [
+  {
+    id:1,wp:1,fn:'reverseStr',
+    title:'STRING REVERSAL',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Reverse a string without using the built-in .reverse() method.',
+    examples:['reverseStr("hello")   →  "olleh"','reverseStr("ab")      →  "ba"'],
+    starter:`function reverseStr(s) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn reverseStr;')();if(fn('hello')!=='olleh')throw new Error("reverseStr('hello') → expected 'olleh'");if(fn('')!=='')throw new Error("reverseStr('') → expected ''");if(fn('ab')!=='ba')throw new Error("reverseStr('ab') → expected 'ba'")},
+  },
+  {
+    id:2,wp:2,fn:'findMax',
+    title:'FIND MAXIMUM',tag:'ARRAYS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return the maximum element in an array without using Math.max().',
+    examples:['findMax([3,1,4,1,5,9])  →  9','findMax([-5,-2,-8])     →  -2'],
+    starter:`function findMax(arr) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn findMax;')();if(fn([3,1,4,1,5,9,2,6])!==9)throw new Error('findMax([3,1,4,1,5,9,2,6]) → expected 9');if(fn([1])!==1)throw new Error('findMax([1]) → expected 1');if(fn([-5,-2,-8])!==-2)throw new Error('findMax([-5,-2,-8]) → expected -2')},
+  },
+  {
+    id:3,wp:3,fn:'fib',
+    title:'FIBONACCI NTH TERM',tag:'RECURSION',difficulty:'MEDIUM',diffColor:'#ffa500',
+    desc:'Return the nth Fibonacci number (0-indexed). fib(0)=0, fib(1)=1, fib(2)=1…',
+    examples:['fib(7)   →  13','fib(10)  →  55'],
+    starter:`function fib(n) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn fib;')();if(fn(0)!==0)throw new Error('fib(0) → expected 0');if(fn(1)!==1)throw new Error('fib(1) → expected 1');if(fn(7)!==13)throw new Error('fib(7) → expected 13');if(fn(10)!==55)throw new Error('fib(10) → expected 55')},
+  },
+  {
+    id:4,wp:4,fn:'isPalindrome',
+    title:'PALINDROME CHECK',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return true if the string reads the same backward as forward.',
+    examples:['isPalindrome("racecar")  →  true','isPalindrome("hello")    →  false'],
+    starter:`function isPalindrome(s) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn isPalindrome;')();if(fn('racecar')!==true)throw new Error("isPalindrome('racecar') → expected true");if(fn('hello')!==false)throw new Error("isPalindrome('hello') → expected false");if(fn('a')!==true)throw new Error("isPalindrome('a') → expected true")},
+  },
+  {
+    id:5,wp:5,fn:'sumArray',
+    title:'ARRAY SUM',tag:'ARRAYS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return the sum of all elements without using .reduce().',
+    examples:['sumArray([1,2,3,4,5])  →  15','sumArray([])           →  0'],
+    starter:`function sumArray(arr) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn sumArray;')();if(fn([1,2,3,4,5])!==15)throw new Error('sumArray([1,2,3,4,5]) → expected 15');if(fn([])!==0)throw new Error('sumArray([]) → expected 0');if(fn([-1,1])!==0)throw new Error('sumArray([-1,1]) → expected 0')},
+  },
+  {
+    id:6,wp:6,fn:'countVowels',
+    title:'COUNT VOWELS',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Count vowels (a,e,i,o,u) in a string. Case-insensitive.',
+    examples:['countVowels("riviera")  →  4','countVowels("HELLO")    →  2'],
+    starter:`function countVowels(s) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn countVowels;')();if(fn('riviera')!==4)throw new Error("countVowels('riviera') → expected 4");if(fn('hello')!==2)throw new Error("countVowels('hello') → expected 2");if(fn('AEIOU')!==5)throw new Error("countVowels('AEIOU') → expected 5")},
+  },
+  {
+    id:7,wp:7,fn:'factorial',
+    title:'FACTORIAL',tag:'MATH',difficulty:'EASY',diffColor:'#00ff88',
+    desc:'Return factorial of n. factorial(0) = 1.',
+    examples:['factorial(5)  →  120','factorial(6)  →  720'],
+    starter:`function factorial(n) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn factorial;')();if(fn(0)!==1)throw new Error('factorial(0) → expected 1');if(fn(5)!==120)throw new Error('factorial(5) → expected 120');if(fn(6)!==720)throw new Error('factorial(6) → expected 720')},
+  },
+  {
+    id:8,wp:8,fn:'twoSum',
+    title:'TWO SUM',tag:'HASH MAP',difficulty:'MEDIUM',diffColor:'#ffa500',
+    desc:'Return indices [i,j] of two numbers that add up to target.',
+    examples:['twoSum([2,7,11,15], 9)  →  [0,1]','twoSum([3,2,4], 6)      →  [1,2]'],
+    starter:`function twoSum(arr, target) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn twoSum;')();if(JSON.stringify(fn([2,7,11,15],9))!==JSON.stringify([0,1]))throw new Error('twoSum([2,7,11,15],9) → expected [0,1]');if(JSON.stringify(fn([3,2,4],6))!==JSON.stringify([1,2]))throw new Error('twoSum([3,2,4],6) → expected [1,2]')},
+  },
+  {
+    id:9,wp:9,fn:'removeDuplicates',
+    title:'REMOVE DUPLICATES',tag:'ARRAYS',difficulty:'MEDIUM',diffColor:'#ffa500',
+    desc:'Return a new array with all duplicates removed, preserving order.',
+    examples:['removeDuplicates([1,2,2,3,3,4])  →  [1,2,3,4]','removeDuplicates([1,1,1])         →  [1]'],
+    starter:`function removeDuplicates(arr) {\n  // write your solution here\n  \n}`,
+    validate(code){const fn=new Function(code+'\nreturn removeDuplicates;')();if(JSON.stringify(fn([1,2,2,3,3,4]))!==JSON.stringify([1,2,3,4]))throw new Error('removeDuplicates([1,2,2,3,3,4]) → expected [1,2,3,4]');if(JSON.stringify(fn([1,1,1]))!==JSON.stringify([1]))throw new Error('removeDuplicates([1,1,1]) → expected [1]');if(JSON.stringify(fn([]))!==JSON.stringify([]))throw new Error('removeDuplicates([]) → expected []')},
+  },
+]
+
+// ─── Terminal Bar ─────────────────────────────────────────────────────────────
+function TerminalBar({ onClick }) {
+  const [blink, setBlink] = useState(true)
+  useEffect(() => { const id=setInterval(()=>setBlink(b=>!b),530); return ()=>clearInterval(id) }, [])
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        position:'fixed', top:'9px', left:'50%', transform:'translateX(-50%)',
+        zIndex:150,
+        background:'rgba(13,17,23,0.96)',
+        border:'1px solid rgba(0,245,255,0.32)',
+        borderRadius:'8px',
+        padding:'5px 18px 5px 12px',
+        display:'flex', alignItems:'center', gap:'10px',
+        cursor:'pointer',
+        backdropFilter:'blur(16px)',
+        boxShadow:'0 0 28px rgba(0,245,255,0.1), inset 0 1px 0 rgba(255,255,255,0.05)',
+        transition:'border-color 0.2s, box-shadow 0.2s',
+        userSelect:'none',
+      }}
+      onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.7)';e.currentTarget.style.boxShadow='0 0 36px rgba(0,245,255,0.22)'}}
+      onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.32)';e.currentTarget.style.boxShadow='0 0 28px rgba(0,245,255,0.1)'}}
+    >
+      <div style={{display:'flex',gap:'6px',alignItems:'center',flexShrink:0}}>
+        <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#ff5f56',boxShadow:'0 0 4px #ff5f5688'}}/>
+        <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#ffbd2e',boxShadow:'0 0 4px #ffbd2e88'}}/>
+        <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#27c93f',boxShadow:'0 0 4px #27c93f88'}}/>
+      </div>
+      <div style={{
+        width:'1px',height:'16px',
+        background:'rgba(0,245,255,0.2)',
+        flexShrink:0,
+      }}/>
+      <span style={{color:'rgba(0,245,255,0.55)',fontSize:'12px',fontFamily:"Consolas,'Courier New',monospace"}}>riviera@fest:~$</span>
+      <span style={{color:'#ffffff',fontSize:'12px',fontFamily:"Consolas,'Courier New',monospace"}}> ./solve_challenges.sh</span>
+      <span style={{
+        color:'#00f5ff',fontSize:'14px',
+        fontFamily:"Consolas,'Courier New',monospace",
+        opacity:blink?1:0, transition:'opacity 0.08s',
+        marginLeft:'-6px',
+      }}>▌</span>
+      <div style={{
+        borderLeft:'1px solid rgba(0,245,255,0.2)',
+        paddingLeft:'10px', marginLeft:'2px',
+        color:'rgba(0,245,255,0.38)',fontSize:'10px',
+        fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',
+        flexShrink:0,
+      }}>OPEN EDITOR</div>
+    </div>
+  )
+}
+
+// ─── Coding Terminal ──────────────────────────────────────────────────────────
+function CodingTerminal({ open, onSolve }) {
+  const [currentQ, setCurrentQ] = useState(0)
+  const [codes, setCodes] = useState(() => CHALLENGES.map(c=>c.starter))
+  const [output, setOutput] = useState([])
+  const [status, setStatus] = useState('idle')
+  const [qLeaving, setQLeaving] = useState(false)
+  const [qEntering, setQEntering] = useState(false)
+  const [solved, setSolved] = useState(() => Array(9).fill(false))
+  const [cursorPos, setCursorPos] = useState({ln:1,col:1})
+  const textareaRef = useRef(null)
+  const outputRef = useRef(null)
+
+  const challenge = CHALLENGES[Math.min(currentQ, 8)]
+  const lineCount = Math.max(14, (codes[currentQ]||'').split('\n').length + 3)
+
+  const updateCursor = ta => {
+    const val = ta.value.slice(0, ta.selectionStart)
+    const lines = val.split('\n')
+    setCursorPos({ln:lines.length, col:lines[lines.length-1].length+1})
+  }
+
+  const runCode = () => {
+    if (status==='running') return
+    setStatus('running')
+    setOutput([{t:'cmd',v:`$ node solution.js --test`},{t:'dim',v:'Compiling JavaScript...'}])
+    setTimeout(()=>{
+      try {
+        challenge.validate(codes[currentQ])
+        setStatus('success')
+        setOutput([
+          {t:'cmd',v:`$ node solution.js --test`},
+          {t:'ok',v:''},
+          {t:'ok',v:`  ✓  Test case 1 — passed`},
+          {t:'ok',v:`  ✓  Test case 2 — passed`},
+          {t:'ok',v:`  ✓  Test case 3 — passed`},
+          {t:'ok',v:''},
+          {t:'ok',v:`  ✓  All tests passed for ${challenge.fn}()`},
+          {t:'ok',v:'  ─────────────────────────────────────'},
+          {t:'ok',v:`  ✓  Code has been successfully compiled and run`},
+          {t:'dim',v:''},
+          {t:'nav',v:`  ▶  Navigating to WAYPOINT_0${challenge.id}...`},
+        ])
+        if(outputRef.current) setTimeout(()=>{if(outputRef.current)outputRef.current.scrollTop=9999},50)
+        setSolved(prev=>{const n=[...prev];n[currentQ]=true;return n})
+        setTimeout(()=>{
+          onSolve(challenge.wp)
+          if(currentQ<8){
+            setQLeaving(true)
+            setTimeout(()=>{
+              setCurrentQ(q=>q+1)
+              setQLeaving(false)
+              setQEntering(true)
+              setStatus('idle')
+              setOutput([])
+              setTimeout(()=>setQEntering(false),600)
+            },550)
+          }
+        },1500)
+      } catch(e) {
+        setStatus('error')
+        setOutput([
+          {t:'cmd',v:`$ node solution.js --test`},
+          {t:'err',v:''},
+          {t:'err',v:`  ✗  ${e.message}`},
+          {t:'dim',v:''},
+          {t:'dim',v:'  Fix your code and try again.'},
+        ])
+        if(outputRef.current) setTimeout(()=>{if(outputRef.current)outputRef.current.scrollTop=9999},50)
+      }
+    },750)
+  }
+
+  if (!open) return null
+
+  const C = { bg:'#0d1117', sb:'#161b22', border:'#30363d', text:'#e6edf3', dim:'#8b949e', accent:'#00f5ff', ln:'#484f58' }
+
+  return (
+    <div style={{
+      position:'fixed',top:0,left:0,width:'50vw',height:'100vh',
+      background:C.bg,zIndex:200,
+      display:'flex',flexDirection:'column',
+      borderRight:`1px solid rgba(0,245,255,0.25)`,
+      fontFamily:"Consolas,'Courier New',monospace",
+      fontSize:'13px',
+      animation:'termSlideIn 0.4s cubic-bezier(0.22,1,0.36,1) both',
+    }}>
+
+      {/* macOS title bar */}
+      <div style={{
+        height:'38px',background:'#1c2128',
+        display:'flex',alignItems:'center',padding:'0 14px',gap:'12px',
+        borderBottom:`1px solid ${C.border}`,flexShrink:0,userSelect:'none',
+      }}>
+        <div style={{display:'flex',gap:'7px',alignItems:'center',flexShrink:0}}>
+          <div style={{width:'12px',height:'12px',borderRadius:'50%',background:'#ff5f56',boxShadow:'0 0 5px #ff5f5666'}}/>
+          <div style={{width:'12px',height:'12px',borderRadius:'50%',background:'#ffbd2e',boxShadow:'0 0 5px #ffbd2e66'}}/>
+          <div style={{width:'12px',height:'12px',borderRadius:'50%',background:'#27c93f',boxShadow:'0 0 5px #27c93f66'}}/>
+        </div>
+        <div style={{flex:1,display:'flex',justifyContent:'center'}}>
+          <span style={{color:C.dim,fontSize:'12px',letterSpacing:'0.02em'}}>
+            riviera@fest-2026 — ~/challenges/q{String(currentQ+1).padStart(2,'0')}_{challenge.fn}.js
+          </span>
+        </div>
+        <div style={{
+          background:'rgba(0,245,255,0.1)',border:'1px solid rgba(0,245,255,0.3)',
+          borderRadius:'5px',padding:'2px 10px',
+          color:C.accent,fontSize:'10px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
+        }}>Q{currentQ+1}/9</div>
+      </div>
+
+      {/* Tab row */}
+      <div style={{
+        height:'35px',background:C.sb,
+        display:'flex',alignItems:'stretch',
+        borderBottom:`1px solid ${C.border}`,
+        flexShrink:0,
+      }}>
+        <div style={{
+          display:'flex',alignItems:'center',gap:'7px',padding:'0 16px',
+          background:C.bg,
+          borderTop:`2px solid ${C.accent}`,
+          borderRight:`1px solid ${C.border}`,
+        }}>
+          <span style={{color:'#e8c700',fontSize:'11px'}}>JS</span>
+          <span style={{color:C.text,fontSize:'12px'}}>solution.js</span>
+          <span style={{color:status==='success'?'#27c93f':status==='error'?'#ff5f56':C.dim,fontSize:'9px'}}>
+            {status==='success'?'✓':status==='error'?'✗':'●'}
+          </span>
+        </div>
+        <div style={{display:'flex',alignItems:'center',padding:'0 14px',color:'#484f58',fontSize:'12px'}}>README.md</div>
+        <div style={{display:'flex',alignItems:'center',padding:'0 14px',color:'#484f58',fontSize:'12px'}}>tests.js</div>
+        <div style={{marginLeft:'auto',display:'flex',alignItems:'center',padding:'0 12px',gap:'8px'}}>
+          <span style={{color:'#484f58',fontSize:'10px',fontFamily:"'Orbitron',sans-serif"}}>Ctrl+↵</span>
+          <button
+            onClick={runCode}
+            disabled={status==='running'}
+            style={{
+              background:status==='running'?'rgba(46,160,67,0.2)':'#238636',
+              border:`1px solid ${status==='running'?'#2ea04355':'#2ea043'}`,
+              borderRadius:'5px',padding:'4px 16px',
+              color:status==='running'?'rgba(255,255,255,0.4)':'#fff',
+              fontSize:'11px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',
+              cursor:status==='running'?'not-allowed':'pointer',
+              display:'flex',alignItems:'center',gap:'6px',
+              boxShadow:status==='running'?'none':'0 0 16px rgba(35,134,54,0.45)',
+              transition:'all 0.2s',
+            }}
+          >
+            {status==='running'?<>⏳ RUNNING</>:<>▶ RUN</>}
+          </button>
+        </div>
+      </div>
+
+      {/* Main area */}
+      <div style={{flex:1,display:'flex',overflow:'hidden'}}>
+
+        {/* Sidebar */}
+        <div style={{
+          width:'196px',background:C.sb,
+          borderRight:`1px solid ${C.border}`,
+          flexShrink:0,overflowY:'auto',
+        }}>
+          <div style={{padding:'10px 12px 4px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.12em',textTransform:'uppercase',fontFamily:"'Orbitron',sans-serif"}}>Explorer</div>
+
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>OPEN EDITORS</div>
+          <div style={{padding:'3px 8px 3px 22px',background:'rgba(0,245,255,0.07)',display:'flex',alignItems:'center',gap:'6px',color:C.text,fontSize:'12px'}}>
+            <span style={{color:'#e8c700',fontSize:'10px'}}>JS</span> solution.js
+          </div>
+
+          <div style={{height:'6px'}}/>
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>RIVIERA_2026</div>
+          <div style={{padding:'3px 8px 3px 14px',display:'flex',alignItems:'center',gap:'5px',color:'#8b949e',cursor:'default',fontSize:'11px'}}>
+            <span>▼</span><span>📁</span><span>challenges</span>
+          </div>
+
+          {CHALLENGES.map((c,i)=>(
+            <div
+              key={i}
+              onClick={()=>{if(solved[i]||i===currentQ){setCurrentQ(i);setStatus('idle');setOutput([])}}}
+              style={{
+                padding:'3px 8px 3px 28px',
+                display:'flex',alignItems:'center',gap:'5px',
+                color:i===currentQ?C.text:solved[i]?'#27c93f':'#484f58',
+                background:i===currentQ?'rgba(0,245,255,0.07)':'transparent',
+                cursor:solved[i]||i===currentQ?'pointer':'default',
+                fontSize:'11px',transition:'background 0.15s',
+              }}
+              onMouseEnter={e=>{if(solved[i]||i===currentQ)e.currentTarget.style.background='rgba(255,255,255,0.05)'}}
+              onMouseLeave={e=>{e.currentTarget.style.background=i===currentQ?'rgba(0,245,255,0.07)':'transparent'}}
+            >
+              <span style={{color:solved[i]?'#27c93f':'#30363d',fontSize:'9px',flexShrink:0}}>{solved[i]?'✓':'○'}</span>
+              <span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>q{String(i+1).padStart(2,'0')}_{c.fn}.js</span>
+            </div>
+          ))}
+
+          <div style={{height:'8px'}}/>
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>OUTLINE</div>
+          <div style={{padding:'3px 8px 3px 22px',color:'#484f58',fontSize:'11px'}}>
+            <span style={{color:'#d2a8ff'}}>ƒ</span> {challenge.fn}()
+          </div>
+          <div style={{padding:'3px 8px 3px 22px',color:'#484f58',fontSize:'11px'}}>
+            <span style={{color:'#79c0ff'}}>⇄</span> {challenge.tag}
+          </div>
+        </div>
+
+        {/* Editor + bottom panes */}
+        <div style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden'}}>
+
+          {/* Code editor */}
+          <div style={{flex:1,display:'flex',overflow:'hidden',minHeight:0}}>
+            {/* Line numbers */}
+            <div style={{
+              width:'44px',background:C.bg,
+              borderRight:'1px solid rgba(255,255,255,0.04)',
+              padding:'12px 0',textAlign:'right',paddingRight:'8px',
+              color:C.ln,fontSize:'12px',lineHeight:'20px',
+              overflowY:'hidden',userSelect:'none',flexShrink:0,
+            }}>
+              {Array.from({length:lineCount},(_,i)=>i+1).map(n=>(
+                <div key={n} style={{height:'20px',color:n===cursorPos.ln?'#adbac7':C.ln,background:n===cursorPos.ln?'rgba(255,255,255,0.03)':'transparent'}}>{n}</div>
+              ))}
+            </div>
+            {/* Code textarea */}
+            <div style={{flex:1,position:'relative',overflow:'hidden'}}>
+              <textarea
+                ref={textareaRef}
+                value={codes[currentQ]}
+                onChange={e=>{const nc=[...codes];nc[currentQ]=e.target.value;setCodes(nc);updateCursor(e.target)}}
+                onClick={e=>updateCursor(e.target)}
+                onKeyUp={e=>updateCursor(e.target)}
+                onKeyDown={e=>{
+                  if(e.key==='Tab'){e.preventDefault();const s=e.target.selectionStart,end=e.target.selectionEnd,v=codes[currentQ];const nc=[...codes];nc[currentQ]=v.slice(0,s)+'  '+v.slice(end);setCodes(nc);setTimeout(()=>{if(textareaRef.current){textareaRef.current.selectionStart=s+2;textareaRef.current.selectionEnd=s+2}},0)}
+                  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runCode()}
+                }}
+                spellCheck={false}
+                style={{
+                  width:'100%',height:'100%',
+                  background:'transparent',
+                  color:'#e6edf3',
+                  border:'none',outline:'none',
+                  fontFamily:"Consolas,'Courier New',monospace",
+                  fontSize:'13px',lineHeight:'20px',
+                  padding:'12px 16px',
+                  resize:'none',overflowY:'auto',
+                  caretColor:'#00f5ff',
+                  whiteSpace:'pre',
+                  tabSize:2,
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Bottom panes */}
+          <div style={{
+            height:'235px',background:'#161b22',
+            borderTop:`1px solid ${C.border}`,
+            display:'flex',flexShrink:0,
+          }}>
+            {/* Output panel */}
+            <div style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden',borderRight:`1px solid ${C.border}`}}>
+              <div style={{
+                height:'30px',background:'#1c2128',
+                borderBottom:`1px solid ${C.border}`,
+                display:'flex',alignItems:'stretch',padding:'0 4px',
+                flexShrink:0,
+              }}>
+                <div style={{display:'flex',alignItems:'center',padding:'0 12px',borderBottom:`1.5px solid ${C.accent}`,color:C.accent,fontSize:'11px',letterSpacing:'0.05em'}}>TERMINAL</div>
+                <div style={{display:'flex',alignItems:'center',padding:'0 10px',color:'#484f58',fontSize:'11px'}}>OUTPUT</div>
+                <div style={{display:'flex',alignItems:'center',padding:'0 10px',color:status==='error'?'#ff5f56':'#484f58',fontSize:'11px'}}>
+                  PROBLEMS{status==='error'&&<span style={{background:'#ff5f56',color:'#fff',borderRadius:'3px',padding:'0 4px',fontSize:'9px',marginLeft:'4px'}}>1</span>}
+                </div>
+              </div>
+              <div ref={outputRef} style={{
+                flex:1,padding:'8px 14px',overflowY:'auto',
+                fontFamily:"Consolas,'Courier New',monospace",fontSize:'12px',lineHeight:'19px',
+              }}>
+                {output.length===0&&(
+                  <span style={{color:'#484f58'}}>{'>'} Press <span style={{color:'#2ea043'}}>▶ RUN</span> or <span style={{color:C.accent}}>Ctrl+Enter</span> to execute</span>
+                )}
+                {output.map((line,i)=>(
+                  <div key={i} style={{color:line.t==='cmd'?C.accent:line.t==='ok'?'#27c93f':line.t==='err'?'#ff5f56':line.t==='nav'?'#ffa500':'#8b949e'}}>{line.v}</div>
+                ))}
+              </div>
+            </div>
+
+            {/* Challenge panel */}
+            <div style={{width:'235px',flexShrink:0,display:'flex',flexDirection:'column',overflow:'hidden'}}>
+              <div style={{
+                height:'30px',background:'#1c2128',
+                borderBottom:`1px solid ${C.border}`,
+                display:'flex',alignItems:'center',padding:'0 12px',
+                flexShrink:0,
+              }}>
+                <span style={{color:C.accent,fontSize:'11px',letterSpacing:'0.05em',paddingBottom:'4px',borderBottom:`1.5px solid ${C.accent}`}}>CHALLENGE</span>
+              </div>
+              <div style={{
+                flex:1,overflowY:'auto',padding:'10px 12px',
+                animation:qLeaving?'qOut 0.5s ease forwards':qEntering?'qIn 0.55s ease forwards':'none',
+              }}>
+                <div style={{display:'flex',alignItems:'center',gap:'5px',marginBottom:'5px',flexWrap:'wrap'}}>
+                  <span style={{color:'rgba(0,245,255,0.5)',fontSize:'10px',fontFamily:"'Orbitron',sans-serif"}}>Q{currentQ+1}/9</span>
+                  <span style={{
+                    color:challenge.diffColor,fontSize:'9px',
+                    border:`1px solid ${challenge.diffColor}44`,
+                    borderRadius:'3px',padding:'1px 5px',
+                    fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em',
+                  }}>{challenge.difficulty}</span>
+                  <span style={{color:'#484f58',fontSize:'9px',fontFamily:"'Orbitron',sans-serif"}}>{challenge.tag}</span>
+                </div>
+                <div style={{color:C.text,fontSize:'12px',fontWeight:600,marginBottom:'5px',letterSpacing:'0.03em'}}>{challenge.title}</div>
+                <div style={{color:C.dim,fontSize:'11px',lineHeight:'16px',marginBottom:'8px'}}>{challenge.desc}</div>
+                <div style={{borderTop:`1px solid ${C.border}`,paddingTop:'6px',marginBottom:'8px'}}>
+                  {challenge.examples.map((ex,i)=>(
+                    <div key={i} style={{color:'#a5d6ff',fontSize:'10px',fontFamily:"Consolas,monospace",marginBottom:'3px'}}>{ex}</div>
+                  ))}
+                </div>
+                <div style={{display:'flex',gap:'4px',flexWrap:'wrap'}}>
+                  {CHALLENGES.map((_,i)=>(
+                    <div key={i} title={`Q${i+1}`} style={{
+                      width:'9px',height:'9px',borderRadius:'50%',
+                      background:solved[i]?'#27c93f':i===currentQ?C.accent:'#21262d',
+                      border:`1px solid ${solved[i]?'#27c93f':i===currentQ?C.accent:'#30363d'}`,
+                      boxShadow:i===currentQ?`0 0 6px ${C.accent}55`:'none',
+                      transition:'all 0.3s',
+                    }}/>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Status bar */}
+      <div style={{
+        height:'24px',background:'rgba(0,245,255,0.11)',
+        borderTop:'1px solid rgba(0,245,255,0.2)',
+        display:'flex',alignItems:'center',padding:'0 12px',gap:'16px',
+        flexShrink:0,userSelect:'none',
+      }}>
+        <span style={{color:C.accent,fontSize:'11px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◈ RIVIERA FEST 2026</span>
+        <div style={{display:'flex',gap:'3px',alignItems:'center'}}>
+          <span style={{color:'#27c93f',fontSize:'10px'}}>◉</span>
+          <span style={{color:C.dim,fontSize:'11px'}}>main</span>
+        </div>
+        <span style={{color:C.dim,fontSize:'11px'}}>JavaScript</span>
+        <span style={{color:C.dim,fontSize:'11px'}}>UTF-8</span>
+        <span style={{color:C.dim,fontSize:'11px'}}>Ln {cursorPos.ln}, Col {cursorPos.col}</span>
+        <div style={{marginLeft:'auto'}}>
+          <span style={{
+            color:status==='success'?'#27c93f':status==='error'?'#ff5f56':status==='running'?'#ffa500':C.dim,
+            fontSize:'11px',fontFamily:"Consolas,monospace",
+          }}>
+            {status==='success'?'✓ ALL TESTS PASSED':status==='error'?'✗ TEST FAILED':status==='running'?'⏳ COMPILING...':'○ READY'}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
   const sharedRefs = useRef({
@@ -1432,9 +1924,22 @@ export default function App() {
   const [activeSection,setActiveSection] = useState(null)
   const [scrollsLeft, setScrollsLeft] = useState(SCROLL_THRESHOLD)
   const [activeNav,   setActiveNav]   = useState('home')
+  const [termOpen,    setTermOpen]    = useState(false)
 
   const scrollLock = useRef({ lockedWpIdx: -1, count: 0 })
   const time = useCountdown()
+
+  const navigateToWaypoint = useCallback((wpIdx) => {
+    sharedRefs.targetT.current = wpIdx
+    sharedRefs.autoYaw.current = false
+    const wpData = sharedRefs.wpsRef.current[wpIdx]
+    if (wpData) {
+      sharedRefs.yaw.current = wpData.yaw
+      sharedRefs.pitch.current = -0.04
+    }
+    scrollLock.current = { lockedWpIdx: -1, count: 0 }
+    setScrollsLeft(SCROLL_THRESHOLD)
+  }, [])
 
   useEffect(() => {
     if (!ready) return
@@ -1591,7 +2096,7 @@ export default function App() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { overflow: hidden; cursor: crosshair; }
         @keyframes scanLine {
@@ -1636,13 +2141,63 @@ export default function App() {
           from { opacity:0; transform:translateY(-8px); }
           to   { opacity:1; transform:translateY(0); }
         }
+        @keyframes termSlideIn {
+          from { transform: translateX(-100%); opacity: 0; }
+          to   { transform: translateX(0);     opacity: 1; }
+        }
+        @keyframes qOut {
+          from { transform: translateY(0);    opacity: 1; }
+          to   { transform: translateY(-55px); opacity: 0; }
+        }
+        @keyframes qIn {
+          from { transform: translateY(55px); opacity: 0; }
+          to   { transform: translateY(0);    opacity: 1; }
+        }
         ::-webkit-scrollbar { width: 4px }
         ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.25); border-radius: 4px }
         ::-webkit-scrollbar-track { background: transparent }
       `}</style>
 
+      {/* Terminal overlay (left half) */}
+      <CodingTerminal open={termOpen} onSolve={navigateToWaypoint} />
+
+      {/* Split divider + close button */}
+      {termOpen && (
+        <div style={{
+          position:'fixed', top:0, left:'50vw', zIndex:201,
+          width:'0', height:'100vh',
+        }}>
+          <button
+            onClick={()=>setTermOpen(false)}
+            title="Close terminal"
+            style={{
+              position:'absolute', top:'20px', left:'-18px',
+              width:'36px', height:'36px', borderRadius:'50%',
+              background:'#0d1117',
+              border:'1px solid rgba(0,245,255,0.5)',
+              color:'rgba(0,245,255,0.8)',
+              fontSize:'14px', cursor:'pointer',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              boxShadow:'0 0 20px rgba(0,245,255,0.2)',
+              transition:'all 0.2s',
+              zIndex:202,
+            }}
+            onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,245,255,0.15)';e.currentTarget.style.boxShadow='0 0 28px rgba(0,245,255,0.4)'}}
+            onMouseLeave={e=>{e.currentTarget.style.background='#0d1117';e.currentTarget.style.boxShadow='0 0 20px rgba(0,245,255,0.2)'}}
+          >✕</button>
+        </div>
+      )}
+
+      {/* Terminal bar (shown when closed) */}
+      {!termOpen && <TerminalBar onClick={()=>setTermOpen(true)} />}
+
       <Switch2DBar />
-      <div style={{ width:'100vw', height:'100vh', overflow:'hidden', background:'#030a0f', paddingTop:'38px' }}>
+      <div style={{
+        width: termOpen ? '50vw' : '100vw',
+        height:'100vh', overflow:'hidden', background:'#030a0f', paddingTop:'38px',
+        marginLeft: termOpen ? '50vw' : 0,
+        transition:'width 0.38s cubic-bezier(0.22,1,0.36,1), margin-left 0.38s cubic-bezier(0.22,1,0.36,1)',
+      }}>
         <CanvasErrorBoundary>
           <Canvas
             camera={{ fov:65, near:1, far:9000000 }}
