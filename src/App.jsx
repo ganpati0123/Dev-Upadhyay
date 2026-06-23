@@ -136,7 +136,7 @@ function Switch2DBar() {
         letterSpacing:'0.1em', color:'#00f5ff',
         textTransform:'uppercase',
         whiteSpace:'nowrap',
-      }}>SWITCH TO 2D</span>
+      }}></span>
     </div>
   )
 }
@@ -189,14 +189,14 @@ function LoadingScreen({ fading }) {
         color:'rgba(0,245,255,0.5)', fontSize:'0.6rem',
         letterSpacing:'0.4em', marginBottom:'16px',
         animation:'blinkDot 1.5s ease-in-out infinite',
-      }}>◉ SYSTEM BOOT</div>
+      }}></div>
 
       <div style={{
         fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
         color:'#ffffff', letterSpacing:'0.08em',
         textShadow:'0 0 40px rgba(255,255,255,0.15)',
         lineHeight:1,
-      }}>RIVIERA</div>
+      }}></div>
       <div style={{
         fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
         letterSpacing:'0.08em', lineHeight:1,
@@ -204,12 +204,12 @@ function LoadingScreen({ fading }) {
         WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
         filter:'drop-shadow(0 0 18px #ff008077)',
         marginBottom:'8px',
-      }}>FEST 2026</div>
+      }}></div>
 
       <div style={{
         color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
         letterSpacing:'0.3em', marginBottom:'48px',
-      }}>ENTERING THE DIGITAL ARENA</div>
+      }}></div>
 
       {/* Progress bar */}
       <div style={{width:'clamp(220px,40vw,380px)', marginBottom:'12px'}}>
@@ -231,7 +231,7 @@ function LoadingScreen({ fading }) {
       <div style={{
         color:'rgba(0,245,255,0.5)', fontSize:'0.5rem',
         letterSpacing:'0.2em',
-      }}>LOADING ENVIRONMENT{dots}</div>
+      }}></div>
     </div>
   )
 }
@@ -367,7 +367,7 @@ function NeonCorners({ color='#00f5ff', size=28, thick=3 }) {
 
 // ─── Riviera Navbar ─────────────────────────────────────────────────────────
 function Navbar({ activeSection, onNav }) {
-  const links = ['Home','Schedule','Activities','Sponsors','Gallery','Contact']
+  const links = ['','','','','','']
   const [menuOpen, setMenuOpen] = useState(false)
   const w = useWindowWidth()
   const isMobile = w <= 500
@@ -398,17 +398,18 @@ function Navbar({ activeSection, onNav }) {
             fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.22em',
             textTransform:'uppercase',
             textShadow:'0 0 12px rgba(200,30,30,0.4)',
-          }}>RIVIERA</span>
+          }}></span>
         </div>
 
         {/* Desktop links */}
         {!isMobile && (
           <div style={{display:'flex', alignItems:'center', gap:'2px'}}>
-            {links.map(link => {
-              const key = link.toLowerCase()
+            {links.map((link, idx) => {
+              const navKeys = ['home','schedule','activities','sponsors','gallery','contact']
+              const key = navKeys[idx]
               const isActive = activeSection === key
               return (
-                <button key={link} onClick={() => handleNav(key)} style={{
+                <button key={idx} onClick={() => handleNav(key)} style={{
                   background:'none',
                   border: isActive ? '1px solid rgba(220,50,50,0.55)' : '1px solid transparent',
                   borderRadius:'3px', cursor:'pointer', padding:'5px 16px',
@@ -440,7 +441,7 @@ function Navbar({ activeSection, onNav }) {
           onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(200,40,40,0.6)'}}
           onClick={() => onNav('schedule')}
         >
-          ENTER GAMES
+          
           <svg width='9' height='9' viewBox='0 0 10 10' fill='none'>
             <path d='M2 8L8 2M8 2H3M8 2V7' stroke='rgba(255,255,255,0.7)' strokeWidth='1.4' strokeLinecap='round'/>
           </svg>
@@ -472,9 +473,9 @@ function CountdownBox({ time, isMobile }) {
         display:'flex', alignItems:'center', justifyContent:'space-between',
         marginBottom:'4px',
       }}>
-        <span style={{color:'rgba(0,245,255,0.6)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.2em'}}>◉ SYSTEM INTERFACE</span>
+        <span style={{color:'rgba(0,245,255,0.6)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.2em'}}></span>
         <span style={{color:'#00ff88',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em',
-          textShadow:'0 0 8px #00ff88', animation:'blinkDot 1.2s ease-in-out infinite'}}>◈ ACTIVE</span>
+          textShadow:'0 0 8px #00ff88', animation:'blinkDot 1.2s ease-in-out infinite'}}></span>
       </div>
       <div style={{height:'1px',background:'rgba(0,245,255,0.15)',margin: isMobile ? '5px 0 8px' : '8px 0 14px'}}/>
       <div style={{textAlign:'center',marginBottom: isMobile ? '4px' : '8px'}}>
@@ -483,26 +484,25 @@ function CountdownBox({ time, isMobile }) {
           fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
           textShadow:'0 0 24px rgba(255,238,0,0.7)',
         }}>
-          {pad(time.d)}:{pad(time.h)}:{pad(time.m)}
         </span>
       </div>
       <div style={{display:'flex',justifyContent:'center',gap: isMobile ? '20px' : '38px',marginBottom: isMobile ? '8px' : '14px'}}>
-        {['DAYS','HOURS','MINUTES'].map((l,i)=>(
+        {['','',''].map((l,i)=>(
           <span key={i} style={{color:'rgba(255,255,255,0.45)',fontSize:'0.45rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{l}</span>
         ))}
       </div>
       <div style={{display:'flex',justifyContent:'space-between',marginTop:'4px'}}>
         <div>
-          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}>EVENT DATE</div>
-          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}>18 - 20 MAY</div>
+          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}></div>
+          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}></div>
         </div>
         <div style={{textAlign:'right'}}>
-          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}>LOCATION</div>
-          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}>HIT HALDIA</div>
+          <div style={{color:'rgba(0,245,255,0.45)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',marginBottom:'2px'}}></div>
+          <div style={{color:'rgba(255,255,255,0.8)',fontSize:'0.6rem',fontFamily:"'Orbitron',sans-serif",fontWeight:600}}></div>
         </div>
       </div>
       <div style={{display:'flex',gap:'8px',marginTop:'12px'}}>
-        {['ENTRY OPEN','PROTOCOL READY'].map((t,i)=>(
+        {['',''].map((t,i)=>(
           <div key={i} style={{
             flex:1, textAlign:'center',
             border:`1px solid ${i===0?'rgba(0,245,255,0.4)':'rgba(255,0,128,0.4)'}`,
@@ -538,7 +538,7 @@ function HomePanel({ visible, onEnter, time }) {
         color:'rgba(0,245,255,0.6)', fontSize:'0.38rem',
         fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.22em',
         marginBottom:'5px', textAlign:'center',
-      }}>◉ PROTOCOL INITIATED</div>
+      }}></div>
 
       <div style={{
         fontFamily:"'Orbitron',sans-serif", fontWeight:900,
@@ -546,7 +546,7 @@ function HomePanel({ visible, onEnter, time }) {
         letterSpacing:'0.04em', textAlign:'center',
         textShadow:'0 0 30px rgba(255,255,255,0.2)',
         animation:'titleFlicker 6s ease-in-out infinite',
-      }}>RIVIERA FEST</div>
+      }}></div>
 
       <div style={{
         fontFamily:"'Orbitron',sans-serif", fontWeight:900,
@@ -555,13 +555,13 @@ function HomePanel({ visible, onEnter, time }) {
         WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
         filter:'drop-shadow(0 0 16px #ff008088)',
         marginBottom:'6px',
-      }}>2026</div>
+      }}></div>
 
       <div style={{
         color:'rgba(0,245,255,0.8)', fontSize:'0.42rem',
         fontFamily:"'Orbitron',sans-serif", fontWeight:700,
         letterSpacing:'0.18em', marginBottom:'8px', textAlign:'center',
-      }}>ENTER THE DIGITAL ARENA</div>
+      }}></div>
 
       <CountdownBox time={time} isMobile={true}/>
 
@@ -573,7 +573,7 @@ function HomePanel({ visible, onEnter, time }) {
           color:'#fff', fontSize:'0.42rem',
           fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700,
           cursor:'pointer', boxShadow:'0 0 20px rgba(255,0,128,0.4)',
-        }}>⚡ ENTER GAMES</button>
+        }}></button>
         <button style={{
           flex:1,
           background:'transparent', border:'1.5px solid rgba(0,245,255,0.4)',
@@ -581,11 +581,11 @@ function HomePanel({ visible, onEnter, time }) {
           color:'rgba(0,245,255,0.85)', fontSize:'0.42rem',
           fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
           cursor:'pointer',
-        }}>◈ PROTOCOL</button>
+        }}></button>
       </div>
 
       <div style={{display:'flex',justifyContent:'center',gap:'18px',marginTop:'8px'}}>
-        {[['3','DAYS'],['50+','EVENTS'],['10K+','PLAYERS']].map(([val,lbl],i)=>(
+        {[['',''],['',''],['','']].map(([val,lbl],i)=>(
           <div key={i} style={{textAlign:'center'}}>
             <div style={{color:'#fff',fontSize:'0.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif"}}>{val}</div>
             <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.3rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{lbl}</div>
@@ -615,7 +615,7 @@ function HomePanel({ visible, onEnter, time }) {
           marginBottom:'14px', display:'flex', alignItems:'center', gap:'10px',
         }}>
           <span style={{display:'inline-block',width:'40px',height:'1px',background:'rgba(0,245,255,0.5)'}}/>
-          PROTOCOL INITIATED
+          
           <span style={{display:'inline-block',width:'40px',height:'1px',background:'rgba(0,245,255,0.5)'}}/>
         </div>
 
@@ -625,7 +625,7 @@ function HomePanel({ visible, onEnter, time }) {
           lineHeight:1.0, color:'#ffffff', letterSpacing:'0.04em',
           textShadow:'0 0 40px rgba(255,255,255,0.2)', marginBottom:'2px',
           animation:'titleFlicker 6s ease-in-out infinite',
-        }}>RIVIERA<br/>FEST</div>
+        }}></div>
 
         <div style={{
           fontFamily:"'Orbitron',sans-serif", fontWeight:900,
@@ -634,22 +634,19 @@ function HomePanel({ visible, onEnter, time }) {
           WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
           letterSpacing:'0.04em', marginBottom:'18px',
           filter:'drop-shadow(0 0 20px #ff008088)',
-        }}>2026</div>
+        }}></div>
 
         <div style={{
           color:'rgba(0,245,255,0.9)', fontSize:'0.85rem',
           fontFamily:"'Orbitron',sans-serif", fontWeight:700,
           letterSpacing:'0.26em', marginBottom:'20px',
           textShadow:'0 0 16px #00f5ff66',
-        }}>ENTER THE DIGITAL ARENA</div>
+        }}></div>
 
         <p style={{
           color:'rgba(255,255,255,0.6)', fontSize:'0.9rem', lineHeight:1.75,
           maxWidth:'420px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif",
         }}>
-          The arena awaits. A convergence of technology, innovation,
-          and relentless competition — where only the extraordinary survive.
-          Three days. One protocol. No mercy.
         </p>
 
         <div style={{display:'flex',gap:'14px',flexWrap:'wrap',marginBottom:'40px'}}>
@@ -664,7 +661,7 @@ function HomePanel({ visible, onEnter, time }) {
             onMouseEnter={e=>{e.currentTarget.style.boxShadow='0 0 48px rgba(255,0,128,0.7)'}}
             onMouseLeave={e=>{e.currentTarget.style.boxShadow='0 0 28px rgba(255,0,128,0.45)'}}
           >
-            ENTER THE GAMES <span style={{fontSize:'1rem'}}>→</span>
+            <span style={{fontSize:'1rem'}}></span>
           </button>
           <button style={{
             background:'transparent', border:'1.5px solid rgba(0,245,255,0.45)',
@@ -675,11 +672,11 @@ function HomePanel({ visible, onEnter, time }) {
           }}
             onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.9)';e.currentTarget.style.color='#00f5ff'}}
             onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.45)';e.currentTarget.style.color='rgba(0,245,255,0.85)'}}
-          >◈ VIEW PROTOCOL</button>
+          ></button>
         </div>
 
         <div style={{display:'flex',gap:'32px'}}>
-          {[['3','DAYS'],['50+','EVENTS'],['10K+','PLAYERS']].map(([val,lbl],i)=>(
+          {[['',''],['',''],['','']].map(([val,lbl],i)=>(
             <div key={i}>
               <div style={{color:'#ffffff',fontSize:'1.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif",textShadow:'0 0 20px rgba(255,255,255,0.3)'}}>{val}</div>
               <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.18em'}}>{lbl}</div>
@@ -733,7 +730,7 @@ function ScrollIndicator({ visible }) {
         fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.2em', fontWeight:600,
         textShadow:'0 0 10px rgba(0,245,255,0.4)',
         whiteSpace:'nowrap',
-      }}>SCROLL TO MOVE</span>
+      }}></span>
 
       {/* down arrows */}
       <div style={{display:'flex',flexDirection:'column',alignItems:'center',animation:'arrowDown 1.5s ease-in-out infinite'}}>
@@ -923,7 +920,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
               marginBottom: isMobile ? '4px' : '8px', display:'flex', alignItems:'center', gap:'8px',
             }}>
               {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
-              ◈ {info.tag} ◈
+              
               {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
             </div>
             <h2 style={{
@@ -933,7 +930,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
               fontFamily:"'Orbitron',sans-serif",
               letterSpacing:'0.1em',
               animation:'titleGlitch 8s ease-in-out infinite',
-            }}>{info.title}</h2>
+            }}></h2>
           </div>
 
           {/* Scroll counter */}
@@ -953,7 +950,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
               fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.13em', marginLeft:'10px',
               whiteSpace:'nowrap',
             }}>
-              {scrollsLeft>0 ? `${scrollsLeft} TO ADVANCE` : 'SCROLL ›'}
+              {''}
             </span>
           </div>
         </div>
@@ -983,7 +980,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
             color:'rgba(0,245,255,0.3)', fontSize:'0.44rem',
             fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em',
             whiteSpace:'nowrap', flexShrink:0,
-          }}>◉ RIVIERA 2026</span>
+          }}></span>
         </div>
 
         {/* Bottom scan bar */}
@@ -1000,22 +997,22 @@ function SectionPanel({ section, visible, scrollsLeft }) {
 // ─── Schedule Content ────────────────────────────────────────────────────────
 function ScheduleContent() {
   const [day, setDay] = useState(0)
-  const days = ['SECTOR 01','SECTOR 02','FINAL PHASE']
+  const days = ['','','']
   const events = [
     [
-      { time:'09:00', title:'Digital Combat', desc:'Enter the arena where strategy, skill, and survival instincts collide in a brutal gaming showdown.', num:'01', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'11:00', title:'Hidden Protocol R-I', desc:'Navigate through layers of mystery and deception — the first elimination round begins.', num:'02', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'14:00', title:'Crimson Runway', desc:'Style meets danger on the stage where fashion becomes a weapon of self-expression.', num:'03', venue:'Checkpoint 01', seats:'Sector PM' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
     ],
     [
-      { time:'07:54', title:'Opening Protocol', desc:'The games are formally declared active — the culling begins now.', num:'01', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'07:30', title:'Synchronized Assault', desc:'Coordinated movement, relentless energy — the stage trembles under collective force.', num:'02', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'09:00', title:'Open Domain', desc:'Raw talent, unfiltered voices — step into the arena and claim your moment.', num:'03', venue:'Checkpoint 01', seats:'Sector PM' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
     ],
     [
-      { time:'07:30', title:'Hidden Protocol — Final', desc:'The last survivors face the ultimate treasure pursuit. No second chances.', num:'01', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'14:30', title:'Digital Combat — Finals', desc:'Championship combat. The strongest players battle for the title.', num:'02', venue:'Checkpoint 01', seats:'Sector PM' },
-      { time:'20:00', title:'Crimson Stage', desc:'The grand cultural showdown — where art, music, and performance ignite the final night.', num:'03', venue:'Checkpoint 01', seats:'Sector PM' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
+      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
     ],
   ]
   return (
@@ -1055,13 +1052,13 @@ function ScheduleContent() {
             }}>{ev.num}</div>
             <div style={{flex:1}}>
               <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'3px'}}>
-                <span style={{color:'rgba(0,245,255,0.5)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>ACTIVATION — {ev.time}</span>
+                <span style={{color:'rgba(0,245,255,0.5)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
               </div>
               <div style={{color:'#ffffff',fontSize:'0.95rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom:'3px',textTransform:'uppercase'}}>{ev.title}</div>
               <div style={{color:'rgba(255,255,255,0.5)',fontSize:'0.75rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.4,marginBottom:'6px'}}>{ev.desc}</div>
               <div style={{display:'flex',gap:'14px'}}>
-                <span style={{color:'rgba(0,245,255,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◉ {ev.venue}</span>
-                <span style={{color:'rgba(255,0,128,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◈ {ev.seats}</span>
+                <span style={{color:'rgba(0,245,255,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}></span>
+                <span style={{color:'rgba(255,0,128,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}></span>
               </div>
             </div>
           </div>
@@ -1076,15 +1073,15 @@ function ActivitiesContent() {
   const pw = useWindowWidth()
   const m = pw <= 500
   const activities = [
-    { sector:'RECON-01', tag:'RECON', icon:'◉', name:'Hidden Protocol', desc:'Navigate a web of encoded clues across the arena. Decode, pursue, and outmaneuver rival squads in a high-stakes survival pursuit.', status:'ACTIVE' },
-    { sector:'PERFORMANCE-02', tag:'PERFORMANCE', icon:'♪', name:'Crimson Stage', desc:'Where performance becomes a weapon. Electrifying acts under crimson lights in the most intense cultural showdown.', status:'ACTIVE' },
-    { sector:'COMBAT-03', tag:'DIGITAL', icon:'⚙', name:'Digital Combat', desc:'Enter the digital battlefield. Only reflexes, strategy, and ruthless precision will determine the survivors.', status:'ACTIVE' },
+    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
+    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
+    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
   ]
   return (
     <div>
       <div style={{textAlign:'center',marginBottom: m ? '8px' : '22px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize: m ? '0.42rem' : '0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom: m ? '4px' : '8px'}}>◈ COMBAT DOMAINS ◈</div>
-        {!m && <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Each domain is a unique trial of skill, strategy, and survival. Choose your battlefield wisely.</p>}
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize: m ? '0.42rem' : '0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom: m ? '4px' : '8px'}}></div>
+        {!m && <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>}
       </div>
       <div style={{display:'grid',gridTemplateColumns: m ? 'repeat(3,1fr)' : 'repeat(3,1fr)',gap: m ? '6px' : '16px'}}>
         {activities.map((a,i)=>(
@@ -1102,11 +1099,11 @@ function ActivitiesContent() {
             onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.15)';e.currentTarget.style.background='linear-gradient(160deg,rgba(0,10,20,0.8),rgba(0,5,15,0.6))'}}
           >
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom: m ? '4px' : '12px'}}>
-              <span style={{color:'rgba(0,245,255,0.35)',fontSize: m ? '0.36rem' : '0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em'}}>{a.sector}</span>
+              <span style={{color:'rgba(0,245,255,0.35)',fontSize: m ? '0.36rem' : '0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em'}}></span>
               <span style={{
                 color:'#00ff88', fontSize: m ? '0.32rem' : '0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em',
                 border:'1px solid rgba(0,255,136,0.3)',borderRadius:'3px',padding: m ? '1px 3px' : '1px 5px',
-              }}>◉ {m ? '' : 'ACTIVE'}</span>
+              }}></span>
             </div>
             <div style={{fontSize: m ? '1rem' : '1.8rem',marginBottom: m ? '4px' : '10px',filter:'drop-shadow(0 0 10px rgba(0,245,255,0.6))'}}>{a.icon}</div>
             <div style={{color:'#ffffff',fontSize: m ? '0.6rem' : '1.1rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom: m ? '3px' : '8px',textTransform:'uppercase'}}>{a.name}</div>
@@ -1117,7 +1114,7 @@ function ActivitiesContent() {
               color:'rgba(0,245,255,0.7)',fontSize: m ? '0.36rem' : '0.52rem',
               fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
               cursor:'pointer',width:'100%',
-            }}>ACCESS →</button>
+            }}></button>
           </div>
         ))}
       </div>
@@ -1128,16 +1125,16 @@ function ActivitiesContent() {
 // ─── Sponsors Content ────────────────────────────────────────────────────────
 function SponsorsContent() {
   const sponsors = [
-    { tier:'TIER—ALPHA', name:'Sprite', bg:'#00a651', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'ACTIVE' },
-    { tier:'TIER—ALPHA', name:'Coca-Cola', bg:'#e61c24', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'ACTIVE' },
-    { tier:'TIER—BRAVO', name:'Fanta', bg:'#ff6b00', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'ACTIVE' },
-    { tier:'TIER—BRAVO', name:'Pepsi', bg:'#004b93', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'ACTIVE' },
+    { tier:'', name:'', bg:'#00a651', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
+    { tier:'', name:'', bg:'#e61c24', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
+    { tier:'', name:'', bg:'#ff6b00', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
+    { tier:'', name:'', bg:'#004b93', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
   ]
   return (
     <div>
       <div style={{textAlign:'center',marginBottom:'28px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ STRATEGIC ALLIES ◈</div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Organizations powering the games from behind the line.</p>
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}></div>
+        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'14px'}}>
         {sponsors.map((sp,i)=>(
@@ -1153,8 +1150,8 @@ function SponsorsContent() {
               background:'rgba(0,0,0,0.4)',
               borderBottom:'1px solid rgba(255,255,255,0.08)',
             }}>
-              <span style={{color:'rgba(255,255,255,0.45)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}>{sp.tier}</span>
-              <span style={{color:'#00ff88',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>◉ ACTIVE</span>
+              <span style={{color:'rgba(255,255,255,0.45)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}></span>
+              <span style={{color:'#00ff88',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
             </div>
             <div style={{
               padding:'36px 24px',
@@ -1177,8 +1174,8 @@ function SponsorsContent() {
               borderTop:'1px solid rgba(255,255,255,0.08)',
               display:'flex',justifyContent:'space-between',alignItems:'center',
             }}>
-              <span style={{color:'rgba(255,255,255,0.4)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>{sp.name.toUpperCase()}</span>
-              <span style={{color:'rgba(255,0,128,0.6)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif"}}>◈ ALLIED</span>
+              <span style={{color:'rgba(255,255,255,0.4)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
+              <span style={{color:'rgba(255,0,128,0.6)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif"}}></span>
             </div>
           </div>
         ))}
@@ -1205,7 +1202,7 @@ function GalleryGrid({ images, subtitle }) {
   return (
     <>
       <div style={{marginBottom:'10px'}}>
-        <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.82rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.5}}>{subtitle}</p>
+        <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.82rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.5}}></p>
       </div>
       <div style={{
         display:'grid',
@@ -1241,7 +1238,7 @@ function GalleryGrid({ images, subtitle }) {
               background:'rgba(0,0,0,0.55)',border:'1px solid rgba(0,245,255,0.3)',
               borderRadius:'3px',padding:'1px 6px',
               color:'rgba(0,245,255,0.7)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",
-            }}>FILE {String(i+1).padStart(2,'0')}</div>
+            }}></div>
           </div>
         ))}
       </div>
@@ -1298,7 +1295,7 @@ function GalleryContent() {
   return (
     <GalleryGrid
       images={images}
-      subtitle="Electrifying performances and relentless energy from the main combat stage."
+      subtitle=""
     />
   )
 }
@@ -1314,7 +1311,7 @@ function Gallery2Content() {
   return (
     <GalleryGrid
       images={images}
-      subtitle="Tactical creativity, strategic gaming, and high-stakes challenges beyond the digital battlefield."
+      subtitle=""
     />
   )
 }
@@ -1330,7 +1327,7 @@ function Gallery3Content() {
   return (
     <GalleryGrid
       images={images}
-      subtitle="The crowd ignited as the bass dropped in the final arena showdown."
+      subtitle=""
     />
   )
 }
@@ -1338,14 +1335,14 @@ function Gallery3Content() {
 // ─── Contact Content ─────────────────────────────────────────────────────────
 function ContactContent() {
   const people = [
-    { name:'HARSHITA', phone:'7209593922', photo:'/contact/harshita.jpg' },
-    { name:'BIBHUTI BISHAL', phone:'6201371315', photo:'/contact/bibhuti.jpg' },
+    { name:'', phone:'', photo:'/contact/harshita.jpg' },
+    { name:'', phone:'', photo:'/contact/bibhuti.jpg' },
   ]
   return (
     <div>
       <div style={{textAlign:'center',marginBottom:'28px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ COMMUNICATIONS ◈</div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Reach the command units directly.</p>
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}></div>
+        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'24px',maxWidth:'560px',margin:'0 auto'}}>
         {people.map((p,i)=>(
