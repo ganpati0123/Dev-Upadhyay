@@ -1601,7 +1601,7 @@ export default function App() {
             </Suspense>
           </Canvas>
         </CanvasErrorBoundary>
-
+        <ScrollIndicator visible={true} />
       </div>
     </>
   )
