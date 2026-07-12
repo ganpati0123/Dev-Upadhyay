@@ -6,7 +6,7 @@ import * as THREE from 'three'
 class CanvasErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { failed: false } }
   static getDerivedStateFromError() { return { failed: true } }
-  componentDidCatch() {}
+  componentDidCatch() { if (this.props.onFail) this.props.onFail() }
   render() { return this.state.failed ? null : this.props.children }
 }
 
@@ -2346,6 +2346,15 @@ export default function App() {
     return () => clearTimeout(t)
   }, [ready])
 
+  // Fallback: if 3D never loads (WebGL blocked, GLB 404, etc.),
+  // dismiss the loader after 6 s so the UI is still usable
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setReady(true)
+    }, 6000)
+    return () => clearTimeout(t)
+  }, [])
+
   const getDisplayWpIdx = useCallback((t) => {
     const rounded = Math.round(t)
     if (rounded in SECTION_AT && Math.abs(t - rounded) < 0.28) return rounded
@@ -2726,7 +2735,7 @@ export default function App() {
 
       <Switch2DBar />
       <div style={{ position:'fixed', top:0, left:0, right:0, bottom:0, overflow:'hidden', background:'#030a0f', transform:'translateZ(0)', WebkitTransform:'translateZ(0)' }}>
-        <CanvasErrorBoundary>
+        <CanvasErrorBoundary onFail={() => setReady(true)}>
           <Canvas
             camera={{ fov:65, near:1, far:9000000 }}
             gl={{ antialias:true }}
