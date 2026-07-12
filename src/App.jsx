@@ -3,6 +3,9 @@ import { useGLTF } from '@react-three/drei'
 import { useRef, useEffect, useState, Suspense, useCallback, Component } from 'react'
 import * as THREE from 'three'
 
+// Kick off GLB fetch immediately — before any component mounts
+useGLTF.preload('/futuristic_low-poly_city.glb')
+
 class CanvasErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { failed: false } }
   static getDerivedStateFromError() { return { failed: true } }
@@ -110,17 +113,21 @@ function Switch2DBar() {
 
 // ─── Loading Screen ─────────────────────────────────────────────────────────
 function LoadingScreen({ fading }) {
-  const [dots, setDots] = useState('')
   const [progress, setProgress] = useState(0)
+  const [phase, setPhase] = useState(0)
+  const PHASES = ['INITIALIZING SYSTEMS...','LOADING 3D CITY...','CALIBRATING WAYPOINTS...','LAUNCHING PORTFOLIO...']
+
   useEffect(() => {
-    const dotInterval = setInterval(() => {
-      setDots(d => d.length >= 3 ? '' : d + '.')
-    }, 400)
-    const progInterval = setInterval(() => {
-      setProgress(p => p >= 95 ? 95 : p + Math.random() * 8)
-    }, 300)
-    return () => { clearInterval(dotInterval); clearInterval(progInterval) }
+    let p = 0
+    const id = setInterval(() => {
+      p += Math.random() * 5 + 1.5
+      if (p >= 99) { p = 99; clearInterval(id) }
+      setProgress(p)
+      setPhase(Math.min(3, Math.floor(p / 25)))
+    }, 100)
+    return () => clearInterval(id)
   }, [])
+
   return (
     <div style={{
       position:'fixed', inset:0, zIndex:999,
@@ -131,40 +138,43 @@ function LoadingScreen({ fading }) {
       opacity: fading ? 0 : 1,
       transition: fading ? 'opacity 0.9s ease' : 'none',
       pointerEvents: fading ? 'none' : 'auto',
+      overflow:'hidden',
     }}>
+      {/* Grid background */}
+      <div style={{ position:'absolute',inset:0, backgroundImage:'linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px)', backgroundSize:'40px 40px', animation:'gridPulse 4s ease-in-out infinite', pointerEvents:'none' }}/>
+      {/* Scan line */}
+      <div style={{ position:'absolute',top:0,left:0,right:0,height:'2px', background:'linear-gradient(90deg,transparent,rgba(0,245,255,0.65),transparent)', animation:'scanLine 2.5s linear infinite', zIndex:1, pointerEvents:'none' }}/>
+      {/* Corner accents */}
+      <div style={{ position:'absolute',top:'20px',left:'20px', width:'20px',height:'20px', borderTop:'1px solid rgba(0,245,255,0.5)', borderLeft:'1px solid rgba(0,245,255,0.5)' }}/>
+      <div style={{ position:'absolute',top:'20px',right:'20px', width:'20px',height:'20px', borderTop:'1px solid rgba(0,245,255,0.5)', borderRight:'1px solid rgba(0,245,255,0.5)' }}/>
+      <div style={{ position:'absolute',bottom:'20px',left:'20px', width:'20px',height:'20px', borderBottom:'1px solid rgba(0,245,255,0.5)', borderLeft:'1px solid rgba(0,245,255,0.5)' }}/>
+      <div style={{ position:'absolute',bottom:'20px',right:'20px', width:'20px',height:'20px', borderBottom:'1px solid rgba(0,245,255,0.5)', borderRight:'1px solid rgba(0,245,255,0.5)' }}/>
 
-      {/* Logo / title */}
-      <div style={{
-        color:'rgba(0,245,255,0.5)', fontSize:'0.6rem',
-        letterSpacing:'0.4em', marginBottom:'16px',
-        animation:'blinkDot 1.5s ease-in-out infinite',
-      }}></div>
+      {/* GR Orbital ring */}
+      <div style={{ width:'84px',height:'84px',borderRadius:'50%', border:'1.5px solid rgba(0,245,255,0.28)', display:'flex',alignItems:'center',justifyContent:'center', marginBottom:'32px',position:'relative', boxShadow:'0 0 48px rgba(0,245,255,0.12),inset 0 0 40px rgba(0,245,255,0.05)', animation:'siPulseGlow 2.5s ease-in-out infinite' }}>
+        <div style={{ position:'absolute',inset:'-10px',borderRadius:'50%', border:'1px solid rgba(0,245,255,0.1)', animation:'siOrbit 6s linear infinite' }}/>
+        <div style={{ position:'absolute',inset:'-22px',borderRadius:'50%', border:'1px solid rgba(0,245,255,0.06)', animation:'siOrbitReverse 10s linear infinite' }}/>
+        <span style={{ color:'#00f5ff',fontSize:'1.6rem',fontWeight:900,letterSpacing:'0.05em', textShadow:'0 0 24px rgba(0,245,255,0.9)' }}>GR</span>
+      </div>
 
-      <div style={{
-        fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
-        color:'#ffffff', letterSpacing:'0.08em',
-        textShadow:'0 0 40px rgba(255,255,255,0.15)',
-        lineHeight:1,
-      }}></div>
-      <div style={{
-        fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
-        letterSpacing:'0.08em', lineHeight:1,
-        background:'linear-gradient(90deg,#ff0080,#ff6600)',
-        WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-        filter:'drop-shadow(0 0 18px #ff008077)',
-        marginBottom:'8px',
-      }}></div>
+      {/* Name */}
+      <div style={{ fontSize:'clamp(2rem,5vw,3.5rem)',fontWeight:900, color:'#fff',letterSpacing:'0.1em', textShadow:'0 0 48px rgba(255,255,255,0.15)', marginBottom:'8px', animation:'titleFlicker 5s ease-in-out infinite' }}>GANPATI RAJ</div>
 
-      <div style={{
-        color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
-        letterSpacing:'0.3em', marginBottom:'48px',
-      }}></div>
+      {/* Role */}
+      <div style={{ fontSize:'0.55rem',letterSpacing:'0.32em', background:'linear-gradient(90deg,#00f5ff,#ff0080)', WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent', marginBottom:'52px',fontWeight:700 }}>DATA SCIENTIST · FULL STACK DEV</div>
 
+      {/* Progress bar */}
+      <div style={{ width:'min(300px,75vw)',marginBottom:'14px' }}>
+        <div style={{ height:'2px',background:'rgba(0,245,255,0.08)',borderRadius:'2px',overflow:'hidden',position:'relative' }}>
+          <div style={{ position:'absolute',top:0,left:0,height:'100%', width:`${progress}%`, background:'linear-gradient(90deg,#00f5ff,#BFF9FF)', boxShadow:'0 0 14px rgba(0,245,255,0.9)', transition:'width 0.12s ease', borderRadius:'2px' }}/>
+        </div>
+      </div>
 
-      <div style={{
-        color:'rgba(0,245,255,0.5)', fontSize:'0.5rem',
-        letterSpacing:'0.2em',
-      }}></div>
+      {/* Status row */}
+      <div style={{ display:'flex',alignItems:'center',gap:'18px' }}>
+        <span style={{ color:'rgba(0,245,255,0.5)',fontSize:'0.38rem',letterSpacing:'0.22em', animation:'blinkDot 1.8s ease-in-out infinite' }}>{PHASES[phase]}</span>
+        <span style={{ color:'rgba(0,245,255,0.3)',fontSize:'0.38rem',letterSpacing:'0.1em',fontFamily:"'JetBrains Mono',monospace",minWidth:'36px',textAlign:'right' }}>{Math.floor(progress)}%</span>
+      </div>
     </div>
   )
 }
@@ -505,7 +515,7 @@ function CountdownBox({ time, isMobile }) {
 }
 
 // ─── HOME Panel (shown at waypoint 0) ───────────────────────────────────────
-function HomePanel({ visible, onEnter }) {
+function HomePanel({ visible, onEnter, onJumpToNasa }) {
   const w = useWindowWidth()
   const isMobile = w <= 500
   const STATS = [['7+','PROJECTS'],['2000+','COMMUNITY'],['NASA','PROGRAM']]
@@ -537,6 +547,14 @@ function HomePanel({ visible, onEnter }) {
           ✉ HIRE ME
         </a>
       </div>
+      {/* Jump to Highlights badge — mobile */}
+      {onJumpToNasa && (
+        <div style={{ textAlign:'center', marginBottom:'8px' }}>
+          <button onClick={onJumpToNasa} style={{ background:'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))', border:'1px solid rgba(191,249,255,0.45)', borderRadius:'20px', padding:'5px 14px', color:'#BFF9FF', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:'6px', boxShadow:'0 0 16px rgba(191,249,255,0.18)', animation:'blinkDot 2.5s ease-in-out infinite' }}>
+            🛸 Jump to NASA Highlight <span style={{ fontSize:'0.3rem', opacity:0.7 }}>→ WP 9</span>
+          </button>
+        </div>
+      )}
       <div style={{ display:'flex', justifyContent:'center', gap:'22px' }}>
         {STATS.map(([val,lbl],i)=>(
           <div key={i} style={{ textAlign:'center' }}>
@@ -598,6 +616,19 @@ function HomePanel({ visible, onEnter }) {
             onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(255,0,128,0.45)'; e.currentTarget.style.color='rgba(255,0,128,0.85)'; e.currentTarget.style.boxShadow='none' }}
           >✉ HIRE ME</a>
         </div>
+
+        {/* Jump to Highlights badge — desktop */}
+        {onJumpToNasa && (
+          <div style={{ marginTop:'12px' }}>
+            <button onClick={onJumpToNasa} style={{ background:'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))', border:'1px solid rgba(191,249,255,0.45)', borderRadius:'20px', padding:'6px 18px', color:'#BFF9FF', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:'7px', boxShadow:'0 0 16px rgba(191,249,255,0.18)', transition:'all 0.25s ease', animation:'blinkDot 2.5s ease-in-out infinite' }}
+              onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 30px rgba(191,249,255,0.45)'; e.currentTarget.style.background='rgba(191,249,255,0.18)' }}
+              onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 16px rgba(191,249,255,0.18)'; e.currentTarget.style.background='linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))' }}
+            >
+              🛸 Jump to NASA Highlight
+              <span style={{ fontSize:'0.5rem', opacity:0.7 }}>→ WP 9</span>
+            </button>
+          </div>
+        )}
 
         {/* Stats */}
         <div style={{ display:'flex', gap:'40px' }}>
@@ -855,6 +886,25 @@ function ScrollIndicator({ visible, sharedRefs }) {
             pointerEvents:'none',
           }}/>
         )}
+      </div>
+    </div>
+  )
+}
+
+// ─── Waypoint HUD ─────────────────────────────────────────────────────────────
+function WaypointHUD({ currentWp, numWps, visible }) {
+  if (!visible || numWps < 2) return null
+  const display = Math.min(currentWp + 1, numWps)
+  const pct = ((display - 1) / (numWps - 1)) * 100
+  return (
+    <div style={{ position:'fixed', bottom:'28px', right:'28px', zIndex:150, display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'6px', opacity:visible?1:0, transition:'opacity 0.5s ease', pointerEvents:'none' }}>
+      <div style={{ width:'2px', height:'60px', background:'rgba(0,245,255,0.1)', borderRadius:'2px', position:'relative', alignSelf:'center', overflow:'hidden' }}>
+        <div style={{ position:'absolute', bottom:0, left:0, right:0, height:`${pct}%`, background:'linear-gradient(0deg,#00f5ff,#BFF9FF)', borderRadius:'2px', transition:'height 0.4s ease', boxShadow:'0 0 8px rgba(0,245,255,0.8)' }}/>
+      </div>
+      <div style={{ background:'rgba(0,4,14,0.85)', border:'1px solid rgba(0,245,255,0.25)', borderRadius:'6px', padding:'5px 10px', backdropFilter:'blur(8px)', display:'flex', alignItems:'baseline', gap:'3px' }}>
+        <span style={{ color:'#00f5ff', fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, textShadow:'0 0 10px rgba(0,245,255,0.7)' }}>{String(display).padStart(2,'0')}</span>
+        <span style={{ color:'rgba(0,245,255,0.3)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif" }}>/</span>
+        <span style={{ color:'rgba(0,245,255,0.4)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif" }}>{String(numWps).padStart(2,'0')}</span>
       </div>
     </div>
   )
@@ -2312,6 +2362,8 @@ export default function App() {
   const [scrollsLeft, setScrollsLeft] = useState(SCROLL_THRESHOLD)
   const [activeNav,   setActiveNav]   = useState('home')
   const [termOpen,    setTermOpen]    = useState(false)
+  const [wpFlash,     setWpFlash]     = useState(false)
+  const prevWp = useRef(-1)
 
   useEffect(() => {
     const onKey = e => {
@@ -2507,6 +2559,17 @@ export default function App() {
     return () => clearInterval(id)
   }, [getDisplayWpIdx])
 
+  // Waypoint arrive flash
+  useEffect(() => {
+    if (!ready) return
+    if (prevWp.current === currentWp) return
+    if (prevWp.current === -1) { prevWp.current = currentWp; return }
+    prevWp.current = currentWp
+    setWpFlash(true)
+    const t = setTimeout(() => setWpFlash(false), 450)
+    return () => clearTimeout(t)
+  }, [currentWp, ready])
+
   const absorbed = SCROLL_THRESHOLD - scrollsLeft
   const fillerProgress = activeSection ? absorbed / SCROLL_THRESHOLD : 0
 
@@ -2673,6 +2736,10 @@ export default function App() {
           0%,100% { box-shadow:0 0 18px rgba(0,245,255,0.15), inset 0 1px 0 rgba(255,255,255,0.04); }
           50%     { box-shadow:0 0 30px rgba(0,245,255,0.28), inset 0 1px 0 rgba(255,255,255,0.07); }
         }
+        @keyframes wpArrivePulse {
+          0%   { opacity: 1; transform: scale(0.85); }
+          100% { opacity: 0; transform: scale(1.25); }
+        }
         ::-webkit-scrollbar { width: 4px }
         ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.25); border-radius: 4px }
         ::-webkit-scrollbar-track { background: transparent }
@@ -2684,6 +2751,18 @@ export default function App() {
       {/* Navigation */}
       <Navbar activeSection={activeNav} onNav={navigateTo} />
 
+      {/* Waypoint arrive pulse */}
+      {wpFlash && (
+        <div
+          key={currentWp}
+          style={{
+            position:'fixed', inset:0, zIndex:95, pointerEvents:'none',
+            background:'radial-gradient(circle at 50% 60%, rgba(0,245,255,0.1) 0%, transparent 65%)',
+            animation:'wpArrivePulse 0.45s ease-out forwards',
+          }}
+        />
+      )}
+
       {/* Section progress filler bar */}
       {activeSection && <FillerBar progress={fillerProgress} />}
 
@@ -2691,6 +2770,7 @@ export default function App() {
       <HomePanel
         visible={atHome && !loaderVisible}
         onEnter={() => navigateTo('about')}
+        onJumpToNasa={() => navigateToWaypoint(8)}
       />
 
       {/* Section overlay panels (waypoints 1–11) */}
@@ -2753,6 +2833,11 @@ export default function App() {
         </CanvasErrorBoundary>
         <ScrollIndicator visible={true} sharedRefs={sharedRefs} />
       </div>
+      <WaypointHUD
+        currentWp={currentWp}
+        numWps={numWps}
+        visible={!loaderVisible && numWps > 0}
+      />
     </>
   )
 }
