@@ -530,6 +530,14 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
       background:'linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(2,6,16,0.96) 30%)',
       transform:'translateZ(0)', WebkitTransform:'translateZ(0)', willChange:'transform',
     }}>
+      {/* Photo — mobile */}
+      <div style={{ display:'flex', justifyContent:'center', marginBottom:'8px' }}>
+        <div style={{ position:'relative', width:'72px', height:'72px' }}>
+          <div style={{ position:'absolute', inset:'-3px', borderRadius:'50%', background:'conic-gradient(#00f5ff,#ff0080,#ffd700,#00f5ff)', animation:'siOrbit 6s linear infinite' }}/>
+          <div style={{ position:'absolute', inset:'0px', borderRadius:'50%', background:'#030a12' }}/>
+          <img src='/ganpati_photo.png' alt='Ganpati Raj' style={{ position:'absolute', inset:'2px', borderRadius:'50%', width:'calc(100% - 4px)', height:'calc(100% - 4px)', objectFit:'cover', objectPosition:'center top', boxShadow:'0 0 18px rgba(0,245,255,0.3)' }}/>
+        </div>
+      </div>
       <div style={{ color:'rgba(0,245,255,0.55)', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginBottom:'5px', textAlign:'center' }}>
         2ND YEAR B.TECH EE — HIT HALDIA
       </div>
@@ -641,8 +649,33 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
         </div>
       </div>
 
-      {/* Right: social links */}
-      <div style={{ display:'flex', flexDirection:'column', gap:'10px', alignItems:'flex-end', marginLeft:'auto', paddingBottom:'8px' }}>
+      {/* Right: photo + social links */}
+      <div style={{ display:'flex', flexDirection:'column', gap:'16px', alignItems:'center', marginLeft:'auto', paddingBottom:'8px', paddingLeft:'40px' }}>
+
+        {/* Photo */}
+        <div style={{ position:'relative', width:'170px', height:'170px', flexShrink:0 }}>
+          {/* outer glow ring */}
+          <div style={{ position:'absolute', inset:'-4px', borderRadius:'50%', background:'conic-gradient(#00f5ff, #ff0080, #ffd700, #00f5ff)', animation:'siOrbit 6s linear infinite', zIndex:0 }}/>
+          {/* inner dark ring */}
+          <div style={{ position:'absolute', inset:'-1px', borderRadius:'50%', background:'#030a12', zIndex:1 }}/>
+          {/* photo */}
+          <img
+            src='/ganpati_photo.png'
+            alt='Ganpati Raj'
+            style={{
+              position:'absolute', inset:'3px', borderRadius:'50%',
+              width:'calc(100% - 6px)', height:'calc(100% - 6px)',
+              objectFit:'cover', objectPosition:'center top',
+              zIndex:2,
+              boxShadow:'0 0 40px rgba(0,245,255,0.25)',
+            }}
+          />
+          {/* scan overlay */}
+          <div style={{ position:'absolute', inset:'3px', borderRadius:'50%', background:'linear-gradient(180deg,transparent 60%,rgba(0,245,255,0.08) 100%)', zIndex:3, pointerEvents:'none' }}/>
+        </div>
+
+        {/* Social links */}
+        <div style={{ display:'flex', flexDirection:'column', gap:'10px', alignItems:'flex-end' }}>
         {[
           { label:'GITHUB', href:`https://${OWNER.github}`, color:'#00f5ff' },
           { label:'EMAIL', href:`mailto:${OWNER.email}`, color:'#ff0080' },
@@ -660,6 +693,7 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
             <span style={{ display:'inline-block', width:'20px', height:'1px', background:`${color}66` }}/>
           </a>
         ))}
+        </div>
       </div>
     </div>
   )
