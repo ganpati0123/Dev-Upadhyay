@@ -442,7 +442,6 @@ function Navbar({ activeSection, onNav }) {
       </div>
     )}
   </>
-    </>
   )
 }
 
@@ -1296,18 +1295,9 @@ function ActivitiesContent() {
   ]
   return (
     <div>
-      <div style={{textAlign:'center',marginBottom:'24px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ COMBAT DOMAINS ◈</div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Each domain is a unique trial of skill, strategy, and survival. Choose your battlefield wisely.</p>
-    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
-    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
-    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
-  ]
-  return (
-    <div>
       <div style={{textAlign:'center',marginBottom: m ? '8px' : '22px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize: m ? '0.42rem' : '0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom: m ? '4px' : '8px'}}></div>
-        {!m && <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>}
+        <div style={{color:'rgba(0,245,255,0.5)',fontSize: m ? '0.42rem' : '0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom: m ? '4px' : '8px'}}>◈ COMBAT DOMAINS ◈</div>
+        {!m && <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Each domain is a unique trial of skill, strategy, and survival. Choose your battlefield wisely.</p>}
       </div>
       <div style={{display:'grid',gridTemplateColumns: m ? 'repeat(3,1fr)' : 'repeat(3,1fr)',gap: m ? '6px' : '16px'}}>
         {activities.map((a,i)=>(
@@ -1392,23 +1382,6 @@ function ActivitiesContent() {
               onMouseEnter={e=>{e.currentTarget.style.background=`rgba(${a.glow},0.15)`;e.currentTarget.style.boxShadow=`0 0 16px rgba(${a.glow},0.25)`}}
               onMouseLeave={e=>{e.currentTarget.style.background=`rgba(${a.glow},0.06)`;e.currentTarget.style.boxShadow='none'}}
             >ACCESS DOMAIN <span style={{fontSize:'0.8rem'}}>→</span></button>
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom: m ? '4px' : '12px'}}>
-              <span style={{color:'rgba(0,245,255,0.35)',fontSize: m ? '0.36rem' : '0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em'}}></span>
-              <span style={{
-                color:'#00ff88', fontSize: m ? '0.32rem' : '0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em',
-                border:'1px solid rgba(0,255,136,0.3)',borderRadius:'3px',padding: m ? '1px 3px' : '1px 5px',
-              }}></span>
-            </div>
-            <div style={{fontSize: m ? '1rem' : '1.8rem',marginBottom: m ? '4px' : '10px',filter:'drop-shadow(0 0 10px rgba(0,245,255,0.6))'}}>{a.icon}</div>
-            <div style={{color:'#ffffff',fontSize: m ? '0.6rem' : '1.1rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom: m ? '3px' : '8px',textTransform:'uppercase'}}>{a.name}</div>
-            <div style={{color:'rgba(255,255,255,0.5)',fontSize: m ? '0.5rem' : '0.8rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.4,marginBottom: m ? '6px' : '18px',flex:1}}>{a.desc}</div>
-            <button style={{
-              background:'transparent',border:'1px solid rgba(0,245,255,0.3)',
-              borderRadius:'3px',padding: m ? '3px 4px' : '6px 12px',
-              color:'rgba(0,245,255,0.7)',fontSize: m ? '0.36rem' : '0.52rem',
-              fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
-              cursor:'pointer',width:'100%',
-            }}></button>
           </div>
         ))}
       </div>
@@ -1423,10 +1396,6 @@ function SponsorsContent() {
     { tier:'TIER — ALPHA', name:'Coca-Cola', bg:'linear-gradient(135deg,#b5151c,#e61c24,#ff2832)', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', accent:'#ff5566', glow:'230,28,36' },
     { tier:'TIER — BRAVO', name:'Fanta', bg:'linear-gradient(135deg,#e05a00,#ff6b00,#ff8c2a)', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", accent:'#ffa040', glow:'255,107,0' },
     { tier:'TIER — BRAVO', name:'Pepsi', bg:'linear-gradient(135deg,#00378a,#004b93,#0062bb)', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", accent:'#4488ff', glow:'0,75,147' },
-    { tier:'', name:'', bg:'#00a651', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
-    { tier:'', name:'', bg:'#e61c24', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
-    { tier:'', name:'', bg:'#ff6b00', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
-    { tier:'', name:'', bg:'#004b93', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
   ]
   return (
     <div>
@@ -2679,12 +2648,6 @@ export default function App() {
       {!termOpen && <TerminalBar onClick={()=>setTermOpen(true)} />}
 
       <Switch2DBar />
-      <div style={{
-        width: termOpen ? '50vw' : '100vw',
-        height:'100vh', overflow:'hidden', background:'#030a0f', paddingTop:'38px',
-        marginLeft: termOpen ? '50vw' : 0,
-        transition:'width 0.38s cubic-bezier(0.22,1,0.36,1), margin-left 0.38s cubic-bezier(0.22,1,0.36,1)',
-      }}>
       <div style={{ position:'fixed', top:0, left:0, right:0, bottom:0, overflow:'hidden', background:'#030a0f', transform:'translateZ(0)', WebkitTransform:'translateZ(0)' }}>
         <CanvasErrorBoundary>
           <Canvas
