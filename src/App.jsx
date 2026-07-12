@@ -31,22 +31,24 @@ const ROAD_YAWS = [
   0, 0, 0,
 ]
 
-// Nav sections → waypoint index
-const NAV_WP = { home:0, about:1, skills:3, projects:6, nasa:5, contact:11 }
+// Nav sections → waypoint index  (guide order: 1=home, 2=about, 3=education,
+//  4=experience, 5=skills, 6=projects1, 7=projects2, 8=projects3, 9=nasa,
+//  10=leadership, 11=achievements, 12=contact)
+const NAV_WP = { home:0, about:1, skills:4, projects:5, nasa:8, contact:11 }
 
 // Section panels shown at these waypoint indices
 const SECTION_AT = {
-  1:  'about',
-  2:  'education',
-  3:  'skills',
-  4:  'experience',
-  5:  'nasa',
-  6:  'projects1',
-  7:  'projects2',
-  8:  'projects3',
-  9:  'leadership',
-  10: 'achievements',
-  11: 'contact',
+  1:  'about',        // WP 2  — Mission Briefing
+  2:  'education',    // WP 3  — Academy Log
+  3:  'experience',   // WP 4  — Mission Control
+  4:  'skills',       // WP 5  — Tech Arsenal
+  5:  'projects1',    // WP 6  — Project Lab α
+  6:  'projects2',    // WP 7  — Project Lab β
+  7:  'projects3',    // WP 8  — Project Lab γ
+  8:  'nasa',         // WP 9  — Deep Space Observatory
+  9:  'leadership',   // WP 10 — Command Bridge
+  10: 'achievements', // WP 11 — Trophy Hall
+  11: 'contact',      // WP 12 — Return Beacon
 }
 
 // How many scrolls to fill before advancing
@@ -1773,13 +1775,13 @@ function ContactContent() {
 
       {/* CTAs */}
       <div style={{ display:'flex', gap:'14px', justifyContent:'center', flexWrap:'wrap', marginBottom:'18px', animation:'revealUp 0.4s 0.5s both' }}>
-        <a href={`https://${OWNER.github}`} target='_blank' rel='noreferrer' style={{
+        <a href={`mailto:${OWNER.email}?subject=Resume%20Request%20-%20Ganpati%20Raj`} style={{
           background:'linear-gradient(135deg,rgba(0,240,255,0.15),rgba(0,240,255,0.05))',
           border:'1.5px solid rgba(0,240,255,0.5)', borderRadius:'6px', padding:'12px 28px',
           color:'#00F0FF', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
           fontWeight:700, cursor:'pointer', textDecoration:'none', display:'inline-block',
           boxShadow:'0 0 20px rgba(0,240,255,0.2)',
-        }}>[ View GitHub ]</a>
+        }}>[ Download Resume ]</a>
         <a href={`mailto:${OWNER.email}`} style={{
           background:'transparent',
           border:'1.5px solid rgba(0,240,255,0.35)', borderRadius:'6px', padding:'12px 28px',
