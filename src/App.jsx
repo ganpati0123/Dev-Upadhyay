@@ -1825,19 +1825,19 @@ function ContactContent() {
 
       {/* CTAs */}
       <div style={{ display:'flex', gap:'14px', justifyContent:'center', flexWrap:'wrap', marginBottom:'18px', animation:'revealUp 0.4s 0.5s both' }}>
-        <a href={`mailto:${OWNER.email}?subject=Resume%20Request%20-%20Ganpati%20Raj`} style={{
+        <a href='/Ganpati_Raj_Resume.pdf' download='Ganpati_Raj_Resume.pdf' style={{
           background:'linear-gradient(135deg,rgba(0,240,255,0.15),rgba(0,240,255,0.05))',
           border:'1.5px solid rgba(0,240,255,0.5)', borderRadius:'6px', padding:'12px 28px',
           color:'#00F0FF', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
           fontWeight:700, cursor:'pointer', textDecoration:'none', display:'inline-block',
           boxShadow:'0 0 20px rgba(0,240,255,0.2)',
         }}>[ Download Resume ]</a>
-        <a href={`mailto:${OWNER.email}`} style={{
+        <a href='https://wa.me/919507542854' target='_blank' rel='noreferrer' style={{
           background:'transparent',
           border:'1.5px solid rgba(0,240,255,0.35)', borderRadius:'6px', padding:'12px 28px',
           color:'rgba(0,240,255,0.8)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
           cursor:'pointer', textDecoration:'none', display:'inline-block',
-        }}>[ Send a Message ]</a>
+        }}>[ Message on WhatsApp ]</a>
       </div>
 
       {/* Location footer */}
