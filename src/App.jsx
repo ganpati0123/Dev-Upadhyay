@@ -150,11 +150,28 @@ function LoadingScreen({ fading }) {
       <div style={{ position:'absolute',bottom:'20px',left:'20px', width:'20px',height:'20px', borderBottom:'1px solid rgba(0,245,255,0.5)', borderLeft:'1px solid rgba(0,245,255,0.5)' }}/>
       <div style={{ position:'absolute',bottom:'20px',right:'20px', width:'20px',height:'20px', borderBottom:'1px solid rgba(0,245,255,0.5)', borderRight:'1px solid rgba(0,245,255,0.5)' }}/>
 
-      {/* GR Orbital ring */}
-      <div style={{ width:'84px',height:'84px',borderRadius:'50%', border:'1.5px solid rgba(0,245,255,0.28)', display:'flex',alignItems:'center',justifyContent:'center', marginBottom:'32px',position:'relative', boxShadow:'0 0 48px rgba(0,245,255,0.12),inset 0 0 40px rgba(0,245,255,0.05)', animation:'siPulseGlow 2.5s ease-in-out infinite' }}>
-        <div style={{ position:'absolute',inset:'-10px',borderRadius:'50%', border:'1px solid rgba(0,245,255,0.1)', animation:'siOrbit 6s linear infinite' }}/>
-        <div style={{ position:'absolute',inset:'-22px',borderRadius:'50%', border:'1px solid rgba(0,245,255,0.06)', animation:'siOrbitReverse 10s linear infinite' }}/>
-        <span style={{ color:'#00f5ff',fontSize:'1.6rem',fontWeight:900,letterSpacing:'0.05em', textShadow:'0 0 24px rgba(0,245,255,0.9)' }}>GR</span>
+      {/* Photo circle */}
+      <div style={{ position:'relative', width:'120px', height:'120px', marginBottom:'28px', flexShrink:0 }}>
+        {/* rotating rainbow ring */}
+        <div style={{ position:'absolute', inset:'-4px', borderRadius:'50%', background:'conic-gradient(#00f5ff, #ff0080, #ffd700, #00f5ff)', animation:'siOrbit 4s linear infinite', zIndex:0 }}/>
+        {/* dark gap ring */}
+        <div style={{ position:'absolute', inset:'-1px', borderRadius:'50%', background:'#030a12', zIndex:1 }}/>
+        {/* outer pulse glow */}
+        <div style={{ position:'absolute', inset:'-12px', borderRadius:'50%', border:'1px solid rgba(0,245,255,0.12)', animation:'siOrbitReverse 8s linear infinite', zIndex:0 }}/>
+        {/* photo */}
+        <img
+          src='/ganpati_photo.png'
+          alt='Ganpati Raj'
+          style={{
+            position:'absolute', inset:'3px', borderRadius:'50%',
+            width:'calc(100% - 6px)', height:'calc(100% - 6px)',
+            objectFit:'cover', objectPosition:'center top',
+            zIndex:2,
+            boxShadow:'0 0 32px rgba(0,245,255,0.3)',
+          }}
+        />
+        {/* subtle scan overlay */}
+        <div style={{ position:'absolute', inset:'3px', borderRadius:'50%', background:'linear-gradient(180deg,transparent 55%,rgba(0,245,255,0.07) 100%)', zIndex:3, pointerEvents:'none' }}/>
       </div>
 
       {/* Name */}
@@ -530,14 +547,6 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
       background:'linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(2,6,16,0.96) 30%)',
       transform:'translateZ(0)', WebkitTransform:'translateZ(0)', willChange:'transform',
     }}>
-      {/* Photo — mobile */}
-      <div style={{ display:'flex', justifyContent:'center', marginBottom:'8px' }}>
-        <div style={{ position:'relative', width:'72px', height:'72px' }}>
-          <div style={{ position:'absolute', inset:'-3px', borderRadius:'50%', background:'conic-gradient(#00f5ff,#ff0080,#ffd700,#00f5ff)', animation:'siOrbit 6s linear infinite' }}/>
-          <div style={{ position:'absolute', inset:'0px', borderRadius:'50%', background:'#030a12' }}/>
-          <img src='/ganpati_photo.png' alt='Ganpati Raj' style={{ position:'absolute', inset:'2px', borderRadius:'50%', width:'calc(100% - 4px)', height:'calc(100% - 4px)', objectFit:'cover', objectPosition:'center top', boxShadow:'0 0 18px rgba(0,245,255,0.3)' }}/>
-        </div>
-      </div>
       <div style={{ color:'rgba(0,245,255,0.55)', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginBottom:'5px', textAlign:'center' }}>
         2ND YEAR B.TECH EE — HIT HALDIA
       </div>
@@ -649,33 +658,8 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
         </div>
       </div>
 
-      {/* Right: photo + social links */}
-      <div style={{ display:'flex', flexDirection:'column', gap:'16px', alignItems:'center', marginLeft:'auto', paddingBottom:'8px', paddingLeft:'40px' }}>
-
-        {/* Photo */}
-        <div style={{ position:'relative', width:'170px', height:'170px', flexShrink:0 }}>
-          {/* outer glow ring */}
-          <div style={{ position:'absolute', inset:'-4px', borderRadius:'50%', background:'conic-gradient(#00f5ff, #ff0080, #ffd700, #00f5ff)', animation:'siOrbit 6s linear infinite', zIndex:0 }}/>
-          {/* inner dark ring */}
-          <div style={{ position:'absolute', inset:'-1px', borderRadius:'50%', background:'#030a12', zIndex:1 }}/>
-          {/* photo */}
-          <img
-            src='/ganpati_photo.png'
-            alt='Ganpati Raj'
-            style={{
-              position:'absolute', inset:'3px', borderRadius:'50%',
-              width:'calc(100% - 6px)', height:'calc(100% - 6px)',
-              objectFit:'cover', objectPosition:'center top',
-              zIndex:2,
-              boxShadow:'0 0 40px rgba(0,245,255,0.25)',
-            }}
-          />
-          {/* scan overlay */}
-          <div style={{ position:'absolute', inset:'3px', borderRadius:'50%', background:'linear-gradient(180deg,transparent 60%,rgba(0,245,255,0.08) 100%)', zIndex:3, pointerEvents:'none' }}/>
-        </div>
-
-        {/* Social links */}
-        <div style={{ display:'flex', flexDirection:'column', gap:'10px', alignItems:'flex-end' }}>
+      {/* Right: social links */}
+      <div style={{ display:'flex', flexDirection:'column', gap:'10px', alignItems:'flex-end', marginLeft:'auto', paddingBottom:'8px' }}>
         {[
           { label:'GITHUB', href:`https://${OWNER.github}`, color:'#00f5ff' },
           { label:'EMAIL', href:`mailto:${OWNER.email}`, color:'#ff0080' },
@@ -693,7 +677,6 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
             <span style={{ display:'inline-block', width:'20px', height:'1px', background:`${color}66` }}/>
           </a>
         ))}
-        </div>
       </div>
     </div>
   )
