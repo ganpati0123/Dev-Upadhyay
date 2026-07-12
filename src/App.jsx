@@ -524,8 +524,8 @@ function HomePanel({ visible, onEnter }) {
       <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'1.5rem', lineHeight:1.0, color:'#ffffff', letterSpacing:'0.06em', textAlign:'center', textShadow:'0 0 28px rgba(0,245,255,0.25)', animation:'titleFlicker 6s ease-in-out infinite', marginBottom:'2px' }}>
         GANPATI RAJ
       </div>
-      <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'0.68rem', lineHeight:1.1, textAlign:'center', background:'linear-gradient(90deg,#00f5ff,#ff0080)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', filter:'drop-shadow(0 0 12px #00f5ff66)', marginBottom:'8px' }}>
-        DATA SCIENTIST / FULL STACK DEV
+      <div style={{ color:'rgba(191,249,255,0.88)', fontSize:'0.55rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, textAlign:'center', letterSpacing:'0.04em', marginBottom:'8px' }}>
+        7 Projects Shipped · 2000+ Community Built · NASA Research Contributor
       </div>
       <div style={{ display:'flex', gap:'8px', marginBottom:'10px' }}>
         <button onClick={onEnter} style={{ flex:1, background:'linear-gradient(135deg,rgba(0,245,255,0.2),rgba(0,245,255,0.08))', border:'1.5px solid rgba(0,245,255,0.55)', borderRadius:'5px', padding:'7px 0', color:'#00f5ff', fontSize:'0.42rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700, cursor:'pointer', boxShadow:'0 0 18px rgba(0,245,255,0.25)' }}>
@@ -574,14 +574,15 @@ function HomePanel({ visible, onEnter }) {
           DATA SCIENTIST / FULL STACK DEV
         </div>
 
-        {/* Tagline */}
-        <div style={{ color:'rgba(0,245,255,0.8)', fontSize:'0.78rem', fontFamily:"'Orbitron',sans-serif", fontWeight:600, letterSpacing:'0.22em', marginBottom:'14px', textShadow:'0 0 14px #00f5ff55' }}>
-          BUILDER · RESEARCHER · COMMUNITY LEADER
+        {/* Stat-hook line */}
+        <div style={{ color:'rgba(191,249,255,0.9)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.10em', marginBottom:'14px', textShadow:'0 0 14px #00f5ff55' }}>
+          7 Projects Shipped · 2000+ Community Built · NASA Research Contributor
         </div>
 
         {/* Bio */}
         <p style={{ color:'rgba(255,255,255,0.55)', fontSize:'0.88rem', lineHeight:1.8, maxWidth:'440px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif" }}>
-          Passionate about solving real-world problems using data and building impactful products. NASA Citizen Scientist. Founder of GRID — a 2000+ strong developer community.
+          A cross-domain builder — Data Science, full-stack web, and mobile apps, end to end.
+          Ships instead of just studying: 6 production-level apps live, a 2000+ member community built from scratch, and active research with NASA's AI/ML Analysis Working Group.
         </p>
 
         {/* CTAs */}
@@ -920,17 +921,17 @@ function SectionPanel({ section, visible, scrollsLeft }) {
   }
 
   const titles = {
-    about:        { tag:'IDENTITY MODULE',     title:'ABOUT ME'       },
-    education:    { tag:'ACADEMIC RECORD',     title:'EDUCATION'      },
-    skills:       { tag:'TECH ARSENAL',        title:'SKILLS'         },
-    experience:   { tag:'FIELD DEPLOYMENT',    title:'EXPERIENCE'     },
-    nasa:         { tag:'RESEARCH PROGRAM',    title:'NASA'           },
-    projects1:    { tag:'BUILD LOG — 01',      title:'PROJECTS I'     },
-    projects2:    { tag:'BUILD LOG — 02',      title:'PROJECTS II'    },
-    projects3:    { tag:'BUILD LOG — 03',      title:'PROJECTS III'   },
-    leadership:   { tag:'COMMAND CENTER',      title:'LEADERSHIP'     },
-    achievements: { tag:'MISSION RECORD',      title:'ACHIEVEMENTS'   },
-    contact:      { tag:'OPEN CHANNEL',        title:'CONTACT'        },
+    about:        { tag:'MISSION BRIEFING',        title:'ABOUT THE PILOT'       },
+    education:    { tag:'ACADEMY LOG',             title:'EDUCATION'             },
+    skills:       { tag:'TECH ARSENAL',            title:'SKILLS'                },
+    experience:   { tag:'MISSION CONTROL',         title:'EXPERIENCE'            },
+    nasa:         { tag:'DEEP SPACE OBSERVATORY',  title:'NASA AWG'              },
+    projects1:    { tag:'PROJECT LAB α',           title:'PROJECTS I'            },
+    projects2:    { tag:'PROJECT LAB β',           title:'PROJECTS II'           },
+    projects3:    { tag:'PROJECT LAB γ',           title:'PROJECTS III'          },
+    leadership:   { tag:'COMMAND BRIDGE',          title:'LEADERSHIP'            },
+    achievements: { tag:'TROPHY HALL',             title:'ACHIEVEMENTS'          },
+    contact:      { tag:'RETURN BEACON',           title:'CONTACT'               },
   }
   const info = titles[shownSection] || { tag:'', title:'' }
 
@@ -1039,21 +1040,21 @@ function SectionPanel({ section, visible, scrollsLeft }) {
         }}>
           <div>
             <div style={{
-              color: shownSection==='nasa' ? 'rgba(255,215,0,0.6)' : 'rgba(0,245,255,0.55)', fontSize:'0.46rem',
+              color: shownSection==='nasa' ? 'rgba(191,249,255,0.65)' : 'rgba(0,245,255,0.55)', fontSize:'0.46rem',
               fontFamily:"'Orbitron',sans-serif", letterSpacing: isMobile ? '0.2em' : '0.38em',
               marginBottom: isMobile ? '4px' : '8px', display:'flex', alignItems:'center', gap:'8px',
             }}>
-              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background: shownSection==='nasa'?'rgba(255,215,0,0.4)':'rgba(0,245,255,0.45)'}}/>}
+              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background: shownSection==='nasa'?'rgba(191,249,255,0.45)':'rgba(0,245,255,0.45)'}}/>}
               ◈ {info.tag} ◈
-              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background: shownSection==='nasa'?'rgba(255,215,0,0.4)':'rgba(0,245,255,0.45)'}}/>}
+              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background: shownSection==='nasa'?'rgba(191,249,255,0.45)':'rgba(0,245,255,0.45)'}}/>}
             </div>
             <h2 style={{
-              color: shownSection==='nasa' ? '#ffd700' : '#00f5ff', margin:0,
+              color: shownSection==='nasa' ? '#BFF9FF' : '#00f5ff', margin:0,
               fontSize: isMobile ? '0.8rem' : 'clamp(1.7rem,3.2vw,2.5rem)',
               fontWeight:900,
               fontFamily:"'Orbitron',sans-serif",
               letterSpacing:'0.1em',
-              textShadow: shownSection==='nasa' ? '0 0 30px rgba(255,215,0,0.5)' : '0 0 30px rgba(0,245,255,0.4)',
+              textShadow: shownSection==='nasa' ? '0 0 40px rgba(191,249,255,0.6)' : '0 0 30px rgba(0,245,255,0.4)',
             }}>{info.title}</h2>
           </div>
 
@@ -1142,12 +1143,12 @@ const SectionLabel = ({ children, color='rgba(0,245,255,0.5)' }) => (
 function AboutContent() {
   const traits = [
     { icon:'⬡', color:'#00f5ff', glow:'0,245,255', title:'DATA SCIENCE', desc:'Machine learning, EDA, predictive modeling — turning raw data into decisions.' },
-    { icon:'◈', color:'#ff0080', glow:'255,0,128', title:'FULL STACK DEV', desc:'End-to-end products: React frontends, Node backends, Flutter mobile apps.' },
+    { icon:'◈', color:'#E8FBFF', glow:'200,240,255', title:'FULL STACK + APP DEV', desc:'End-to-end products: React frontends, Node backends, Flutter mobile apps.' },
     { icon:'★', color:'#ffd700', glow:'255,215,0', title:'COMMUNITY BUILDER', desc:'Founded GRID — 2000+ developers, students & professionals in one network.' },
   ]
   return (
     <div>
-      <SectionLabel>IDENTITY MATRIX</SectionLabel>
+      <SectionLabel>ABOUT THE PILOT</SectionLabel>
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'28px', alignItems:'start' }}>
         {/* Left: Bio */}
         <div>
@@ -1168,11 +1169,11 @@ function AboutContent() {
             </div>
           </div>
 
-          <p style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.9rem', lineHeight:1.85, fontFamily:"'Rajdhani',sans-serif", marginBottom:'20px', animation:'revealUp 0.4s 0.1s both' }}>
-            2nd-year B.Tech Electrical Engineering student at Haldia Institute of Technology with a strong foundation in Data Science, Machine Learning, Full Stack Development, and App Development.
+          <p style={{ color:'rgba(255,255,255,0.75)', fontSize:'0.9rem', lineHeight:1.85, fontFamily:"'Rajdhani',sans-serif", marginBottom:'16px', animation:'revealUp 0.4s 0.1s both' }}>
+            A cross-domain builder — Data Science, full-stack web, and mobile apps, end to end.
           </p>
-          <p style={{ color:'rgba(255,255,255,0.5)', fontSize:'0.85rem', lineHeight:1.8, fontFamily:"'Rajdhani',sans-serif", marginBottom:'22px', animation:'revealUp 0.4s 0.15s both' }}>
-            Passionate about solving real-world problems using data and building impactful products that create real value — from AI-powered mobile apps to NASA-grade research.
+          <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'0.85rem', lineHeight:1.8, fontFamily:"'Rajdhani',sans-serif", marginBottom:'22px', animation:'revealUp 0.4s 0.15s both' }}>
+            2nd-year B.Tech Electrical Engineering student who ships instead of just studying: 6 production-level apps live, a 2000+ member community built from scratch, and active research with NASA's AI/ML Analysis Working Group.
           </p>
 
           <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', animation:'revealUp 0.4s 0.2s both' }}>
@@ -1285,41 +1286,53 @@ function EducationContent() {
 
 // ─── 3. SKILLS ───────────────────────────────────────────────────────────────
 function SkillsContent() {
-  const cats = [
-    { title:'LANGUAGES', color:'#00f5ff', glow:'0,245,255', icon:'{ }', skills:['Python','JavaScript','SQL','C / C++'] },
-    { title:'DATA SCIENCE', color:'#ff0080', glow:'255,0,128', icon:'◎', skills:['Pandas','NumPy','Matplotlib','Seaborn','Scikit-learn','Machine Learning','EDA','Data Viz'] },
-    { title:'WEB DEV', color:'#00ff88', glow:'0,255,136', icon:'◈', skills:['React.js','Node.js','Express.js','HTML','CSS','Tailwind CSS'] },
-    { title:'APP DEV', color:'#ffd700', glow:'255,215,0', icon:'◇', skills:['Flutter','Dart','Firebase','React Native'] },
-    { title:'DATABASES', color:'#ff6b35', glow:'255,107,53', icon:'⬡', skills:['MongoDB','MySQL','Firebase'] },
-    { title:'TOOLS', color:'#a855f7', glow:'168,85,247', icon:'⚙', skills:['Git','GitHub','VS Code','Postman','Figma','REST APIs'] },
+  const panels = [
+    {
+      title:'CORE LANGUAGES', color:'#00FFA3', glow:'0,255,163', icon:'{ }',
+      skills:['Python','JavaScript','SQL','C / C++'],
+    },
+    {
+      title:'DATA SCIENCE STACK', color:'#00FFA3', glow:'0,255,163', icon:'◎',
+      skills:['Pandas','NumPy','Matplotlib','Seaborn','Scikit-learn','Machine Learning','Data Analysis'],
+    },
+    {
+      title:'FULL-STACK, APP & TOOLS', color:'#00FFA3', glow:'0,255,163', icon:'◈',
+      skills:['React.js','Node.js','Express.js','HTML/CSS','Tailwind CSS','Flutter','Dart','Firebase','MongoDB','MySQL','Git','GitHub','VS Code','Postman','Figma','REST APIs'],
+    },
   ]
   return (
     <div>
-      <SectionLabel>TECHNICAL ARSENAL</SectionLabel>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'14px' }}>
-        {cats.map((c,i)=>(
+      {/* Hook line */}
+      <div style={{ color:'rgba(0,255,163,0.85)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.06em', marginBottom:'20px', animation:'revealUp 0.4s 0s both', textShadow:'0 0 14px rgba(0,255,163,0.4)' }}>
+        One stack, zero gaps — data pipeline to production app
+      </div>
+      <SectionLabel color='rgba(0,255,163,0.55)'>TECH ARSENAL</SectionLabel>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'16px' }}>
+        {panels.map((c,i)=>(
           <div key={i} style={{
-            padding:'16px 14px', borderRadius:'6px',
-            border:`1px solid rgba(${c.glow},0.18)`,
-            background:`linear-gradient(160deg,rgba(0,4,14,0.95),rgba(${c.glow},0.04))`,
-            animation:`revealUp 0.4s ${i*0.08}s both`,
+            padding:'18px 16px', borderRadius:'8px',
+            border:`1px solid rgba(${c.glow},0.22)`,
+            background:`linear-gradient(160deg,rgba(0,4,14,0.95),rgba(${c.glow},0.05))`,
+            animation:`revealUp 0.4s ${i*0.12}s both`,
             transition:'all 0.25s ease',
           }}
-            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${c.glow},0.5)`; e.currentTarget.style.boxShadow=`0 0 20px rgba(${c.glow},0.12)` }}
-            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${c.glow},0.18)`; e.currentTarget.style.boxShadow='none' }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${c.glow},0.55)`; e.currentTarget.style.boxShadow=`0 0 24px rgba(${c.glow},0.14)` }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${c.glow},0.22)`; e.currentTarget.style.boxShadow='none' }}
           >
+            {/* Top accent */}
+            <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${c.color},transparent)`, marginBottom:'12px', borderRadius:'1px' }}/>
             {/* Category header */}
-            <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'10px', paddingBottom:'8px', borderBottom:`1px solid rgba(${c.glow},0.12)` }}>
+            <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'12px', paddingBottom:'8px', borderBottom:`1px solid rgba(${c.glow},0.15)` }}>
               <span style={{ color:c.color, fontSize:'0.9rem', filter:`drop-shadow(0 0 6px ${c.color}88)` }}>{c.icon}</span>
               <span style={{ color:c.color, fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em', fontWeight:700 }}>{c.title}</span>
             </div>
             {/* Skill pills */}
-            <div style={{ display:'flex', flexWrap:'wrap', gap:'4px' }}>
+            <div style={{ display:'flex', flexWrap:'wrap', gap:'5px' }}>
               {c.skills.map((s,j)=>(
                 <span key={j} style={{
-                  color:`rgba(${c.glow},0.75)`, fontSize:'0.62rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.04em',
-                  background:`rgba(${c.glow},0.07)`, border:`1px solid rgba(${c.glow},0.18)`,
-                  borderRadius:'3px', padding:'2px 7px',
+                  color:`rgba(${c.glow},0.8)`, fontSize:'0.65rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.04em',
+                  background:`rgba(${c.glow},0.07)`, border:`1px solid rgba(${c.glow},0.2)`,
+                  borderRadius:'3px', padding:'3px 8px',
                 }}>{s}</span>
               ))}
             </div>
@@ -1328,9 +1341,9 @@ function SkillsContent() {
       </div>
 
       {/* Proficiency note */}
-      <div style={{ marginTop:'16px', padding:'10px 16px', border:'1px solid rgba(0,245,255,0.08)', borderRadius:'4px', background:'rgba(0,245,255,0.03)', display:'flex', alignItems:'center', gap:'10px' }}>
-        <span style={{ color:'rgba(0,245,255,0.35)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>◉</span>
-        <span style={{ color:'rgba(255,255,255,0.38)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif" }}>Actively applying these skills across 7+ production projects, internships, and NASA-level research tasks.</span>
+      <div style={{ marginTop:'16px', padding:'10px 16px', border:'1px solid rgba(0,255,163,0.1)', borderRadius:'4px', background:'rgba(0,255,163,0.03)', display:'flex', alignItems:'center', gap:'10px' }}>
+        <span style={{ color:'rgba(0,255,163,0.4)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>◉</span>
+        <span style={{ color:'rgba(255,255,255,0.38)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif" }}>Actively applying these skills across 7 production projects, internships, and NASA-level research.</span>
       </div>
     </div>
   )
@@ -1339,20 +1352,24 @@ function SkillsContent() {
 // ─── 4. EXPERIENCE ───────────────────────────────────────────────────────────
 function ExperienceContent() {
   const bullets = [
-    'Gaining hands-on experience in Python, SQL, machine learning, and data analysis through real-world, industry-mentored projects.',
-    'Applying data wrangling, preprocessing, EDA, visualization, and predictive modeling to solve data-driven problems.',
-    'Collaborating with mentors and peers to strengthen skills in statistics, ML, and industry-standard data science workflows.',
+    'Hands-on experience in Python, SQL, Machine Learning, and Data Analysis through real-world, industry-mentored projects.',
+    'Data wrangling, preprocessing, EDA, visualization, and predictive modeling to solve data-driven problems.',
+    'Collaborating with mentors and peers on statistics, ML, and industry-standard data science workflows.',
   ]
   return (
     <div>
-      <SectionLabel>FIELD DEPLOYMENT RECORD</SectionLabel>
+      {/* Hook line */}
+      <div style={{ color:'rgba(255,184,0,0.9)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.04em', marginBottom:'20px', animation:'revealUp 0.35s 0s both', textShadow:'0 0 14px rgba(255,184,0,0.4)' }}>
+        Not a classroom simulation — live, mentor-guided data science work
+      </div>
+      <SectionLabel color='rgba(255,184,0,0.55)'>MISSION CONTROL</SectionLabel>
 
       {/* Main experience card */}
       <div style={{
-        border:'1.5px solid rgba(0,245,255,0.3)', borderRadius:'8px', overflow:'hidden',
-        background:'linear-gradient(160deg,rgba(0,8,20,0.98),rgba(0,245,255,0.04))',
-        boxShadow:'0 0 40px rgba(0,245,255,0.08)',
-        animation:'revealUp 0.45s 0s both',
+        border:'1.5px solid rgba(255,184,0,0.3)', borderRadius:'8px', overflow:'hidden',
+        background:'linear-gradient(160deg,rgba(0,8,20,0.98),rgba(255,184,0,0.04))',
+        boxShadow:'0 0 40px rgba(255,184,0,0.08)',
+        animation:'revealUp 0.45s 0.05s both',
         marginBottom:'18px',
       }}>
         {/* Card top accent */}
@@ -1362,16 +1379,16 @@ function ExperienceContent() {
           {/* Header */}
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'16px', flexWrap:'wrap', gap:'10px' }}>
             <div>
-              <div style={{ color:'rgba(0,245,255,0.5)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ INTERNSHIP</div>
+              <div style={{ color:'rgba(255,184,0,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ INTERNSHIP</div>
               <div style={{ color:'#ffffff', fontSize:'1.3rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.08em', marginBottom:'4px' }}>DATA SCIENCE INTERN</div>
-              <div style={{ color:'rgba(0,245,255,0.8)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.1em' }}>SABUDH FOUNDATION</div>
+              <div style={{ color:'rgba(255,184,0,0.85)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.1em' }}>SABUDH FOUNDATION</div>
             </div>
             <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'6px' }}>
               <div style={{ display:'flex', alignItems:'center', gap:'6px', background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.3)', borderRadius:'20px', padding:'4px 12px' }}>
                 <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 8px #00ff88' }}/>
                 <span style={{ color:'#00ff88', fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>ACTIVE</span>
               </div>
-              <span style={{ color:'rgba(0,245,255,0.45)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>JUL 2026 — PRESENT</span>
+              <span style={{ color:'rgba(255,184,0,0.6)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>JUL 2026 — PRESENT</span>
             </div>
           </div>
 
@@ -1411,33 +1428,33 @@ function ExperienceContent() {
 // ─── 5. NASA ──────────────────────────────────────────────────────────────────
 function NasaContent() {
   const highlights = [
-    { title:'GLOBAL SELECTION', desc:'Selected as a citizen scientist for NASA\'s AI/ML Analysis Working Group (AWG), contributing to real-world AI/ML research alongside a global network of researchers.', icon:'🛰' },
-    { title:'MONTHLY SESSIONS', desc:'Actively engaging in monthly working group sessions featuring research updates, technical discussions, and talks from external subject-matter experts.', icon:'◎' },
-    { title:'SUB-GROUP RESEARCH', desc:'Exploring ongoing sub-group research initiatives to identify and contribute to AI/ML-driven research tasks within the working group.', icon:'⬡' },
+    { title:'GLOBAL SELECTION', desc:'Selected as a citizen scientist for NASA\'s AI/ML Analysis Working Group — contributing to real AI/ML research alongside a global network of researchers.', icon:'🛰' },
+    { title:'MONTHLY SESSIONS', desc:'Monthly working group sessions: research updates, technical discussions, expert talks.', icon:'◎' },
+    { title:'SUB-GROUP RESEARCH', desc:'Actively contributing to sub-group research initiatives in AI/ML.', icon:'⬡' },
   ]
   return (
     <div>
-      {/* Hero badge */}
+      {/* Hero badge — extra visual budget, brightest on the whole path */}
       <div style={{
-        textAlign:'center', marginBottom:'28px', padding:'28px 24px',
-        border:'2px solid rgba(255,215,0,0.3)', borderRadius:'10px',
-        background:'linear-gradient(160deg,rgba(10,8,2,0.98),rgba(255,215,0,0.06))',
-        boxShadow:'0 0 60px rgba(255,215,0,0.1), inset 0 0 80px rgba(0,0,0,0.5)',
+        textAlign:'center', marginBottom:'28px', padding:'32px 28px',
+        border:'2px solid rgba(191,249,255,0.45)', borderRadius:'12px',
+        background:'linear-gradient(160deg,rgba(0,8,20,0.99),rgba(191,249,255,0.06))',
+        boxShadow:'0 0 80px rgba(191,249,255,0.18), inset 0 0 100px rgba(0,0,0,0.5)',
         animation:'revealUp 0.5s 0s both', position:'relative', overflow:'hidden',
       }}>
-        {/* Golden corner accents */}
-        {[{top:0,left:0,borderTop:'2px solid #ffd700',borderLeft:'2px solid #ffd700'},{top:0,right:0,borderTop:'2px solid #ffd700',borderRight:'2px solid #ffd700'},{bottom:0,left:0,borderBottom:'2px solid #ffd700',borderLeft:'2px solid #ffd700'},{bottom:0,right:0,borderBottom:'2px solid #ffd700',borderRight:'2px solid #ffd700'}].map((s,i)=>(
-          <div key={i} style={{ position:'absolute', width:'32px', height:'32px', ...s, opacity:0.6 }}/>
+        {/* Ice-cyan corner accents */}
+        {[{top:0,left:0,borderTop:'2px solid #BFF9FF',borderLeft:'2px solid #BFF9FF'},{top:0,right:0,borderTop:'2px solid #BFF9FF',borderRight:'2px solid #BFF9FF'},{bottom:0,left:0,borderBottom:'2px solid #BFF9FF',borderLeft:'2px solid #BFF9FF'},{bottom:0,right:0,borderBottom:'2px solid #BFF9FF',borderRight:'2px solid #BFF9FF'}].map((s,i)=>(
+          <div key={i} style={{ position:'absolute', width:'36px', height:'36px', ...s, opacity:0.75 }}/>
         ))}
 
         {/* NASA emblem */}
-        <div style={{ fontSize:'3.2rem', marginBottom:'10px', filter:'drop-shadow(0 0 20px rgba(255,215,0,0.6))' }}>🚀</div>
-        <div style={{ color:'rgba(255,215,0,0.5)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.4em', marginBottom:'8px' }}>◈ OFFICIAL PROGRAM ◈</div>
-        <div style={{ color:'#ffd700', fontSize:'clamp(1.2rem,2.5vw,1.8rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.12em', textShadow:'0 0 30px rgba(255,215,0,0.6)', marginBottom:'4px' }}>
-          NASA CITIZEN SCIENCE
+        <div style={{ fontSize:'3.4rem', marginBottom:'12px', filter:'drop-shadow(0 0 28px rgba(191,249,255,0.8))' }}>🛸</div>
+        <div style={{ color:'rgba(191,249,255,0.6)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.4em', marginBottom:'8px' }}>◈ SELECTED ◈</div>
+        <div style={{ color:'#BFF9FF', fontSize:'clamp(1.1rem,2.2vw,1.6rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.1em', textShadow:'0 0 40px rgba(191,249,255,0.8)', marginBottom:'6px', lineHeight:1.25 }}>
+          NASA AI/ML ANALYSIS WORKING GROUP
         </div>
-        <div style={{ color:'rgba(255,215,0,0.75)', fontSize:'0.7rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.2em', marginBottom:'12px' }}>
-          AI/ML ANALYSIS WORKING GROUP (AWG)
+        <div style={{ color:'rgba(191,249,255,0.75)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', marginBottom:'14px' }}>
+          CITIZEN SCIENTIST · NASA CITIZEN SCIENCE PROGRAM
         </div>
         <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.3)', borderRadius:'20px', padding:'5px 16px' }}>
           <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 10px #00ff88' }}/>
@@ -1451,18 +1468,18 @@ function NasaContent() {
           <div key={i} style={{
             display:'flex', gap:'16px', alignItems:'flex-start',
             padding:'16px 18px', borderRadius:'6px',
-            border:'1px solid rgba(255,215,0,0.15)',
-            background:'linear-gradient(135deg,rgba(255,215,0,0.04),rgba(0,4,14,0.95))',
+            border:'1px solid rgba(191,249,255,0.18)',
+            background:'linear-gradient(135deg,rgba(191,249,255,0.04),rgba(0,4,14,0.97))',
             animation:`revealUp 0.4s ${0.15+i*0.12}s both`,
             transition:'all 0.25s ease',
           }}
-            onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(255,215,0,0.45)'; e.currentTarget.style.boxShadow='0 0 20px rgba(255,215,0,0.1)' }}
-            onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(255,215,0,0.15)'; e.currentTarget.style.boxShadow='none' }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(191,249,255,0.5)'; e.currentTarget.style.boxShadow='0 0 24px rgba(191,249,255,0.12)' }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(191,249,255,0.18)'; e.currentTarget.style.boxShadow='none' }}
           >
-            <div style={{ width:'42px', height:'42px', borderRadius:'8px', background:'rgba(255,215,0,0.08)', border:'1.5px solid rgba(255,215,0,0.3)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.3rem', flexShrink:0 }}>{h.icon}</div>
+            <div style={{ width:'44px', height:'44px', borderRadius:'8px', background:'rgba(191,249,255,0.08)', border:'1.5px solid rgba(191,249,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.4rem', flexShrink:0 }}>{h.icon}</div>
             <div>
-              <div style={{ color:'#ffd700', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', fontWeight:700, marginBottom:'6px' }}>{h.title}</div>
-              <div style={{ color:'rgba(255,255,255,0.6)', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.65 }}>{h.desc}</div>
+              <div style={{ color:'#BFF9FF', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', fontWeight:700, marginBottom:'6px' }}>{h.title}</div>
+              <div style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.65 }}>{h.desc}</div>
             </div>
           </div>
         ))}
@@ -1475,121 +1492,123 @@ function NasaContent() {
 function Projects1Content() {
   const projects = [
     {
-      color:'#00f5ff', glow:'0,245,255', num:'01',
+      color:'#9B5CFF', glow:'155,92,255', num:'01',
       title:'AI GALLERY APP',
+      subtitle:'on-device intelligence, zero-lag search',
       stack:['Flutter','Python','TensorFlow','Firebase'],
       bullets:[
-        'Built an AI-powered gallery app that classifies and organizes images using trained machine learning models.',
-        'Handled image data wrangling and preprocessing pipelines for on-device classification.',
-        'Deployed image recognition and smart search on-device, with cloud storage and sync via Firebase.',
+        'Engineered an AI-powered gallery app that classifies and organizes images using trained ML models — on-device recognition, smart search, and Firebase-synced cloud storage.',
       ],
     },
     {
-      color:'#ff0080', glow:'255,0,128', num:'02',
-      title:'VIDEO STREAMING APP',
-      stack:['React Native','Node.js','Express.js','MongoDB'],
+      color:'#9B5CFF', glow:'155,92,255', num:'02',
+      title:'MOBILE VIDEO EDITOR',
+      subtitle:'full editing suite, powered by FFmpeg',
+      stack:['Flutter','FFmpeg','Dart'],
       bullets:[
-        'Developed a full-stack video streaming platform with RESTful API development.',
-        'Implemented authentication, video upload, watch history, and playlists.',
-        'Structured and queried MongoDB data models to optimize video delivery and playback performance.',
+        'Built a mobile video editor with trimming, merging, filters, effects, and transitions — FFmpeg integrated for advanced processing and export.',
       ],
     },
   ]
-  return <ProjectList projects={projects} offset={0} />
+  return <ProjectList projects={projects} offset={0} accentColor='#9B5CFF' />
 }
 
 // ─── 7. PROJECTS II ──────────────────────────────────────────────────────────
 function Projects2Content() {
   const projects = [
     {
-      color:'#ffd700', glow:'255,215,0', num:'03',
+      color:'#B24BFF', glow:'178,75,255', num:'03',
+      title:'VIDEO STREAMING APP',
+      subtitle:'full-stack platform, built from scratch',
+      stack:['React Native','Node.js','Express.js','MongoDB'],
+      bullets:[
+        'Engineered a full-stack video streaming platform: RESTful APIs for auth, uploads, watch history, and playlists, with MongoDB models tuned for smooth delivery and playback.',
+      ],
+    },
+    {
+      color:'#B24BFF', glow:'178,75,255', num:'04',
       title:'BANKING APP',
+      subtitle:'secure by design',
       stack:['Flutter','Node.js','MySQL','JWT'],
       bullets:[
-        'Created a secure banking application with JWT-based authentication and REST API development.',
-        'Implemented money transfer and transaction history features.',
-        'Designed MySQL database schema for account management and data integrity.',
-      ],
-    },
-    {
-      color:'#00ff88', glow:'0,255,136', num:'04',
-      title:'MOBILE VIDEO EDITOR',
-      stack:['Flutter','FFmpeg','Dart'],
-      bullets:[
-        'Developed a video editing application supporting trimming, merging, filters, effects, and transitions.',
-        'Integrated FFmpeg for advanced video processing and export pipelines.',
-      ],
-    },
-    {
-      color:'#a855f7', glow:'168,85,247', num:'05',
-      title:'APP BROWSER',
-      stack:['Flutter','Dart'],
-      bullets:[
-        'Built a lightweight, fast browser app with multi-tab support.',
-        'Features bookmarks, history, and incognito mode.',
+        'Built a secure banking application with JWT authentication, real-time money transfers, and transaction history — MySQL schema engineered for data integrity.',
       ],
     },
   ]
-  return <ProjectList projects={projects} offset={2} />
+  return <ProjectList projects={projects} offset={2} accentColor='#B24BFF' />
 }
 
 // ─── 8. PROJECTS III ─────────────────────────────────────────────────────────
 function Projects3Content() {
   const projects = [
     {
-      color:'#ff6b35', glow:'255,107,53', num:'06',
-      title:'DATING APP',
-      stack:['Flutter','Node.js','MongoDB','Socket.io'],
+      color:'#FF4FD8', glow:'255,79,216', num:'05',
+      title:'APP BROWSER',
+      subtitle:'fast, private, multi-tab',
+      stack:['Flutter','Dart'],
       bullets:[
-        'Built a real-time dating app with user matching algorithms.',
-        'Implemented chat and messaging via Socket.io for live communication.',
-        'Added geolocation-based discovery features.',
+        'Built a lightweight browser with multi-tab support, bookmarks, history, and incognito mode.',
       ],
     },
     {
-      color:'#00f5ff', glow:'0,245,255', num:'07',
+      color:'#FF4FD8', glow:'255,79,216', num:'06',
+      title:'DATING APP',
+      subtitle:'real-time, location-aware',
+      stack:['Flutter','Node.js','MongoDB','Socket.io'],
+      bullets:[
+        'Built a real-time dating app with live matching, Socket.io-powered chat, and geolocation features.',
+      ],
+    },
+    {
+      color:'#FF4FD8', glow:'255,79,216', num:'07',
       title:'TARUGUARDIANS CLUB WEBSITE',
+      subtitle:'live and running',
       stack:['React.js','Tailwind CSS','Firebase'],
       bullets:[
-        'Designed and developed the official website for TaruGuardians Club.',
-        'Built with responsive UI, dynamic content, and smooth user experience.',
-        'Deployed and maintained at taruguardians.club.',
+        'Designed and shipped the official club website — responsive UI, dynamic content, smooth UX.',
       ],
     },
   ]
-  return <ProjectList projects={projects} offset={5} />
+  return <ProjectList projects={projects} offset={4} accentColor='#FF4FD8' />
 }
 
 // ─── Shared project list renderer ────────────────────────────────────────────
-function ProjectList({ projects, offset }) {
+function ProjectList({ projects, offset, accentColor }) {
+  const labelColor = accentColor ? `${accentColor}88` : 'rgba(0,245,255,0.5)'
   return (
     <div>
-      <SectionLabel>BUILD MANIFEST</SectionLabel>
+      <SectionLabel color={labelColor}>BUILD MANIFEST</SectionLabel>
       <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
         {projects.map((p,i)=>(
           <div key={i} style={{
-            border:`1.5px solid rgba(${p.glow},0.2)`, borderRadius:'8px', overflow:'hidden',
-            background:`linear-gradient(160deg,rgba(0,4,14,0.97),rgba(${p.glow},0.04))`,
+            border:`1.5px solid rgba(${p.glow},0.22)`, borderRadius:'8px', overflow:'hidden',
+            background:`linear-gradient(160deg,rgba(0,4,14,0.97),rgba(${p.glow},0.05))`,
             animation:`revealUp 0.4s ${i*0.14}s both`,
             transition:'all 0.28s ease',
           }}
-            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${p.glow},0.55)`; e.currentTarget.style.boxShadow=`0 0 28px rgba(${p.glow},0.12)` }}
-            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${p.glow},0.2)`; e.currentTarget.style.boxShadow='none' }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${p.glow},0.6)`; e.currentTarget.style.boxShadow=`0 0 28px rgba(${p.glow},0.15)` }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${p.glow},0.22)`; e.currentTarget.style.boxShadow='none' }}
           >
             {/* Top accent */}
             <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${p.color},transparent)` }}/>
             <div style={{ padding:'18px 22px' }}>
               {/* Header */}
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'12px', gap:'12px', flexWrap:'wrap' }}>
-                <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
-                  <div style={{ color:`rgba(${p.glow},0.4)`, fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', background:`rgba(${p.glow},0.06)`, border:`1px solid rgba(${p.glow},0.2)`, borderRadius:'4px', padding:'3px 8px' }}>PROJECT {p.num}</div>
-                  <span style={{ color:'#ffffff', fontSize:'1.1rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.06em', textShadow:`0 0 18px rgba(${p.glow},0.3)` }}>{p.title}</span>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'8px', gap:'12px', flexWrap:'wrap' }}>
+                <div style={{ display:'flex', alignItems:'center', gap:'12px', flexWrap:'wrap' }}>
+                  <div style={{ color:`rgba(${p.glow},0.45)`, fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', background:`rgba(${p.glow},0.07)`, border:`1px solid rgba(${p.glow},0.22)`, borderRadius:'4px', padding:'3px 8px' }}>PROJECT {p.num}</div>
+                  <span style={{ color:'#ffffff', fontSize:'1.1rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.06em', textShadow:`0 0 18px rgba(${p.glow},0.35)` }}>{p.title}</span>
                 </div>
                 <div style={{ display:'flex', alignItems:'center', gap:'5px', background:'rgba(0,255,136,0.06)', border:'1px solid rgba(0,255,136,0.22)', borderRadius:'3px', padding:'2px 8px' }}>
                   <div style={{ width:'5px', height:'5px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 5px #00ff88' }}/>
                   <span style={{ color:'#00ff88', fontSize:'0.42rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.08em' }}>SHIPPED</span>
                 </div>
               </div>
+              {/* Subtitle */}
+              {p.subtitle && (
+                <div style={{ color:`rgba(${p.glow},0.65)`, fontSize:'0.7rem', fontFamily:"'Rajdhani',sans-serif", fontStyle:'italic', marginBottom:'10px', letterSpacing:'0.02em' }}>
+                  — {p.subtitle}
+                </div>
+              )}
               {/* Stack tags */}
               <div style={{ display:'flex', flexWrap:'wrap', gap:'5px', marginBottom:'14px' }}>
                 {p.stack.map((s,j)=><NeonTag key={j} color={p.color} delay={j*0.04}>{s}</NeonTag>)}
@@ -1598,8 +1617,8 @@ function ProjectList({ projects, offset }) {
               <div style={{ display:'flex', flexDirection:'column', gap:'7px' }}>
                 {p.bullets.map((b,j)=>(
                   <div key={j} style={{ display:'flex', gap:'10px' }}>
-                    <span style={{ color:p.color, fontSize:'0.55rem', marginTop:'3px', flexShrink:0, opacity:0.7 }}>▸</span>
-                    <span style={{ color:'rgba(255,255,255,0.58)', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.6 }}>{b}</span>
+                    <span style={{ color:p.color, fontSize:'0.55rem', marginTop:'3px', flexShrink:0, opacity:0.8 }}>→</span>
+                    <span style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.6 }}>{b}</span>
                   </div>
                 ))}
               </div>
@@ -1613,57 +1632,51 @@ function ProjectList({ projects, offset }) {
 
 // ─── 9. LEADERSHIP ───────────────────────────────────────────────────────────
 function LeadershipContent() {
-  const activities = [
-    { icon:'📡', label:'ORGANIZED', desc:'Webinars, technical discussions, and networking events' },
-    { icon:'🌐', label:'BUILT', desc:'Active, engaged network across multiple platforms' },
-    { icon:'⚡', label:'GREW', desc:'Community from 0 to 2000+ working professionals & devs' },
+  const bullets = [
+    'Founded and grew a community of 2000+ working professionals, developers, and students.',
+    'Organized webinars, technical discussions, and networking events for the community.',
+    'Built and maintained an active, engaged network across multiple platforms.',
   ]
   return (
     <div>
-      <SectionLabel>COMMAND CENTER</SectionLabel>
+      <SectionLabel color='rgba(255,107,53,0.6)'>COMMAND BRIDGE</SectionLabel>
 
       {/* Main GRID card */}
       <div style={{
-        border:'2px solid rgba(0,245,255,0.3)', borderRadius:'10px', overflow:'hidden',
-        background:'linear-gradient(160deg,rgba(0,8,20,0.98),rgba(0,245,255,0.05))',
-        boxShadow:'0 0 50px rgba(0,245,255,0.08)',
+        border:'2px solid rgba(255,107,53,0.35)', borderRadius:'10px', overflow:'hidden',
+        background:'linear-gradient(160deg,rgba(8,4,0,0.98),rgba(255,107,53,0.05))',
+        boxShadow:'0 0 50px rgba(255,107,53,0.1)',
         animation:'revealUp 0.45s 0s both', marginBottom:'16px',
       }}>
-        <div style={{ height:'3px', background:'linear-gradient(90deg,transparent,#00f5ff,#ff0080,transparent)' }}/>
+        <div style={{ height:'3px', background:'linear-gradient(90deg,transparent,#FF6B35,transparent)' }}/>
         <div style={{ padding:'26px 30px' }}>
-          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'16px', flexWrap:'wrap', gap:'12px' }}>
+          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'20px', flexWrap:'wrap', gap:'12px' }}>
             <div>
-              <div style={{ color:'rgba(0,245,255,0.5)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ FOUNDED & LEADING</div>
-              <div style={{ color:'#ffffff', fontSize:'1.5rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.12em', textShadow:'0 0 22px rgba(0,245,255,0.3)', marginBottom:'4px' }}>GRID</div>
-              <div style={{ color:'rgba(0,245,255,0.7)', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>COMMUNITY FOUNDER & LEAD</div>
+              <div style={{ color:'rgba(255,107,53,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ FOUNDER & COMMUNITY LEAD</div>
+              <div style={{ color:'#ffffff', fontSize:'1.6rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.12em', textShadow:'0 0 22px rgba(255,107,53,0.4)', marginBottom:'4px' }}>GRID</div>
+              <div style={{ color:'rgba(255,107,53,0.75)', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>MAY 2026 — PRESENT</div>
             </div>
             <div style={{ textAlign:'right' }}>
-              <div style={{ display:'flex', alignItems:'center', gap:'6px', justifyContent:'flex-end', marginBottom:'6px' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:'6px', justifyContent:'flex-end' }}>
                 <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 10px #00ff88' }}/>
                 <span style={{ color:'#00ff88', fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>ACTIVE</span>
               </div>
-              <span style={{ color:'rgba(0,245,255,0.45)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>MAY 2026 — PRESENT</span>
             </div>
           </div>
 
-          {/* Member count hero */}
-          <div style={{ textAlign:'center', padding:'20px', borderRadius:'8px', border:'1px solid rgba(0,245,255,0.12)', background:'rgba(0,245,255,0.03)', marginBottom:'20px' }}>
-            <div style={{ color:'#00f5ff', fontSize:'clamp(2.5rem,4vw,3.5rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:'0 0 40px rgba(0,245,255,0.5)', lineHeight:1 }}>2000+</div>
-            <div style={{ color:'rgba(0,245,255,0.55)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginTop:'6px' }}>WORKING PROFESSIONALS · DEVELOPERS · STUDENTS</div>
+          {/* 2000+ MEMBERS hero metric — center, glowing */}
+          <div style={{ textAlign:'center', padding:'24px 20px', borderRadius:'10px', border:'1.5px solid rgba(255,107,53,0.25)', background:'linear-gradient(160deg,rgba(255,107,53,0.06),rgba(0,0,0,0.7))', marginBottom:'22px' }}>
+            <div style={{ color:'#FF6B35', fontSize:'clamp(2.8rem,5vw,4rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:'0 0 50px rgba(255,107,53,0.7)', lineHeight:1, letterSpacing:'0.04em' }}>2000+</div>
+            <div style={{ color:'rgba(255,107,53,0.9)', fontSize:'0.65rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginTop:'8px', fontWeight:700 }}>MEMBERS — BUILT FROM ZERO</div>
+            <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.6rem', fontFamily:"'Rajdhani',sans-serif", marginTop:'6px' }}>WORKING PROFESSIONALS · DEVELOPERS · STUDENTS</div>
           </div>
 
-          {/* Activity grid */}
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'10px' }}>
-            {activities.map((a,i)=>(
-              <div key={i} style={{
-                padding:'14px 12px', borderRadius:'5px',
-                border:'1px solid rgba(0,245,255,0.12)',
-                background:'rgba(0,245,255,0.04)',
-                textAlign:'center', animation:`revealUp 0.4s ${0.2+i*0.1}s both`,
-              }}>
-                <div style={{ fontSize:'1.5rem', marginBottom:'6px' }}>{a.icon}</div>
-                <div style={{ color:'#00f5ff', fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', marginBottom:'6px', fontWeight:700 }}>{a.label}</div>
-                <div style={{ color:'rgba(255,255,255,0.45)', fontSize:'0.7rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.45 }}>{a.desc}</div>
+          {/* Bullets */}
+          <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
+            {bullets.map((b,i)=>(
+              <div key={i} style={{ display:'flex', gap:'12px', animation:`revealUp 0.4s ${0.2+i*0.1}s both` }}>
+                <span style={{ color:'#FF6B35', fontSize:'0.65rem', marginTop:'2px', flexShrink:0, opacity:0.8 }}>→</span>
+                <span style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.65 }}>{b}</span>
               </div>
             ))}
           </div>
@@ -1675,35 +1688,40 @@ function LeadershipContent() {
 
 // ─── 10. ACHIEVEMENTS ────────────────────────────────────────────────────────
 function AchievementsContent() {
-  const items = [
-    { icon:'📱', color:'#00f5ff', glow:'0,245,255', val:'6', label:'PRODUCTION APPS', desc:'Shipped 6 full-featured mobile applications across diverse domains — gallery, banking, streaming, dating, browser, and video editing.' },
-    { icon:'🚀', color:'#ffd700', glow:'255,215,0', val:'NASA', label:'RESEARCH PROGRAM', desc:'Selected as a NASA Citizen Scientist for the AI/ML Analysis Working Group — contributing to global AI research.' },
-    { icon:'👥', color:'#ff0080', glow:'255,0,128', val:'2000+', label:'COMMUNITY MEMBERS', desc:'Grew GRID from zero to 2000+ members including developers, working professionals, and students.' },
-    { icon:'🌐', color:'#00ff88', glow:'0,255,136', val:'1', label:'DEPLOYED WEBSITE', desc:'Built and deployed the official TaruGuardians Club website — fully responsive with dynamic content and Firebase backend.' },
-    { icon:'⚗️', color:'#a855f7', glow:'168,85,247', val:'DS', label:'INTERN — SABUDH', desc:'Active Data Science intern at SABUDH Foundation working on real-world ML and data analysis projects.' },
-    { icon:'🏆', color:'#ff6b35', glow:'255,107,53', val:'∞', label:'HACKATHONS', desc:'Active and consistent participant in hackathons and technical events — building, competing, and learning.' },
+  const plaques = [
+    { val:'06',    label:'Production apps shipped',                   color:'#FFD700', glow:'255,215,0'  },
+    { val:'01',    label:'Full-stack platform, live in production',   color:'#FFD700', glow:'255,215,0'  },
+    { val:'2000+', label:'Community built from the ground up',        color:'#FFD700', glow:'255,215,0'  },
+    { val:'∞',     label:'Hackathons & tech events, consistently active', color:'#FFD700', glow:'255,215,0' },
   ]
   return (
     <div>
-      <SectionLabel>MISSION ACHIEVEMENTS</SectionLabel>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'12px' }}>
-        {items.map((it,i)=>(
+      <SectionLabel color='rgba(255,215,0,0.6)'>TROPHY HALL</SectionLabel>
+      {/* 4 plaques in a row — stat-card style */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:'16px' }}>
+        {plaques.map((pl,i)=>(
           <div key={i} style={{
-            padding:'18px 16px', borderRadius:'7px',
-            border:`1px solid rgba(${it.glow},0.18)`,
-            background:`linear-gradient(160deg,rgba(0,4,14,0.96),rgba(${it.glow},0.05))`,
-            animation:`revealUp 0.4s ${i*0.09}s both`,
-            transition:'all 0.25s ease', cursor:'default',
+            padding:'28px 24px', borderRadius:'8px',
+            border:`1.5px solid rgba(${pl.glow},0.28)`,
+            background:`linear-gradient(150deg,rgba(10,8,0,0.98),rgba(${pl.glow},0.07))`,
+            animation:`revealUp 0.4s ${i*0.12}s both`,
+            transition:'all 0.28s ease', cursor:'default',
+            textAlign:'center', position:'relative', overflow:'hidden',
           }}
-            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${it.glow},0.55)`; e.currentTarget.style.transform='translateY(-3px)'; e.currentTarget.style.boxShadow=`0 8px 28px rgba(${it.glow},0.15)` }}
-            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${it.glow},0.18)`; e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='none' }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${pl.glow},0.7)`; e.currentTarget.style.transform='translateY(-4px)'; e.currentTarget.style.boxShadow=`0 12px 40px rgba(${pl.glow},0.2)` }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${pl.glow},0.28)`; e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='none' }}
           >
-            {/* Top accent */}
-            <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${it.color},transparent)`, marginBottom:'14px', borderRadius:'1px' }}/>
-            <div style={{ fontSize:'1.6rem', marginBottom:'8px' }}>{it.icon}</div>
-            <div style={{ color:it.color, fontSize:'1.5rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:`0 0 20px rgba(${it.glow},0.5)`, lineHeight:1, marginBottom:'4px' }}>{it.val}</div>
-            <div style={{ color:`rgba(${it.glow},0.8)`, fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700, marginBottom:'10px' }}>{it.label}</div>
-            <div style={{ color:'rgba(255,255,255,0.45)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.55 }}>{it.desc}</div>
+            {/* Top + bottom accent lines */}
+            <div style={{ position:'absolute', top:0, left:0, right:0, height:'2px', background:`linear-gradient(90deg,transparent,${pl.color},transparent)` }}/>
+            <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'1px', background:`linear-gradient(90deg,transparent,rgba(${pl.glow},0.3),transparent)` }}/>
+            {/* Big number */}
+            <div style={{ color:pl.color, fontSize:'clamp(2.4rem,4vw,3.2rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:`0 0 40px rgba(${pl.glow},0.7)`, lineHeight:1, marginBottom:'12px' }}>
+              {pl.val}
+            </div>
+            {/* Label */}
+            <div style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.5, letterSpacing:'0.03em' }}>
+              {pl.label}
+            </div>
           </div>
         ))}
       </div>
@@ -1714,50 +1732,38 @@ function AchievementsContent() {
 // ─── 11. CONTACT ─────────────────────────────────────────────────────────────
 function ContactContent() {
   const links = [
-    { icon:'✉', label:'EMAIL', value:OWNER.email, href:`mailto:${OWNER.email}`, color:'#00f5ff', glow:'0,245,255', desc:'Preferred channel — response within 24 hours' },
-    { icon:'☎', label:'PHONE', value:OWNER.phone, href:`tel:${OWNER.phone.replace(/\s/g,'')}`, color:'#ff0080', glow:'255,0,128', desc:'Available between 10 AM – 8 PM IST' },
-    { icon:'⌥', label:'GITHUB', value:OWNER.github, href:`https://${OWNER.github}`, color:'#00ff88', glow:'0,255,136', desc:'Open source projects and code repositories' },
-    { icon:'◎', label:'COMMUNITY', value:OWNER.club, href:`https://${OWNER.club}`, color:'#ffd700', glow:'255,215,0', desc:'TaruGuardians Club — official website' },
+    { icon:'☎', label:'PHONE',  value:'9507542854',             href:`tel:+919507542854`,           color:'#00F0FF', glow:'0,240,255',   desc:'Available between 10 AM – 8 PM IST' },
+    { icon:'✉', label:'EMAIL',  value:OWNER.email,              href:`mailto:${OWNER.email}`,       color:'#00F0FF', glow:'0,240,255',   desc:'Response within 24 hours' },
+    { icon:'⌥', label:'GITHUB', value:OWNER.github,             href:`https://${OWNER.github}`,    color:'#00F0FF', glow:'0,240,255',   desc:'Open source projects and code repositories' },
+    { icon:'◎', label:'WEB',    value:OWNER.club,               href:`https://${OWNER.club}`,      color:'#00F0FF', glow:'0,240,255',   desc:'TaruGuardians Club — official website' },
   ]
   return (
     <div>
-      <SectionLabel color='rgba(0,245,255,0.55)'>OPEN CHANNEL — READY TO CONNECT</SectionLabel>
-
-      {/* Status hero */}
-      <div style={{
-        textAlign:'center', padding:'20px', marginBottom:'24px',
-        border:'1px solid rgba(0,255,136,0.25)', borderRadius:'8px',
-        background:'linear-gradient(160deg,rgba(0,255,136,0.04),rgba(0,4,14,0.95))',
-        animation:'revealUp 0.45s 0s both',
-      }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'10px', marginBottom:'8px' }}>
-          <div style={{ width:'9px', height:'9px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 12px #00ff88' }}/>
-          <span style={{ color:'#00ff88', fontSize:'0.6rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.22em', fontWeight:700 }}>OPEN TO OPPORTUNITIES</span>
-          <div style={{ width:'9px', height:'9px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 12px #00ff88' }}/>
+      {/* Header */}
+      <div style={{ textAlign:'center', marginBottom:'24px', animation:'revealUp 0.4s 0s both' }}>
+        <div style={{ color:'#00F0FF', fontSize:'clamp(1.4rem,3vw,2.2rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.08em', textShadow:'0 0 40px rgba(0,240,255,0.6)', marginBottom:'8px' }}>
+          Let's Build What's Next
         </div>
-        <p style={{ color:'rgba(255,255,255,0.5)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.7, maxWidth:'500px', margin:'0 auto' }}>
-          Available for internships, freelance projects, collaborations, and full-time roles starting after graduation. Let's build something amazing together.
-        </p>
+        <SectionLabel color='rgba(0,240,255,0.5)'>RETURN BEACON — OPEN CHANNEL</SectionLabel>
       </div>
 
       {/* Contact links */}
       <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:'14px', marginBottom:'20px' }}>
         {links.map((l,i)=>(
           <a key={i} href={l.href} target='_blank' rel='noreferrer' style={{
-            border:`1.5px solid rgba(${l.glow},0.22)`, borderRadius:'8px',
+            border:`1.5px solid rgba(${l.glow},0.25)`, borderRadius:'8px',
             background:`linear-gradient(160deg,rgba(0,4,14,0.97),rgba(${l.glow},0.05))`,
             padding:'18px 20px', textDecoration:'none',
-            animation:`revealUp 0.4s ${i*0.1}s both`,
+            animation:`revealUp 0.4s ${0.1+i*0.1}s both`,
             transition:'all 0.28s ease', display:'block',
           }}
-            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${l.glow},0.6)`; e.currentTarget.style.boxShadow=`0 0 28px rgba(${l.glow},0.16)`; e.currentTarget.style.transform='translateY(-2px)' }}
-            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${l.glow},0.22)`; e.currentTarget.style.boxShadow='none'; e.currentTarget.style.transform='translateY(0)' }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${l.glow},0.7)`; e.currentTarget.style.boxShadow=`0 0 30px rgba(${l.glow},0.2)`; e.currentTarget.style.transform='translateY(-2px)' }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${l.glow},0.25)`; e.currentTarget.style.boxShadow='none'; e.currentTarget.style.transform='translateY(0)' }}
           >
-            {/* Top accent */}
             <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${l.color},transparent)`, marginBottom:'14px' }}/>
             <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'8px' }}>
               <span style={{ color:l.color, fontSize:'1.1rem', filter:`drop-shadow(0 0 8px ${l.color}88)` }}>{l.icon}</span>
-              <span style={{ color:`rgba(${l.glow},0.6)`, fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>{l.label}</span>
+              <span style={{ color:`rgba(${l.glow},0.65)`, fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>{l.label}</span>
             </div>
             <div style={{ color:'#ffffff', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, marginBottom:'6px', letterSpacing:'0.04em' }}>{l.value}</div>
             <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.7rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.5 }}>{l.desc}</div>
@@ -1765,11 +1771,26 @@ function ContactContent() {
         ))}
       </div>
 
+      {/* CTAs */}
+      <div style={{ display:'flex', gap:'14px', justifyContent:'center', flexWrap:'wrap', marginBottom:'18px', animation:'revealUp 0.4s 0.5s both' }}>
+        <a href={`https://${OWNER.github}`} target='_blank' rel='noreferrer' style={{
+          background:'linear-gradient(135deg,rgba(0,240,255,0.15),rgba(0,240,255,0.05))',
+          border:'1.5px solid rgba(0,240,255,0.5)', borderRadius:'6px', padding:'12px 28px',
+          color:'#00F0FF', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
+          fontWeight:700, cursor:'pointer', textDecoration:'none', display:'inline-block',
+          boxShadow:'0 0 20px rgba(0,240,255,0.2)',
+        }}>[ View GitHub ]</a>
+        <a href={`mailto:${OWNER.email}`} style={{
+          background:'transparent',
+          border:'1.5px solid rgba(0,240,255,0.35)', borderRadius:'6px', padding:'12px 28px',
+          color:'rgba(0,240,255,0.8)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
+          cursor:'pointer', textDecoration:'none', display:'inline-block',
+        }}>[ Send a Message ]</a>
+      </div>
+
       {/* Location footer */}
-      <div style={{ padding:'12px 20px', border:'1px solid rgba(0,245,255,0.08)', borderRadius:'5px', background:'rgba(0,245,255,0.03)', display:'flex', justifyContent:'center', gap:'16px', alignItems:'center', flexWrap:'wrap' }}>
-        <span style={{ color:'rgba(0,245,255,0.35)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.15em' }}>📍 HALDIA INSTITUTE OF TECHNOLOGY</span>
-        <span style={{ color:'rgba(0,245,255,0.2)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif" }}>◉</span>
-        <span style={{ color:'rgba(0,245,255,0.35)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.15em' }}>HALDIA, WEST BENGAL, INDIA</span>
+      <div style={{ padding:'10px 20px', border:'1px solid rgba(0,240,255,0.08)', borderRadius:'5px', background:'rgba(0,240,255,0.03)', display:'flex', justifyContent:'center', gap:'16px', alignItems:'center', flexWrap:'wrap' }}>
+        <span style={{ color:'rgba(0,240,255,0.35)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.15em' }}>📍 HALDIA INSTITUTE OF TECHNOLOGY, WEST BENGAL</span>
       </div>
     </div>
   )
