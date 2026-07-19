@@ -1290,7 +1290,7 @@ function EducationContent() {
     {
       period:'2024 – 2028', color:'#00f5ff', glow:'0,245,255',
       institution:'Haldia Institute of Technology', location:'Haldia, West Bengal',
-      degree:'B.Tech — Electrical Engineering', score:'CGPA: 7.0 (Till 2nd Year)',
+      degree:'B.Tech — Electrical Engineering',
       status:'ONGOING', icon:'🎓',
       detail:'Core courses include circuit theory, microprocessors, control systems — combined with self-driven expertise in data science, ML, and full-stack development.',
     },
