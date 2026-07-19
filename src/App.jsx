@@ -1340,10 +1340,10 @@ function EducationContent() {
               </div>
               <div style={{ color:`rgba(${e.glow},0.8)`, fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', marginBottom:'4px' }}>{e.degree}</div>
               <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em', marginBottom:'10px' }}>📍 {e.location}</div>
-              <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'10px' }}>
+              {e.score && <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'10px' }}>
                 <span style={{ color:'rgba(255,255,255,0.4)', fontSize:'0.58rem', fontFamily:"'Rajdhani',sans-serif" }}>Score:</span>
                 <span style={{ color:`rgba(${e.glow},0.9)`, fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700 }}>{e.score}</span>
-              </div>
+              </div>}
               <div style={{ color:'rgba(255,255,255,0.45)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.6 }}>{e.detail}</div>
             </div>
           </div>
