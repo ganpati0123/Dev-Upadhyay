@@ -3,10 +3,13 @@ import { useGLTF } from '@react-three/drei'
 import { useRef, useEffect, useState, Suspense, useCallback, Component } from 'react'
 import * as THREE from 'three'
 
+// Kick off GLB fetch immediately — before any component mounts
+useGLTF.preload('/futuristic_low-poly_city.glb')
+
 class CanvasErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { failed: false } }
   static getDerivedStateFromError() { return { failed: true } }
-  componentDidCatch() {}
+  componentDidCatch() { if (this.props.onFail) this.props.onFail() }
   render() { return this.state.failed ? null : this.props.children }
 }
 
@@ -31,25 +34,40 @@ const ROAD_YAWS = [
   0, 0, 0,
 ]
 
-// Nav sections → waypoint index
-const NAV_WP = { home:0, schedule:1, activities:2, sponsors:3, gallery:4, contact:11 }
+// Nav sections → waypoint index  (guide order: 1=home, 2=about, 3=education,
+//  4=experience, 5=skills, 6=projects1, 7=projects2, 8=projects3, 9=nasa,
+//  10=leadership, 11=achievements, 12=contact)
+const NAV_WP = { home:0, about:1, skills:4, projects:5, nasa:8, contact:11 }
 
 // Section panels shown at these waypoint indices
 const SECTION_AT = {
-  1: 'schedule',
-  2: 'activities',
-  3: 'sponsors',
-  4: 'gallery',
-  5: 'gallery2',
-  6: 'gallery3',
-  11: 'contact',
+  1:  'about',        // WP 2  — Mission Briefing
+  2:  'education',    // WP 3  — Academy Log
+  3:  'experience',   // WP 4  — Mission Control
+  4:  'skills',       // WP 5  — Tech Arsenal
+  5:  'projects1',    // WP 6  — Project Lab α
+  6:  'projects2',    // WP 7  — Project Lab β
+  7:  'projects3',    // WP 8  — Project Lab γ
+  8:  'nasa',         // WP 9  — Deep Space Observatory
+  9:  'leadership',   // WP 10 — Command Bridge
+  10: 'achievements', // WP 11 — Trophy Hall
+  11: 'contact',      // WP 12 — Return Beacon
 }
 
 // How many scrolls to fill before advancing
 const SCROLL_THRESHOLD = 3
 
-// ─── Target date for countdown (change as needed) ─────────────────────────
-const EVENT_DATE = new Date('2026-05-18T00:00:00')
+// ─── Portfolio owner info ─────────────────────────────────────────────────
+const OWNER = {
+  name:   'GANPATI RAJ',
+  role1:  'DATA SCIENTIST',
+  role2:  'FULL STACK DEV',
+  tag:    '2ND YEAR B.TECH EE — HIT HALDIA',
+  email:  'ganpatirajt4x@gmail.com',
+  phone:  '+91 9507542854',
+  github: 'github.com/ganpati0123',
+  club:   'taruguardians.club',
+}
 
 function useWindowWidth() {
   const [w, setW] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024)
@@ -61,23 +79,7 @@ function useWindowWidth() {
   return w
 }
 
-function useCountdown() {
-  const [time, setTime] = useState({ d:0, h:0, m:0, s:0 })
-  useEffect(() => {
-    const tick = () => {
-      const diff = Math.max(0, EVENT_DATE - Date.now())
-      const d = Math.floor(diff/86400000)
-      const h = Math.floor((diff%86400000)/3600000)
-      const m = Math.floor((diff%3600000)/60000)
-      const s = Math.floor((diff%60000)/1000)
-      setTime({d,h,m,s})
-    }
-    tick()
-    const id = setInterval(tick, 1000)
-    return () => clearInterval(id)
-  }, [])
-  return time
-}
+// useCountdown removed — no longer used
 
 // ─── Spline helpers ─────────────────────────────────────────────────────────
 function catmullRomPoint(t, wps) {
@@ -111,17 +113,21 @@ function Switch2DBar() {
 
 // ─── Loading Screen ─────────────────────────────────────────────────────────
 function LoadingScreen({ fading }) {
-  const [dots, setDots] = useState('')
   const [progress, setProgress] = useState(0)
+  const [phase, setPhase] = useState(0)
+  const PHASES = ['INITIALIZING SYSTEMS...','LOADING 3D CITY...','CALIBRATING WAYPOINTS...','LAUNCHING PORTFOLIO...']
+
   useEffect(() => {
-    const dotInterval = setInterval(() => {
-      setDots(d => d.length >= 3 ? '' : d + '.')
-    }, 400)
-    const progInterval = setInterval(() => {
-      setProgress(p => p >= 95 ? 95 : p + Math.random() * 8)
-    }, 300)
-    return () => { clearInterval(dotInterval); clearInterval(progInterval) }
+    let p = 0
+    const id = setInterval(() => {
+      p += Math.random() * 5 + 1.5
+      if (p >= 99) { p = 99; clearInterval(id) }
+      setProgress(p)
+      setPhase(Math.min(3, Math.floor(p / 25)))
+    }, 100)
+    return () => clearInterval(id)
   }, [])
+
   return (
     <div style={{
       position:'fixed', inset:0, zIndex:999,
@@ -132,40 +138,60 @@ function LoadingScreen({ fading }) {
       opacity: fading ? 0 : 1,
       transition: fading ? 'opacity 0.9s ease' : 'none',
       pointerEvents: fading ? 'none' : 'auto',
+      overflow:'hidden',
     }}>
+      {/* Grid background */}
+      <div style={{ position:'absolute',inset:0, backgroundImage:'linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px)', backgroundSize:'40px 40px', animation:'gridPulse 4s ease-in-out infinite', pointerEvents:'none' }}/>
+      {/* Scan line */}
+      <div style={{ position:'absolute',top:0,left:0,right:0,height:'2px', background:'linear-gradient(90deg,transparent,rgba(0,245,255,0.65),transparent)', animation:'scanLine 2.5s linear infinite', zIndex:1, pointerEvents:'none' }}/>
+      {/* Corner accents */}
+      <div style={{ position:'absolute',top:'20px',left:'20px', width:'20px',height:'20px', borderTop:'1px solid rgba(0,245,255,0.5)', borderLeft:'1px solid rgba(0,245,255,0.5)' }}/>
+      <div style={{ position:'absolute',top:'20px',right:'20px', width:'20px',height:'20px', borderTop:'1px solid rgba(0,245,255,0.5)', borderRight:'1px solid rgba(0,245,255,0.5)' }}/>
+      <div style={{ position:'absolute',bottom:'20px',left:'20px', width:'20px',height:'20px', borderBottom:'1px solid rgba(0,245,255,0.5)', borderLeft:'1px solid rgba(0,245,255,0.5)' }}/>
+      <div style={{ position:'absolute',bottom:'20px',right:'20px', width:'20px',height:'20px', borderBottom:'1px solid rgba(0,245,255,0.5)', borderRight:'1px solid rgba(0,245,255,0.5)' }}/>
 
-      {/* Logo / title */}
-      <div style={{
-        color:'rgba(0,245,255,0.5)', fontSize:'0.6rem',
-        letterSpacing:'0.4em', marginBottom:'16px',
-        animation:'blinkDot 1.5s ease-in-out infinite',
-      }}></div>
+      {/* Photo circle */}
+      <div style={{ position:'relative', width:'120px', height:'120px', marginBottom:'28px', flexShrink:0 }}>
+        {/* rotating rainbow ring */}
+        <div style={{ position:'absolute', inset:'-4px', borderRadius:'50%', background:'conic-gradient(#00f5ff, #ff0080, #ffd700, #00f5ff)', animation:'siOrbit 4s linear infinite', zIndex:0 }}/>
+        {/* dark gap ring */}
+        <div style={{ position:'absolute', inset:'-1px', borderRadius:'50%', background:'#030a12', zIndex:1 }}/>
+        {/* outer pulse glow */}
+        <div style={{ position:'absolute', inset:'-12px', borderRadius:'50%', border:'1px solid rgba(0,245,255,0.12)', animation:'siOrbitReverse 8s linear infinite', zIndex:0 }}/>
+        {/* photo */}
+        <img
+          src='/ganpati_photo.png'
+          alt='Ganpati Raj'
+          style={{
+            position:'absolute', inset:'3px', borderRadius:'50%',
+            width:'calc(100% - 6px)', height:'calc(100% - 6px)',
+            objectFit:'cover', objectPosition:'center top',
+            zIndex:2,
+            boxShadow:'0 0 32px rgba(0,245,255,0.3)',
+          }}
+        />
+        {/* subtle scan overlay */}
+        <div style={{ position:'absolute', inset:'3px', borderRadius:'50%', background:'linear-gradient(180deg,transparent 55%,rgba(0,245,255,0.07) 100%)', zIndex:3, pointerEvents:'none' }}/>
+      </div>
 
-      <div style={{
-        fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
-        color:'#ffffff', letterSpacing:'0.08em',
-        textShadow:'0 0 40px rgba(255,255,255,0.15)',
-        lineHeight:1,
-      }}></div>
-      <div style={{
-        fontSize:'clamp(2.2rem,6vw,4rem)', fontWeight:900,
-        letterSpacing:'0.08em', lineHeight:1,
-        background:'linear-gradient(90deg,#ff0080,#ff6600)',
-        WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-        filter:'drop-shadow(0 0 18px #ff008077)',
-        marginBottom:'8px',
-      }}></div>
+      {/* Name */}
+      <div style={{ fontSize:'clamp(2rem,5vw,3.5rem)',fontWeight:900, color:'#fff',letterSpacing:'0.1em', textShadow:'0 0 48px rgba(255,255,255,0.15)', marginBottom:'8px', animation:'titleFlicker 5s ease-in-out infinite' }}>GANPATI RAJ</div>
 
-      <div style={{
-        color:'rgba(0,245,255,0.7)', fontSize:'0.58rem',
-        letterSpacing:'0.3em', marginBottom:'48px',
-      }}></div>
+      {/* Role */}
+      <div style={{ fontSize:'0.55rem',letterSpacing:'0.32em', background:'linear-gradient(90deg,#00f5ff,#ff0080)', WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent', marginBottom:'52px',fontWeight:700 }}>DATA SCIENTIST · FULL STACK DEV</div>
 
+      {/* Progress bar */}
+      <div style={{ width:'min(300px,75vw)',marginBottom:'14px' }}>
+        <div style={{ height:'2px',background:'rgba(0,245,255,0.08)',borderRadius:'2px',overflow:'hidden',position:'relative' }}>
+          <div style={{ position:'absolute',top:0,left:0,height:'100%', width:`${progress}%`, background:'linear-gradient(90deg,#00f5ff,#BFF9FF)', boxShadow:'0 0 14px rgba(0,245,255,0.9)', transition:'width 0.12s ease', borderRadius:'2px' }}/>
+        </div>
+      </div>
 
-      <div style={{
-        color:'rgba(0,245,255,0.5)', fontSize:'0.5rem',
-        letterSpacing:'0.2em',
-      }}></div>
+      {/* Status row */}
+      <div style={{ display:'flex',alignItems:'center',gap:'18px' }}>
+        <span style={{ color:'rgba(0,245,255,0.5)',fontSize:'0.38rem',letterSpacing:'0.22em', animation:'blinkDot 1.8s ease-in-out infinite' }}>{PHASES[phase]}</span>
+        <span style={{ color:'rgba(0,245,255,0.3)',fontSize:'0.38rem',letterSpacing:'0.1em',fontFamily:"'JetBrains Mono',monospace",minWidth:'36px',textAlign:'right' }}>{Math.floor(progress)}%</span>
+      </div>
     </div>
   )
 }
@@ -301,11 +327,17 @@ function NeonCorners({ color='#00f5ff', size=28, thick=3 }) {
 
 // ─── Riviera Navbar ─────────────────────────────────────────────────────────
 function Navbar({ activeSection, onNav }) {
-  const links = ['','','','','','']
+  const NAV_ITEMS = [
+    { key:'home',     label:'HOME'     },
+    { key:'about',    label:'ABOUT'    },
+    { key:'skills',   label:'SKILLS'   },
+    { key:'projects', label:'PROJECTS' },
+    { key:'nasa',     label:'NASA'     },
+    { key:'contact',  label:'CONTACT'  },
+  ]
   const [menuOpen, setMenuOpen] = useState(false)
   const w = useWindowWidth()
   const isMobile = w <= 500
-
   const handleNav = (key) => { onNav(key); setMenuOpen(false) }
 
   return (
@@ -313,96 +345,124 @@ function Navbar({ activeSection, onNav }) {
       <nav style={{
         position:'fixed', top:0, left:0, right:0, zIndex:200,
         display:'flex', alignItems:'center', justifyContent:'space-between',
-        padding:'0 16px',
-        height:'52px',
-        background:'rgba(8,4,4,0.95)',
-        borderBottom:'1px solid rgba(180,20,20,0.18)',
-        backdropFilter:'blur(10px)',
+        padding:'0 20px', height:'52px',
+        background:'rgba(2,6,16,0.96)',
+        borderBottom:'1px solid rgba(0,245,255,0.12)',
+        backdropFilter:'blur(14px)',
       }}>
         {/* Logo */}
-        <div style={{
-          display:'flex', alignItems:'center', gap:'8px', cursor:'pointer',
-        }} onClick={() => handleNav('home')}>
-          <svg width='24' height='24' viewBox='0 0 28 28' fill='none'>
-            <polygon points='14,2 26,24 2,24' fill='none' stroke='#cc1a1a' strokeWidth='2.2'/>
-            <polygon points='14,7 22,21 6,21' fill='#cc1a1a' opacity='0.3'/>
-          </svg>
+        <div style={{ display:'flex', alignItems:'center', gap:'10px', cursor:'pointer' }}
+          onClick={() => handleNav('home')}>
+          <div style={{
+            width:'32px', height:'32px', borderRadius:'6px',
+            background:'linear-gradient(135deg,rgba(0,245,255,0.15),rgba(0,245,255,0.05))',
+            border:'1.5px solid rgba(0,245,255,0.5)',
+            display:'flex', alignItems:'center', justifyContent:'center',
+            boxShadow:'0 0 18px rgba(0,245,255,0.2)',
+          }}>
+            <span style={{ color:'#00f5ff', fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'-0.02em' }}>GR</span>
+          </div>
           <span style={{
-            color:'#ffffff', fontSize: isMobile ? '0.9rem' : '1.05rem', fontWeight:800,
-            fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.22em',
-            textTransform:'uppercase',
-            textShadow:'0 0 12px rgba(200,30,30,0.4)',
-          }}></span>
+            color:'#ffffff', fontSize: isMobile ? '0.88rem' : '1rem', fontWeight:700,
+            fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
+            textShadow:'0 0 16px rgba(0,245,255,0.35)',
+          }}>GANPATI RAJ</span>
         </div>
 
         {/* Desktop links */}
         {!isMobile && (
-          <div style={{display:'flex', alignItems:'center', gap:'2px'}}>
-            {links.map((link, idx) => {
-              const navKeys = ['home','schedule','activities','sponsors','gallery','contact']
-              const key = navKeys[idx]
-              const isActive = activeSection === key
+          <div style={{ display:'flex', alignItems:'center', gap:'2px' }}>
+            {NAV_ITEMS.map(({ key, label }) => {
+              const isActive = activeSection === key || (key==='home' && !activeSection)
               return (
-                <button key={idx} onClick={() => handleNav(key)} style={{
-                  background:'none',
-                  border: isActive ? '1px solid rgba(220,50,50,0.55)' : '1px solid transparent',
-                  borderRadius:'3px', cursor:'pointer', padding:'5px 16px',
-                  color: isActive ? '#ffffff' : 'rgba(255,255,255,0.55)',
-                  fontSize:'0.8rem', fontFamily:"'Rajdhani',sans-serif",
-                  letterSpacing:'0.06em', fontWeight: isActive ? 600 : 400,
+                <button key={key} onClick={() => handleNav(key)} style={{
+                  background: isActive ? 'rgba(0,245,255,0.07)' : 'none',
+                  border: isActive ? '1px solid rgba(0,245,255,0.4)' : '1px solid transparent',
+                  borderRadius:'3px', cursor:'pointer', padding:'5px 14px',
+                  color: key==='nasa' ? (isActive?'#ffd700':'rgba(255,215,0,0.6)') : (isActive ? '#00f5ff' : 'rgba(255,255,255,0.5)'),
+                  fontSize:'0.72rem', fontFamily:"'Orbitron',sans-serif",
+                  letterSpacing:'0.1em', fontWeight: isActive ? 700 : 400,
                   transition:'all 0.2s ease', whiteSpace:'nowrap',
+                  textShadow: isActive ? (key==='nasa'?'0 0 12px #ffd70066':'0 0 12px #00f5ff66') : 'none',
                 }}
-                  onMouseEnter={e => { if (!isActive) e.currentTarget.style.color='rgba(255,255,255,0.85)' }}
-                  onMouseLeave={e => { if (!isActive) e.currentTarget.style.color='rgba(255,255,255,0.55)' }}
-                >{link}</button>
+                  onMouseEnter={e=>{ if(!isActive) e.currentTarget.style.color=key==='nasa'?'rgba(255,215,0,0.9)':'rgba(255,255,255,0.85)' }}
+                  onMouseLeave={e=>{ if(!isActive) e.currentTarget.style.color=key==='nasa'?'rgba(255,215,0,0.6)':'rgba(255,255,255,0.5)' }}
+                >{label}</button>
               )
             })}
           </div>
         )}
 
-      <div style={{display:'flex', flexDirection:'column', gap:'5px', alignItems:'stretch'}}>
+        {/* Hire Me button */}
         <button style={{
-          background:'transparent',
-          border:'1px solid rgba(200,40,40,0.6)',
-          borderRadius:'3px', padding:'5px 18px',
-          color:'rgba(255,255,255,0.85)', fontSize:'0.72rem',
-          fontFamily:"'Rajdhani',sans-serif", letterSpacing:'0.1em', fontWeight:600,
-          cursor:'pointer',
-          display:'flex', alignItems:'center', justifyContent:'center', gap:'6px',
-          transition:'all 0.2s ease',
+          background:'linear-gradient(135deg,rgba(0,245,255,0.12),rgba(0,245,255,0.04))',
+          border:'1px solid rgba(0,245,255,0.45)',
+          borderRadius:'4px', padding:'6px 16px',
+          color:'rgba(0,245,255,0.9)', fontSize:'0.65rem',
+          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:600,
+          cursor:'pointer', display:'flex', alignItems:'center', gap:'6px',
+          transition:'all 0.2s ease', flexShrink:0,
         }}
-          onMouseEnter={e=>{e.currentTarget.style.background='rgba(200,40,40,0.15)';e.currentTarget.style.borderColor='rgba(200,40,40,0.9)'}}
-          onMouseLeave={e=>{e.currentTarget.style.background='transparent';e.currentTarget.style.borderColor='rgba(200,40,40,0.6)'}}
-          onClick={() => onNav('schedule')}
+          onMouseEnter={e=>{ e.currentTarget.style.background='rgba(0,245,255,0.18)'; e.currentTarget.style.boxShadow='0 0 24px rgba(0,245,255,0.3)' }}
+          onMouseLeave={e=>{ e.currentTarget.style.background='linear-gradient(135deg,rgba(0,245,255,0.12),rgba(0,245,255,0.04))'; e.currentTarget.style.boxShadow='none' }}
+          onClick={() => handleNav('contact')}
         >
-          
-          <svg width='9' height='9' viewBox='0 0 10 10' fill='none'>
-            <path d='M2 8L8 2M8 2H3M8 2V7' stroke='rgba(255,255,255,0.7)' strokeWidth='1.4' strokeLinecap='round'/>
+          HIRE ME
+          <svg width='8' height='8' viewBox='0 0 10 10' fill='none'>
+            <path d='M2 8L8 2M8 2H3M8 2V7' stroke='rgba(0,245,255,0.8)' strokeWidth='1.5' strokeLinecap='round'/>
           </svg>
         </button>
 
-      </div>
+        {/* Mobile hamburger */}
+        {isMobile && (
+          <button onClick={()=>setMenuOpen(m=>!m)} style={{
+            background:'transparent', border:'none', cursor:'pointer',
+            padding:'6px 8px', display:'flex', flexDirection:'column',
+            gap:'5px', alignItems:'flex-end', flexShrink:0, marginLeft:'8px',
+          }}>
+            {[1,0.7,menuOpen?0:1].map((ww,i)=>(
+              <span key={i} style={{
+                display:'block', height:'2px', borderRadius:'2px',
+                background:menuOpen?'rgba(0,245,255,0.9)':'rgba(255,255,255,0.7)',
+                width:`${ww*18}px`, transition:'all 0.22s ease',
+                transform: menuOpen?(i===0?'translateY(7px) rotate(45deg)':i===2?'translateY(-7px) rotate(-45deg)':'scaleX(0)'):'none',
+              }}/>
+            ))}
+          </button>
+        )}
+      </nav>
 
-      {/* Mobile hamburger */}
-      {isMobile && (
-        <button
-          onClick={()=>setMenuOpen(m=>!m)}
-          style={{
-            background:'transparent',border:'none',cursor:'pointer',
-            padding:'6px 8px',display:'flex',flexDirection:'column',
-            gap:'5px',alignItems:'flex-end',flexShrink:0,
-          }}
-        >
-          {[1,0.7,menuOpen?0:1].map((w,i)=>(
-            <span key={i} style={{
-              display:'block',height:'2px',borderRadius:'2px',
-              background:menuOpen?'rgba(200,30,30,0.9)':'rgba(255,255,255,0.7)',
-              width:`${w*18}px`,
-              transition:'all 0.22s ease',
-              transform: menuOpen ? (i===0?'translateY(7px) rotate(45deg)':i===2?'translateY(-7px) rotate(-45deg)':'scaleX(0)') : 'none',
-            }}/>
+      {/* Mobile dropdown */}
+      {isMobile && menuOpen && (
+        <div style={{
+          position:'fixed', top:'52px', left:0, right:0, zIndex:199,
+          background:'rgba(2,6,16,0.97)',
+          borderBottom:'1px solid rgba(0,245,255,0.15)',
+          backdropFilter:'blur(14px)', padding:'8px 0 12px',
+          animation:'mobileMenuOpen 0.2s ease',
+        }}>
+          {NAV_ITEMS.map(({key,label})=>(
+            <button key={key} onClick={()=>handleNav(key)} style={{
+              display:'block', width:'100%', background:'none', border:'none',
+              cursor:'pointer', padding:'10px 20px', textAlign:'left',
+              color: key==='nasa' ? 'rgba(255,215,0,0.8)' : (activeSection===key?'#00f5ff':'rgba(255,255,255,0.6)'),
+              fontSize:'0.82rem', fontFamily:"'Orbitron',sans-serif",
+              letterSpacing:'0.08em', fontWeight:600,
+              borderLeft: activeSection===key ? '2px solid #00f5ff' : '2px solid transparent',
+              transition:'all 0.15s',
+            }}
+              onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,245,255,0.06)'}}
+              onMouseLeave={e=>{e.currentTarget.style.background='none'}}
+            >{label}</button>
           ))}
-        </button>
+          <div style={{height:'1px',background:'rgba(0,245,255,0.08)',margin:'8px 20px'}}/>
+          <button style={{
+            display:'block', margin:'0 16px', width:'calc(100% - 32px)',
+            background:'rgba(0,245,255,0.08)', border:'1px solid rgba(0,245,255,0.4)',
+            borderRadius:'4px', padding:'9px', color:'rgba(0,245,255,0.9)',
+            fontSize:'0.72rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em', cursor:'pointer',
+          }} onClick={()=>handleNav('contact')}>⚡ HIRE ME</button>
+        </div>
       )}
     </nav>
 
@@ -509,78 +569,51 @@ function CountdownBox({ time, isMobile }) {
 }
 
 // ─── HOME Panel (shown at waypoint 0) ───────────────────────────────────────
-function HomePanel({ visible, onEnter, time }) {
+function HomePanel({ visible, onEnter, onJumpToNasa }) {
   const w = useWindowWidth()
   const isMobile = w <= 500
+  const STATS = [['7+','PROJECTS'],['2000+','COMMUNITY'],['NASA','PROGRAM']]
 
   if (isMobile) return (
     <div style={{
       position:'fixed', bottom:0, left:0, right:0, zIndex:100,
       pointerEvents: visible ? 'auto' : 'none',
-      transition:'opacity 0.6s ease',
-      opacity: visible ? 1 : 0,
+      transition:'opacity 0.6s ease', opacity: visible ? 1 : 0,
       display:'flex', flexDirection:'column',
-      padding:'12px 10px env(safe-area-inset-bottom, 10px)',
-      background:'linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.88) 25%)',
-      transform:'translateZ(0)',
-      WebkitTransform:'translateZ(0)',
-      willChange:'transform',
+      padding:'14px 14px env(safe-area-inset-bottom, 12px)',
+      background:'linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(2,6,16,0.96) 30%)',
+      transform:'translateZ(0)', WebkitTransform:'translateZ(0)', willChange:'transform',
     }}>
-      <div style={{
-        color:'rgba(0,245,255,0.6)', fontSize:'0.38rem',
-        fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.22em',
-        marginBottom:'5px', textAlign:'center',
-      }}></div>
-
-      <div style={{
-        fontFamily:"'Orbitron',sans-serif", fontWeight:900,
-        fontSize:'0.85rem', lineHeight:1.0, color:'#ffffff',
-        letterSpacing:'0.04em', textAlign:'center',
-        textShadow:'0 0 30px rgba(255,255,255,0.2)',
-        animation:'titleFlicker 6s ease-in-out infinite',
-      }}></div>
-
-      <div style={{
-        fontFamily:"'Orbitron',sans-serif", fontWeight:900,
-        fontSize:'0.75rem', lineHeight:1.0, textAlign:'center',
-        background:'linear-gradient(90deg,#ff0080,#ff6600)',
-        WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-        filter:'drop-shadow(0 0 16px #ff008088)',
-        marginBottom:'6px',
-      }}></div>
-
-      <div style={{
-        color:'rgba(0,245,255,0.8)', fontSize:'0.42rem',
-        fontFamily:"'Orbitron',sans-serif", fontWeight:700,
-        letterSpacing:'0.18em', marginBottom:'8px', textAlign:'center',
-      }}></div>
-
-      <CountdownBox time={time} isMobile={true}/>
-
-      <div style={{display:'flex',gap:'8px',marginTop:'8px'}}>
-        <button onClick={onEnter} style={{
-          flex:1,
-          background:'linear-gradient(135deg,#ff0080,#cc0066)',
-          border:'none', borderRadius:'6px', padding:'5px 0',
-          color:'#fff', fontSize:'0.42rem',
-          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700,
-          cursor:'pointer', boxShadow:'0 0 20px rgba(255,0,128,0.4)',
-        }}></button>
-        <button style={{
-          flex:1,
-          background:'transparent', border:'1.5px solid rgba(0,245,255,0.4)',
-          borderRadius:'6px', padding:'5px 0',
-          color:'rgba(0,245,255,0.85)', fontSize:'0.42rem',
-          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
-          cursor:'pointer',
-        }}></button>
+      <div style={{ color:'rgba(0,245,255,0.55)', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginBottom:'5px', textAlign:'center' }}>
+        2ND YEAR B.TECH EE — HIT HALDIA
       </div>
-
-      <div style={{display:'flex',justifyContent:'center',gap:'18px',marginTop:'8px'}}>
-        {[['',''],['',''],['','']].map(([val,lbl],i)=>(
-          <div key={i} style={{textAlign:'center'}}>
-            <div style={{color:'#fff',fontSize:'0.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif"}}>{val}</div>
-            <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.3rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{lbl}</div>
+      <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'1.5rem', lineHeight:1.0, color:'#ffffff', letterSpacing:'0.06em', textAlign:'center', textShadow:'0 0 28px rgba(0,245,255,0.25)', animation:'titleFlicker 6s ease-in-out infinite', marginBottom:'2px' }}>
+        GANPATI RAJ
+      </div>
+      <div style={{ color:'rgba(191,249,255,0.88)', fontSize:'0.55rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, textAlign:'center', letterSpacing:'0.04em', marginBottom:'8px' }}>
+        7 Projects Shipped · 2000+ Community Built · NASA Research Contributor
+      </div>
+      <div style={{ display:'flex', gap:'8px', marginBottom:'10px' }}>
+        <button onClick={onEnter} style={{ flex:1, background:'linear-gradient(135deg,rgba(0,245,255,0.2),rgba(0,245,255,0.08))', border:'1.5px solid rgba(0,245,255,0.55)', borderRadius:'5px', padding:'7px 0', color:'#00f5ff', fontSize:'0.42rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700, cursor:'pointer', boxShadow:'0 0 18px rgba(0,245,255,0.25)' }}>
+          ▶ EXPLORE
+        </button>
+        <a href={`mailto:${OWNER.email}`} style={{ flex:1, background:'transparent', border:'1.5px solid rgba(255,0,128,0.4)', borderRadius:'5px', padding:'7px 0', color:'rgba(255,0,128,0.85)', fontSize:'0.42rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em', cursor:'pointer', textDecoration:'none', display:'flex', alignItems:'center', justifyContent:'center' }}>
+          ✉ HIRE ME
+        </a>
+      </div>
+      {/* Jump to Highlights badge — mobile */}
+      {onJumpToNasa && (
+        <div style={{ textAlign:'center', marginBottom:'8px' }}>
+          <button onClick={onJumpToNasa} style={{ background:'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))', border:'1px solid rgba(191,249,255,0.45)', borderRadius:'20px', padding:'5px 14px', color:'#BFF9FF', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:'6px', boxShadow:'0 0 16px rgba(191,249,255,0.18)', animation:'blinkDot 2.5s ease-in-out infinite' }}>
+            🛸 Jump to NASA Highlight <span style={{ fontSize:'0.3rem', opacity:0.7 }}>→ WP 9</span>
+          </button>
+        </div>
+      )}
+      <div style={{ display:'flex', justifyContent:'center', gap:'22px' }}>
+        {STATS.map(([val,lbl],i)=>(
+          <div key={i} style={{ textAlign:'center' }}>
+            <div style={{ color: i===2?'#ffd700':'#00f5ff', fontSize:'0.8rem', fontWeight:800, fontFamily:"'Orbitron',sans-serif", textShadow: i===2?'0 0 12px #ffd70066':'0 0 12px #00f5ff66' }}>{val}</div>
+            <div style={{ color:'rgba(255,255,255,0.3)', fontSize:'0.3rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>{lbl}</div>
           </div>
         ))}
       </div>
@@ -591,94 +624,96 @@ function HomePanel({ visible, onEnter, time }) {
     <div style={{
       position:'fixed', bottom:0, left:0, right:0, zIndex:100,
       pointerEvents: visible ? 'auto' : 'none',
-      transition:'opacity 0.6s ease',
-      opacity: visible ? 1 : 0,
+      transition:'opacity 0.6s ease', opacity: visible ? 1 : 0,
       display:'flex', alignItems:'flex-end',
-      padding:'20px 40px 32px',
-      background: visible ? 'linear-gradient(0deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.4) 70%,transparent 100%)' : 'transparent',
-      transform:'translateZ(0)',
-      WebkitTransform:'translateZ(0)',
-      willChange:'transform',
+      padding:'20px 50px 36px',
+      background: visible ? 'linear-gradient(0deg,rgba(2,6,16,0.92) 0%,rgba(2,6,16,0.55) 55%,transparent 100%)' : 'transparent',
+      transform:'translateZ(0)', WebkitTransform:'translateZ(0)', willChange:'transform',
     }}>
-      <div style={{flex:1, maxWidth:'520px'}}>
-        <div style={{
-          color:'rgba(0,245,255,0.7)', fontSize:'0.65rem',
-          fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.32em',
-          marginBottom:'14px', display:'flex', alignItems:'center', gap:'10px',
-        }}>
-          <span style={{display:'inline-block',width:'40px',height:'1px',background:'rgba(0,245,255,0.5)'}}/>
-          
-          <span style={{display:'inline-block',width:'40px',height:'1px',background:'rgba(0,245,255,0.5)'}}/>
+      <div style={{ flex:1, maxWidth:'560px' }}>
+        {/* Tag line */}
+        <div style={{ color:'rgba(0,245,255,0.65)', fontSize:'0.6rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.34em', marginBottom:'16px', display:'flex', alignItems:'center', gap:'10px' }}>
+          <span style={{ display:'inline-block', width:'38px', height:'1px', background:'rgba(0,245,255,0.4)' }}/>
+          2ND YEAR B.TECH EE — HIT HALDIA
+          <span style={{ display:'inline-block', width:'38px', height:'1px', background:'rgba(0,245,255,0.4)' }}/>
         </div>
 
-        <div style={{
-          fontFamily:"'Orbitron',sans-serif", fontWeight:900,
-          fontSize:'clamp(2.8rem,5vw,4.8rem)',
-          lineHeight:1.0, color:'#ffffff', letterSpacing:'0.04em',
-          textShadow:'0 0 40px rgba(255,255,255,0.2)', marginBottom:'2px',
-          animation:'titleFlicker 6s ease-in-out infinite',
-        }}></div>
+        {/* Name */}
+        <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'clamp(2.8rem,5.5vw,5.2rem)', lineHeight:1.0, color:'#ffffff', letterSpacing:'0.05em', textShadow:'0 0 48px rgba(0,245,255,0.18)', marginBottom:'4px', animation:'titleFlicker 6s ease-in-out infinite' }}>
+          GANPATI RAJ
+        </div>
 
-        <div style={{
-          fontFamily:"'Orbitron',sans-serif", fontWeight:900,
-          fontSize:'clamp(2.4rem,4.5vw,4.2rem)',
-          lineHeight:1.0, background:'linear-gradient(90deg,#ff0080,#ff6600)',
-          WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-          letterSpacing:'0.04em', marginBottom:'18px',
-          filter:'drop-shadow(0 0 20px #ff008088)',
-        }}></div>
+        {/* Role */}
+        <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'clamp(1.1rem,2.2vw,1.9rem)', lineHeight:1.1, background:'linear-gradient(90deg,#00f5ff,#ff0080,#ffd700)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', letterSpacing:'0.06em', marginBottom:'20px', filter:'drop-shadow(0 0 22px #00f5ff55)' }}>
+          DATA SCIENTIST / FULL STACK DEV
+        </div>
 
-        <div style={{
-          color:'rgba(0,245,255,0.9)', fontSize:'0.85rem',
-          fontFamily:"'Orbitron',sans-serif", fontWeight:700,
-          letterSpacing:'0.26em', marginBottom:'20px',
-          textShadow:'0 0 16px #00f5ff66',
-        }}></div>
+        {/* Stat-hook line */}
+        <div style={{ color:'rgba(191,249,255,0.9)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.10em', marginBottom:'14px', textShadow:'0 0 14px #00f5ff55' }}>
+          7 Projects Shipped · 2000+ Community Built · NASA Research Contributor
+        </div>
 
-        <p style={{
-          color:'rgba(255,255,255,0.6)', fontSize:'0.9rem', lineHeight:1.75,
-          maxWidth:'420px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif",
-        }}>
+        {/* Bio */}
+        <p style={{ color:'rgba(255,255,255,0.55)', fontSize:'0.88rem', lineHeight:1.8, maxWidth:'440px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif" }}>
+          A cross-domain builder — Data Science, full-stack web, and mobile apps, end to end.
+          Ships instead of just studying: 6 production-level apps live, a 2000+ member community built from scratch, and active research with NASA's AI/ML Analysis Working Group.
         </p>
 
-        <div style={{display:'flex',gap:'14px',flexWrap:'wrap',marginBottom:'40px'}}>
-          <button onClick={onEnter} style={{
-            background:'linear-gradient(135deg,#ff0080,#cc0066)',
-            border:'none', borderRadius:'6px', padding:'13px 28px',
-            color:'#fff', fontSize:'0.72rem',
-            fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', fontWeight:700,
-            cursor:'pointer', boxShadow:'0 0 28px rgba(255,0,128,0.45)',
-            display:'flex', alignItems:'center', gap:'8px', transition:'all 0.25s ease',
-          }}
-            onMouseEnter={e=>{e.currentTarget.style.boxShadow='0 0 48px rgba(255,0,128,0.7)'}}
-            onMouseLeave={e=>{e.currentTarget.style.boxShadow='0 0 28px rgba(255,0,128,0.45)'}}
-          >
-            <span style={{fontSize:'1rem'}}></span>
-          </button>
-          <button style={{
-            background:'transparent', border:'1.5px solid rgba(0,245,255,0.45)',
-            borderRadius:'6px', padding:'13px 28px',
-            color:'rgba(0,245,255,0.85)', fontSize:'0.72rem',
-            fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em',
-            cursor:'pointer', transition:'all 0.25s ease',
-          }}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.9)';e.currentTarget.style.color='#00f5ff'}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.45)';e.currentTarget.style.color='rgba(0,245,255,0.85)'}}
-          ></button>
+        {/* CTAs */}
+        <div style={{ display:'flex', gap:'14px', flexWrap:'wrap', marginBottom:'42px' }}>
+          <button onClick={onEnter} style={{ background:'linear-gradient(135deg,rgba(0,245,255,0.18),rgba(0,245,255,0.06))', border:'1.5px solid rgba(0,245,255,0.6)', borderRadius:'6px', padding:'13px 30px', color:'#00f5ff', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', fontWeight:700, cursor:'pointer', boxShadow:'0 0 28px rgba(0,245,255,0.25)', display:'flex', alignItems:'center', gap:'8px', transition:'all 0.25s ease' }}
+            onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 48px rgba(0,245,255,0.5)'; e.currentTarget.style.background='rgba(0,245,255,0.22)' }}
+            onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 28px rgba(0,245,255,0.25)'; e.currentTarget.style.background='linear-gradient(135deg,rgba(0,245,255,0.18),rgba(0,245,255,0.06))' }}
+          >▶ EXPLORE PORTFOLIO</button>
+          <a href={`mailto:${OWNER.email}`} style={{ background:'transparent', border:'1.5px solid rgba(255,0,128,0.45)', borderRadius:'6px', padding:'13px 28px', color:'rgba(255,0,128,0.85)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', cursor:'pointer', transition:'all 0.25s ease', textDecoration:'none', display:'flex', alignItems:'center' }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(255,0,128,0.9)'; e.currentTarget.style.color='#ff0080'; e.currentTarget.style.boxShadow='0 0 24px rgba(255,0,128,0.3)' }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(255,0,128,0.45)'; e.currentTarget.style.color='rgba(255,0,128,0.85)'; e.currentTarget.style.boxShadow='none' }}
+          >✉ HIRE ME</a>
         </div>
 
-        <div style={{display:'flex',gap:'32px'}}>
-          {[['',''],['',''],['','']].map(([val,lbl],i)=>(
+        {/* Jump to Highlights badge — desktop */}
+        {onJumpToNasa && (
+          <div style={{ marginTop:'12px' }}>
+            <button onClick={onJumpToNasa} style={{ background:'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))', border:'1px solid rgba(191,249,255,0.45)', borderRadius:'20px', padding:'6px 18px', color:'#BFF9FF', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:'7px', boxShadow:'0 0 16px rgba(191,249,255,0.18)', transition:'all 0.25s ease', animation:'blinkDot 2.5s ease-in-out infinite' }}
+              onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 30px rgba(191,249,255,0.45)'; e.currentTarget.style.background='rgba(191,249,255,0.18)' }}
+              onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 16px rgba(191,249,255,0.18)'; e.currentTarget.style.background='linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))' }}
+            >
+              🛸 Jump to NASA Highlight
+              <span style={{ fontSize:'0.5rem', opacity:0.7 }}>→ WP 9</span>
+            </button>
+          </div>
+        )}
+
+        {/* Stats */}
+        <div style={{ display:'flex', gap:'40px' }}>
+          {STATS.map(([val,lbl],i)=>(
             <div key={i}>
-              <div style={{color:'#ffffff',fontSize:'1.6rem',fontWeight:800,fontFamily:"'Orbitron',sans-serif",textShadow:'0 0 20px rgba(255,255,255,0.3)'}}>{val}</div>
-              <div style={{color:'rgba(255,255,255,0.35)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.18em'}}>{lbl}</div>
+              <div style={{ color: i===2?'#ffd700':'#ffffff', fontSize:'1.8rem', fontWeight:900, fontFamily:"'Orbitron',sans-serif", textShadow: i===2?'0 0 22px rgba(255,215,0,0.4)':'0 0 22px rgba(255,255,255,0.25)' }}>{val}</div>
+              <div style={{ color:'rgba(255,255,255,0.32)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', marginTop:'2px' }}>{lbl}</div>
             </div>
           ))}
         </div>
       </div>
 
-      <div style={{display:'flex',flexDirection:'column',gap:'16px',alignItems:'flex-end',marginLeft:'auto'}}>
-        <CountdownBox time={time} isMobile={false}/>
+      {/* Right: social links */}
+      <div style={{ display:'flex', flexDirection:'column', gap:'10px', alignItems:'flex-end', marginLeft:'auto', paddingBottom:'8px' }}>
+        {[
+          { label:'GITHUB', href:`https://${OWNER.github}`, color:'#00f5ff' },
+          { label:'EMAIL', href:`mailto:${OWNER.email}`, color:'#ff0080' },
+          { label:'COMMUNITY', href:`https://${OWNER.club}`, color:'#ffd700' },
+        ].map(({label,href,color},i)=>(
+          <a key={i} href={href} target='_blank' rel='noreferrer' style={{
+            color: `${color}99`, fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif",
+            letterSpacing:'0.14em', textDecoration:'none', display:'flex', alignItems:'center',
+            gap:'6px', transition:'all 0.2s',
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.color=color; e.currentTarget.style.textShadow=`0 0 12px ${color}88` }}
+            onMouseLeave={e=>{ e.currentTarget.style.color=`${color}99`; e.currentTarget.style.textShadow='none' }}
+          >
+            ◈ {label}
+            <span style={{ display:'inline-block', width:'20px', height:'1px', background:`${color}66` }}/>
+          </a>
+        ))}
       </div>
     </div>
   )
@@ -910,6 +945,25 @@ function ScrollIndicator({ visible, sharedRefs }) {
   )
 }
 
+// ─── Waypoint HUD ─────────────────────────────────────────────────────────────
+function WaypointHUD({ currentWp, numWps, visible }) {
+  if (!visible || numWps < 2) return null
+  const display = Math.min(currentWp + 1, numWps)
+  const pct = ((display - 1) / (numWps - 1)) * 100
+  return (
+    <div style={{ position:'fixed', bottom:'28px', right:'28px', zIndex:150, display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'6px', opacity:visible?1:0, transition:'opacity 0.5s ease', pointerEvents:'none' }}>
+      <div style={{ width:'2px', height:'60px', background:'rgba(0,245,255,0.1)', borderRadius:'2px', position:'relative', alignSelf:'center', overflow:'hidden' }}>
+        <div style={{ position:'absolute', bottom:0, left:0, right:0, height:`${pct}%`, background:'linear-gradient(0deg,#00f5ff,#BFF9FF)', borderRadius:'2px', transition:'height 0.4s ease', boxShadow:'0 0 8px rgba(0,245,255,0.8)' }}/>
+      </div>
+      <div style={{ background:'rgba(0,4,14,0.85)', border:'1px solid rgba(0,245,255,0.25)', borderRadius:'6px', padding:'5px 10px', backdropFilter:'blur(8px)', display:'flex', alignItems:'baseline', gap:'3px' }}>
+        <span style={{ color:'#00f5ff', fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, textShadow:'0 0 10px rgba(0,245,255,0.7)' }}>{String(display).padStart(2,'0')}</span>
+        <span style={{ color:'rgba(0,245,255,0.3)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif" }}>/</span>
+        <span style={{ color:'rgba(0,245,255,0.4)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif" }}>{String(numWps).padStart(2,'0')}</span>
+      </div>
+    </div>
+  )
+}
+
 // ─── Progress Filler Bar (shown when at a section waypoint) ─────────────────
 function FillerBar({ progress, label }) {
   return (
@@ -959,23 +1013,31 @@ function SectionPanel({ section, visible, scrollsLeft }) {
   if (!isOpen && !closing) return null
 
   const panels = {
-    schedule: <ScheduleContent />,
-    activities: <ActivitiesContent />,
-    sponsors: <SponsorsContent />,
-    gallery: <GalleryContent />,
-    gallery2: <Gallery2Content />,
-    gallery3: <Gallery3Content />,
-    contact: <ContactContent />,
+    about:        <AboutContent />,
+    education:    <EducationContent />,
+    skills:       <SkillsContent />,
+    experience:   <ExperienceContent />,
+    nasa:         <NasaContent />,
+    projects1:    <Projects1Content />,
+    projects2:    <Projects2Content />,
+    projects3:    <Projects3Content />,
+    leadership:   <LeadershipContent />,
+    achievements: <AchievementsContent />,
+    contact:      <ContactContent />,
   }
 
   const titles = {
-    schedule: { tag:'COMBAT LOG', title:'SCHEDULE' },
-    activities: { tag:'COMBAT DOMAINS', title:'ACTIVITIES' },
-    sponsors: { tag:'STRATEGIC ALLIES', title:'SPONSORS' },
-    gallery: { tag:'SECTOR—01', title:'CRIMSON STAGE 2025' },
-    gallery2: { tag:'SECTOR—02', title:'NON-COMBAT OPERATIONS' },
-    gallery3: { tag:'SECTOR—03', title:'FINAL DOMAIN' },
-    contact: { tag:'COMMUNICATIONS', title:'CONTACT US' },
+    about:        { tag:'MISSION BRIEFING',        title:'ABOUT THE PILOT'       },
+    education:    { tag:'ACADEMY LOG',             title:'EDUCATION'             },
+    skills:       { tag:'TECH ARSENAL',            title:'SKILLS'                },
+    experience:   { tag:'MISSION CONTROL',         title:'EXPERIENCE'            },
+    nasa:         { tag:'DEEP SPACE OBSERVATORY',  title:'NASA AWG'              },
+    projects1:    { tag:'PROJECT LAB α',           title:'PROJECTS I'            },
+    projects2:    { tag:'PROJECT LAB β',           title:'PROJECTS II'           },
+    projects3:    { tag:'PROJECT LAB γ',           title:'PROJECTS III'          },
+    leadership:   { tag:'COMMAND BRIDGE',          title:'LEADERSHIP'            },
+    achievements: { tag:'TROPHY HALL',             title:'ACHIEVEMENTS'          },
+    contact:      { tag:'RETURN BEACON',           title:'CONTACT'               },
   }
   const info = titles[shownSection] || { tag:'', title:'' }
 
@@ -1084,22 +1146,22 @@ function SectionPanel({ section, visible, scrollsLeft }) {
         }}>
           <div>
             <div style={{
-              color:'rgba(0,245,255,0.55)', fontSize:'0.46rem',
+              color: shownSection==='nasa' ? 'rgba(191,249,255,0.65)' : 'rgba(0,245,255,0.55)', fontSize:'0.46rem',
               fontFamily:"'Orbitron',sans-serif", letterSpacing: isMobile ? '0.2em' : '0.38em',
               marginBottom: isMobile ? '4px' : '8px', display:'flex', alignItems:'center', gap:'8px',
             }}>
-              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
-              
-              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background:'rgba(0,245,255,0.45)'}}/>}
+              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background: shownSection==='nasa'?'rgba(191,249,255,0.45)':'rgba(0,245,255,0.45)'}}/>}
+              ◈ {info.tag} ◈
+              {!isMobile && <span style={{display:'inline-block',width:'28px',height:'1px',background: shownSection==='nasa'?'rgba(191,249,255,0.45)':'rgba(0,245,255,0.45)'}}/>}
             </div>
             <h2 style={{
-              color:'#00f5ff', margin:0,
+              color: shownSection==='nasa' ? '#BFF9FF' : '#00f5ff', margin:0,
               fontSize: isMobile ? '0.8rem' : 'clamp(1.7rem,3.2vw,2.5rem)',
               fontWeight:900,
               fontFamily:"'Orbitron',sans-serif",
               letterSpacing:'0.1em',
-              animation:'titleGlitch 8s ease-in-out infinite',
-            }}></h2>
+              textShadow: shownSection==='nasa' ? '0 0 40px rgba(191,249,255,0.6)' : '0 0 30px rgba(0,245,255,0.4)',
+            }}>{info.title}</h2>
           </div>
 
           {/* Scroll counter */}
@@ -1149,7 +1211,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
             color:'rgba(0,245,255,0.3)', fontSize:'0.44rem',
             fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em',
             whiteSpace:'nowrap', flexShrink:0,
-          }}></span>
+          }}>SCROLL TO ADVANCE</span>
         </div>
 
         {/* Bottom scan bar */}
@@ -1163,614 +1225,682 @@ function SectionPanel({ section, visible, scrollsLeft }) {
   )
 }
 
-// ─── Schedule Content ────────────────────────────────────────────────────────
-function ScheduleContent() {
-  const [day, setDay] = useState(0)
-  const days = ['','','']
-  const events = [
-    [
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-    ],
-    [
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-    ],
-    [
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-      { time:'', title:'', desc:'', num:'', venue:'', seats:'' },
-    ],
+// ─── PORTFOLIO COMPONENTS ────────────────────────────────────────────────────
+
+// Shared mini helpers
+const NeonTag = ({ children, color='#00f5ff', delay=0 }) => (
+  <span style={{
+    color: `${color}cc`, fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em',
+    border:`1px solid ${color}44`, borderRadius:'3px', padding:'2px 7px',
+    background:`${color}0a`, animation:`revealUp 0.4s ${delay}s both`,
+    whiteSpace:'nowrap', display:'inline-block',
+  }}>{children}</span>
+)
+
+const SectionLabel = ({ children, color='rgba(0,245,255,0.5)' }) => (
+  <div style={{ color, fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.32em', marginBottom:'18px', display:'flex', alignItems:'center', gap:'10px' }}>
+    <span style={{ display:'inline-block', width:'30px', height:'1px', background:color }}/>
+    {children}
+    <span style={{ display:'inline-block', width:'30px', height:'1px', background:color }}/>
+  </div>
+)
+
+// ─── 1. ABOUT ────────────────────────────────────────────────────────────────
+function AboutContent() {
+  const traits = [
+    { icon:'⬡', color:'#00f5ff', glow:'0,245,255', title:'DATA SCIENCE', desc:'Machine learning, EDA, predictive modeling — turning raw data into decisions.' },
+    { icon:'◈', color:'#E8FBFF', glow:'200,240,255', title:'FULL STACK + APP DEV', desc:'End-to-end products: React frontends, Node backends, Flutter mobile apps.' },
+    { icon:'★', color:'#ffd700', glow:'255,215,0', title:'COMMUNITY BUILDER', desc:'Founded GRID — 2000+ developers, students & professionals in one network.' },
   ]
   return (
     <div>
-      <div style={{display:'flex',gap:'8px',marginBottom:'16px'}}>
-        {days.map((d,i)=>(
-          <button key={i} onClick={()=>setDay(i)} style={{
-            background: day===i ? 'rgba(255,0,128,0.15)' : 'transparent',
-            border: day===i ? '1.5px solid rgba(255,0,128,0.6)' : '1.5px solid rgba(0,245,255,0.2)',
-            borderRadius:'4px', padding:'6px 16px',
-            color: day===i ? '#ff0080' : 'rgba(255,255,255,0.45)',
-            fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em',
-            cursor:'pointer',
-            boxShadow: day===i ? '0 0 16px rgba(255,0,128,0.25)' : 'none',
-            transition:'all 0.25s ease',
-          }}>◈ {d}</button>
-        ))}
-      </div>
-      <div style={{display:'flex',gap:'10px',flexDirection:'column'}}>
-        {events[day].map((ev,i)=>(
-          <div key={i} style={{
-            display:'flex', gap:'14px', alignItems:'flex-start',
-            padding:'12px 14px',
-            border:'1px solid rgba(0,245,255,0.12)',
-            borderRadius:'4px',
-            background: i%2===0 ? 'rgba(0,245,255,0.03)' : 'rgba(255,0,128,0.03)',
-            animation:`revealUp 0.4s ${i*0.08}s both`,
-            position:'relative',
-          }}>
+      <SectionLabel>ABOUT THE PILOT</SectionLabel>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'28px', alignItems:'start' }}>
+        {/* Left: Bio */}
+        <div>
+          {/* Avatar */}
+          <div style={{ display:'flex', alignItems:'center', gap:'16px', marginBottom:'22px', animation:'revealUp 0.4s 0s both' }}>
             <div style={{
-              width:'36px',height:'36px',borderRadius:'4px',flexShrink:0,
-              background:'rgba(0,245,255,0.08)',
-              border:'1px solid rgba(0,245,255,0.25)',
-              display:'flex',alignItems:'center',justifyContent:'center',
-              color:'rgba(0,245,255,0.7)',fontSize:'0.7rem',
-              fontFamily:"'Orbitron',sans-serif",fontWeight:700,
-            }}>{ev.num}</div>
-            <div style={{flex:1}}>
-              <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'3px'}}>
-                <span style={{color:'rgba(0,245,255,0.5)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
-              </div>
-              <div style={{color:'#ffffff',fontSize:'0.95rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom:'3px',textTransform:'uppercase'}}>{ev.title}</div>
-              <div style={{color:'rgba(255,255,255,0.5)',fontSize:'0.75rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.4,marginBottom:'6px'}}>{ev.desc}</div>
-              <div style={{display:'flex',gap:'14px'}}>
-                <span style={{color:'rgba(0,245,255,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}></span>
-                <span style={{color:'rgba(255,0,128,0.45)',fontSize:'0.55rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}></span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// ─── Activities Content ──────────────────────────────────────────────────────
-function ActivitiesContent() {
-  const pw = useWindowWidth()
-  const m = pw <= 500
-  const activities = [
-    {
-      sector:'RECON-01', tag:'TREASURE HUNT', num:'01',
-      color:'#00f5ff', glow:'0,245,255',
-      icon:(
-        <svg width='36' height='36' viewBox='0 0 36 36' fill='none'>
-          <circle cx='18' cy='18' r='16' stroke='#00f5ff' strokeWidth='1.5' opacity='0.4'/>
-          <circle cx='18' cy='18' r='8' stroke='#00f5ff' strokeWidth='1.5'/>
-          <line x1='18' y1='2' x2='18' y2='9' stroke='#00f5ff' strokeWidth='1.5'/>
-          <line x1='18' y1='27' x2='18' y2='34' stroke='#00f5ff' strokeWidth='1.5'/>
-          <line x1='2' y1='18' x2='9' y2='18' stroke='#00f5ff' strokeWidth='1.5'/>
-          <line x1='27' y1='18' x2='34' y2='18' stroke='#00f5ff' strokeWidth='1.5'/>
-          <circle cx='18' cy='18' r='3' fill='#00f5ff'/>
-        </svg>
-      ),
-      name:'Hidden Protocol',
-      desc:'Navigate a web of encoded clues across the arena. Decode, pursue, and outmaneuver rival squads in a high-stakes survival pursuit.',
-      tags:['TEAMWORK','STRATEGY','DEDUCTION'],
-    },
-    {
-      sector:'STAGE-02', tag:'CULTURAL FEST', num:'02',
-      color:'#ff0080', glow:'255,0,128',
-      icon:(
-        <svg width='36' height='36' viewBox='0 0 36 36' fill='none'>
-          <polygon points='18,3 22,14 34,14 25,21 28,33 18,26 8,33 11,21 2,14 14,14' stroke='#ff0080' strokeWidth='1.5' fill='none' opacity='0.5'/>
-          <polygon points='18,8 21,16 29,16 23,21 25,29 18,24 11,29 13,21 7,16 15,16' fill='#ff0080' opacity='0.7'/>
-        </svg>
-      ),
-      name:'Crimson Stage',
-      desc:'Where performance becomes a weapon. Electrifying acts under crimson lights in the most intense cultural showdown of the year.',
-      tags:['MUSIC','DANCE','DRAMA'],
-    },
-    {
-      sector:'COMBAT-03', tag:'ESPORTS', num:'03',
-      color:'#ffa500', glow:'255,165,0',
-      icon:(
-        <svg width='36' height='36' viewBox='0 0 36 36' fill='none'>
-          <rect x='4' y='10' width='28' height='18' rx='4' stroke='#ffa500' strokeWidth='1.5'/>
-          <line x1='12' y1='19' x2='18' y2='19' stroke='#ffa500' strokeWidth='1.5'/>
-          <line x1='15' y1='16' x2='15' y2='22' stroke='#ffa500' strokeWidth='1.5'/>
-          <circle cx='23' cy='17' r='1.5' fill='#ffa500'/>
-          <circle cx='26' cy='20' r='1.5' fill='#ffa500'/>
-          <line x1='12' y1='28' x2='10' y2='32' stroke='#ffa500' strokeWidth='1.5'/>
-          <line x1='24' y1='28' x2='26' y2='32' stroke='#ffa500' strokeWidth='1.5'/>
-          <line x1='9' y1='32' x2='27' y2='32' stroke='#ffa500' strokeWidth='1.5'/>
-        </svg>
-      ),
-      name:'Digital Combat',
-      desc:'Enter the digital battlefield. Only reflexes, strategy, and ruthless precision will determine the survivors in this ultimate gaming arena.',
-      tags:['GAMING','ESPORTS','TOURNAMENTS'],
-    },
-  ]
-  return (
-    <div>
-      <div style={{textAlign:'center',marginBottom:'24px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ COMBAT DOMAINS ◈</div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Each domain is a unique trial of skill, strategy, and survival. Choose your battlefield wisely.</p>
-    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
-    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
-    { sector:'', tag:'', icon:'', name:'', desc:'', status:'' },
-  ]
-  return (
-    <div>
-      <div style={{textAlign:'center',marginBottom: m ? '8px' : '22px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize: m ? '0.42rem' : '0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom: m ? '4px' : '8px'}}></div>
-        {!m && <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>}
-      </div>
-      <div style={{display:'grid',gridTemplateColumns: m ? 'repeat(3,1fr)' : 'repeat(3,1fr)',gap: m ? '6px' : '16px'}}>
-        {activities.map((a,i)=>(
-          <div key={i} style={{
-            padding:'20px 18px 18px', borderRadius:'8px',
-            border:`1px solid rgba(${a.glow},0.18)`,
-            background:`linear-gradient(160deg,rgba(0,8,18,0.95),rgba(0,4,12,0.85))`,
-            padding: m ? '8px 6px' : '22px 18px', borderRadius:'4px',
-            border:'1px solid rgba(0,245,255,0.15)',
-            background:'linear-gradient(160deg,rgba(0,10,20,0.8),rgba(0,5,15,0.6))',
-            position:'relative', overflow:'hidden',
-            animation:`revealUp 0.45s ${i*0.12}s both`,
-            transition:'all 0.3s ease',
-            cursor:'default',
-            display:'flex', flexDirection:'column',
-          }}
-            onMouseEnter={e=>{
-              e.currentTarget.style.borderColor=`rgba(${a.glow},0.55)`;
-              e.currentTarget.style.boxShadow=`0 0 28px rgba(${a.glow},0.14), 0 8px 32px rgba(0,0,0,0.5)`;
-              e.currentTarget.style.transform='translateY(-4px)';
-            }}
-            onMouseLeave={e=>{
-              e.currentTarget.style.borderColor=`rgba(${a.glow},0.18)`;
-              e.currentTarget.style.boxShadow='none';
-              e.currentTarget.style.transform='translateY(0)';
-            }}
-          >
-            {/* Top accent */}
-            <div style={{
-              position:'absolute',top:0,left:0,right:0,height:'2px',
-              background:`linear-gradient(90deg,transparent,${a.color},transparent)`,
-            }}/>
-
-            {/* Number + status */}
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'16px'}}>
-              <span style={{
-                color:`rgba(${a.glow},0.4)`,fontSize:'0.52rem',
-                fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em',
-              }}>{a.sector}</span>
-              <div style={{display:'flex',alignItems:'center',gap:'5px',background:`rgba(${a.glow},0.08)`,border:`1px solid rgba(${a.glow},0.25)`,borderRadius:'20px',padding:'2px 8px'}}>
-                <div style={{width:'5px',height:'5px',borderRadius:'50%',background:a.color,boxShadow:`0 0 6px ${a.color}`}}/>
-                <span style={{color:a.color,fontSize:'0.44rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>ACTIVE</span>
-              </div>
-            </div>
-
-            {/* Icon */}
-            <div style={{marginBottom:'14px',filter:`drop-shadow(0 0 12px rgba(${a.glow},0.5))`}}>
-              {a.icon}
-            </div>
-
-            {/* Tag */}
-            <div style={{color:`rgba(${a.glow},0.6)`,fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.16em',marginBottom:'6px'}}>{a.tag}</div>
-
-            {/* Name */}
-            <div style={{color:'#ffffff',fontSize:'1.1rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.05em',marginBottom:'10px',textTransform:'uppercase'}}>{a.name}</div>
-
-            {/* Desc */}
-            <div style={{color:'rgba(255,255,255,0.48)',fontSize:'0.78rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.55,marginBottom:'16px',flex:1}}>{a.desc}</div>
-
-            {/* Sub-tags */}
-            <div style={{display:'flex',gap:'5px',flexWrap:'wrap',marginBottom:'14px'}}>
-              {a.tags.map((t,j)=>(
-                <span key={j} style={{
-                  color:`rgba(${a.glow},0.55)`,fontSize:'0.44rem',
-                  fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
-                  border:`1px solid rgba(${a.glow},0.2)`,borderRadius:'3px',padding:'2px 6px',
-                }}>{t}</span>
-              ))}
-            </div>
-
-            {/* CTA */}
-            <button style={{
-              background:`rgba(${a.glow},0.06)`,
-              border:`1px solid rgba(${a.glow},0.35)`,
-              borderRadius:'5px',padding:'8px 12px',
-              color:a.color,fontSize:'0.52rem',
-              fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em',
-              cursor:'pointer',width:'100%',
-              transition:'all 0.2s ease',
-              display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',
-            }}
-              onMouseEnter={e=>{e.currentTarget.style.background=`rgba(${a.glow},0.15)`;e.currentTarget.style.boxShadow=`0 0 16px rgba(${a.glow},0.25)`}}
-              onMouseLeave={e=>{e.currentTarget.style.background=`rgba(${a.glow},0.06)`;e.currentTarget.style.boxShadow='none'}}
-            >ACCESS DOMAIN <span style={{fontSize:'0.8rem'}}>→</span></button>
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom: m ? '4px' : '12px'}}>
-              <span style={{color:'rgba(0,245,255,0.35)',fontSize: m ? '0.36rem' : '0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em'}}></span>
-              <span style={{
-                color:'#00ff88', fontSize: m ? '0.32rem' : '0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.05em',
-                border:'1px solid rgba(0,255,136,0.3)',borderRadius:'3px',padding: m ? '1px 3px' : '1px 5px',
-              }}></span>
-            </div>
-            <div style={{fontSize: m ? '1rem' : '1.8rem',marginBottom: m ? '4px' : '10px',filter:'drop-shadow(0 0 10px rgba(0,245,255,0.6))'}}>{a.icon}</div>
-            <div style={{color:'#ffffff',fontSize: m ? '0.6rem' : '1.1rem',fontFamily:"'Rajdhani',sans-serif",fontWeight:700,letterSpacing:'0.04em',marginBottom: m ? '3px' : '8px',textTransform:'uppercase'}}>{a.name}</div>
-            <div style={{color:'rgba(255,255,255,0.5)',fontSize: m ? '0.5rem' : '0.8rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.4,marginBottom: m ? '6px' : '18px',flex:1}}>{a.desc}</div>
-            <button style={{
-              background:'transparent',border:'1px solid rgba(0,245,255,0.3)',
-              borderRadius:'3px',padding: m ? '3px 4px' : '6px 12px',
-              color:'rgba(0,245,255,0.7)',fontSize: m ? '0.36rem' : '0.52rem',
-              fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em',
-              cursor:'pointer',width:'100%',
-            }}></button>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// ─── Sponsors Content ────────────────────────────────────────────────────────
-function SponsorsContent() {
-  const sponsors = [
-    { tier:'TIER — ALPHA', name:'Sprite', bg:'linear-gradient(135deg,#008f44,#00a651,#00c45d)', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', accent:'#00ff88', glow:'0,200,80' },
-    { tier:'TIER — ALPHA', name:'Coca-Cola', bg:'linear-gradient(135deg,#b5151c,#e61c24,#ff2832)', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', accent:'#ff5566', glow:'230,28,36' },
-    { tier:'TIER — BRAVO', name:'Fanta', bg:'linear-gradient(135deg,#e05a00,#ff6b00,#ff8c2a)', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", accent:'#ffa040', glow:'255,107,0' },
-    { tier:'TIER — BRAVO', name:'Pepsi', bg:'linear-gradient(135deg,#00378a,#004b93,#0062bb)', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", accent:'#4488ff', glow:'0,75,147' },
-    { tier:'', name:'', bg:'#00a651', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
-    { tier:'', name:'', bg:'#e61c24', text:'#ffffff', fontStyle:'italic', fontFamily:'Georgia,serif', status:'' },
-    { tier:'', name:'', bg:'#ff6b00', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
-    { tier:'', name:'', bg:'#004b93', text:'#ffffff', fontStyle:'normal', fontFamily:"'Orbitron',sans-serif", status:'' },
-  ]
-  return (
-    <div>
-      <div style={{textAlign:'center',marginBottom:'28px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}></div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>
-      </div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'16px'}}>
-        {sponsors.map((sp,i)=>(
-          <div key={i} style={{
-            border:'1px solid rgba(255,255,255,0.1)',
-            borderRadius:'8px',
-            overflow:'hidden',
-            animation:`revealUp 0.4s ${i*0.1}s both`,
-            transition:'all 0.3s ease',
-            background:'rgba(0,4,12,0.8)',
-          }}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=`rgba(${sp.glow},0.5)`;e.currentTarget.style.boxShadow=`0 0 28px rgba(${sp.glow},0.18), 0 8px 32px rgba(0,0,0,0.5)`;e.currentTarget.style.transform='translateY(-3px)'}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(255,255,255,0.1)';e.currentTarget.style.boxShadow='none';e.currentTarget.style.transform='translateY(0)'}}
-          >
-            {/* Header */}
-            <div style={{
-              display:'flex',justifyContent:'space-between',alignItems:'center',
-              padding:'7px 14px',
-              background:'rgba(0,0,0,0.5)',
-              borderBottom:'1px solid rgba(255,255,255,0.07)',
+              width:'72px', height:'72px', borderRadius:'12px', flexShrink:0,
+              background:'linear-gradient(135deg,rgba(0,245,255,0.15),rgba(0,245,255,0.04))',
+              border:'2px solid rgba(0,245,255,0.4)',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              boxShadow:'0 0 28px rgba(0,245,255,0.2)',
             }}>
-              <span style={{color:'rgba(255,255,255,0.38)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}>{sp.tier}</span>
-              <div style={{display:'flex',alignItems:'center',gap:'5px'}}>
-                <div style={{width:'6px',height:'6px',borderRadius:'50%',background:'#00ff88',boxShadow:'0 0 6px #00ff8888'}}/>
-                <span style={{color:'#00ff88',fontSize:'0.44rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>ALLIED</span>
-              </div>
-              <span style={{color:'rgba(255,255,255,0.45)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.14em'}}></span>
-              <span style={{color:'#00ff88',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
+              <span style={{ color:'#00f5ff', fontSize:'1.8rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900 }}>GR</span>
             </div>
-
-            {/* Brand area */}
-            <div style={{
-              padding:'32px 24px',
-              background:sp.bg,
-              display:'flex',alignItems:'center',justifyContent:'center',
-              minHeight:'110px',
-              position:'relative',overflow:'hidden',
-            }}>
-              {/* Subtle shine overlay */}
-              <div style={{
-                position:'absolute',top:0,left:'-30%',width:'60%',height:'100%',
-                background:'linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent)',
-                transform:'skewX(-18deg)',
-              }}/>
-              <span style={{
-                color:sp.text, fontSize:'1.65rem', fontWeight:700,
-                fontFamily:sp.fontFamily, fontStyle:sp.fontStyle,
-                letterSpacing:'0.02em', position:'relative', zIndex:1,
-                textShadow:'0 2px 12px rgba(0,0,0,0.35)',
-              }}>{sp.name}</span>
-            </div>
-
-            {/* Footer */}
-            <div style={{
-              padding:'7px 14px',
-              background:'rgba(0,0,0,0.5)',
-              borderTop:'1px solid rgba(255,255,255,0.07)',
-              display:'flex',justifyContent:'space-between',alignItems:'center',
-            }}>
-              <span style={{color:'rgba(255,255,255,0.35)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>{sp.name.toUpperCase()} CORP</span>
-              <span style={{color:`rgba(${sp.glow},0.7)`,fontSize:'0.44rem',fontFamily:"'Orbitron',sans-serif"}}>◈ CONFIRMED</span>
-              <span style={{color:'rgba(255,255,255,0.4)',fontSize:'0.5rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}></span>
-              <span style={{color:'rgba(255,0,128,0.6)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif"}}></span>
+            <div>
+              <div style={{ color:'#ffffff', fontSize:'1.15rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.1em', marginBottom:'4px' }}>GANPATI RAJ</div>
+              <div style={{ color:'rgba(0,245,255,0.65)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em' }}>DATA SCIENTIST · FULL STACK DEV</div>
             </div>
           </div>
-        ))}
-      </div>
 
-      {/* Alliance footer */}
-      <div style={{marginTop:'20px',padding:'10px 18px',border:'1px solid rgba(0,245,255,0.1)',borderRadius:'5px',background:'rgba(0,245,255,0.03)',display:'flex',alignItems:'center',justifyContent:'center',gap:'12px'}}>
-        <span style={{color:'rgba(0,245,255,0.35)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.18em'}}>◉</span>
-        <span style={{color:'rgba(255,255,255,0.38)',fontSize:'0.7rem',fontFamily:"'Rajdhani',sans-serif",letterSpacing:'0.06em'}}>Interested in sponsoring Riviera Fest 2026? Contact the command units below.</span>
-        <span style={{color:'rgba(0,245,255,0.35)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.18em'}}>◉</span>
-      </div>
-    </div>
-  )
-}
+          <p style={{ color:'rgba(255,255,255,0.75)', fontSize:'0.9rem', lineHeight:1.85, fontFamily:"'Rajdhani',sans-serif", marginBottom:'16px', animation:'revealUp 0.4s 0.1s both' }}>
+            A cross-domain builder — Data Science, full-stack web, and mobile apps, end to end.
+          </p>
+          <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'0.85rem', lineHeight:1.8, fontFamily:"'Rajdhani',sans-serif", marginBottom:'22px', animation:'revealUp 0.4s 0.15s both' }}>
+            2nd-year B.Tech Electrical Engineering student who ships instead of just studying: 6 production-level apps live, a 2000+ member community built from scratch, and active research with NASA's AI/ML Analysis Working Group.
+          </p>
 
-// ─── Gallery Image Grid (reusable) ───────────────────────────────────────────
-function GalleryGrid({ images, subtitle }) {
-  const [lightbox, setLightbox] = useState(null)
-  const [rects, setRects] = useState({})
-  const imgRefs = useRef({})
-
-  const openLightbox = (i) => {
-    const el = imgRefs.current[i]
-    if (el) {
-      const r = el.getBoundingClientRect()
-      setRects(prev => ({ ...prev, [i]: r }))
-    }
-    setLightbox(i)
-  }
-
-  return (
-    <>
-      <div style={{marginBottom:'10px'}}>
-        <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.82rem',fontFamily:"'Rajdhani',sans-serif",lineHeight:1.5}}></p>
-      </div>
-      <div style={{
-        display:'grid',
-        gridTemplateColumns:'1fr 1fr',
-        gridTemplateRows:'auto auto',
-        gap:'8px',
-        animation:'revealUp 0.4s 0s both',
-      }}>
-        {images.map((src, i) => (
-          <div
-            key={i}
-            ref={el => imgRefs.current[i] = el}
-            onClick={() => openLightbox(i)}
-            style={{
-              borderRadius:'4px', overflow:'hidden',
-              border:'1px solid rgba(0,245,255,0.2)',
-              cursor:'pointer',
-              position:'relative',
-              aspectRatio:'16/10',
-              transition:'transform 0.2s ease, border-color 0.2s ease',
-            }}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.6)';e.currentTarget.style.transform='scale(1.02)'}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(0,245,255,0.2)';e.currentTarget.style.transform='scale(1)'}}
-          >
-            <img src={src} alt={`img ${i}`} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
-            <div style={{
-              position:'absolute',bottom:0,left:0,right:0,height:'40%',
-              background:'linear-gradient(transparent,rgba(0,0,0,0.6))',
-              pointerEvents:'none',
-            }}/>
-            <div style={{
-              position:'absolute',top:'6px',left:'6px',
-              background:'rgba(0,0,0,0.55)',border:'1px solid rgba(0,245,255,0.3)',
-              borderRadius:'3px',padding:'1px 6px',
-              color:'rgba(0,245,255,0.7)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",
-            }}></div>
-          </div>
-        ))}
-      </div>
-
-      {lightbox !== null && (
-        <div
-          onClick={()=>setLightbox(null)}
-          style={{
-            position:'fixed',inset:0,zIndex:500,
-            background:'rgba(0,0,0,0.88)',
-            display:'flex',alignItems:'center',justifyContent:'center',
-            animation:'revealUp 0.25s ease both',
-            cursor:'zoom-out',
-          }}
-        >
-          <div style={{position:'relative',maxWidth:'88vw',maxHeight:'82vh'}}>
-            <img
-              src={images[lightbox]}
-              alt='expanded'
-              style={{
-                maxWidth:'100%',maxHeight:'82vh',
-                objectFit:'contain',
-                borderRadius:'6px',
-                border:'1.5px solid rgba(0,245,255,0.4)',
-                boxShadow:'0 0 60px rgba(0,245,255,0.15)',
-                display:'block',
-              }}
-            />
-            <button
-              onClick={e=>{e.stopPropagation();setLightbox(null)}}
-              style={{
-                position:'absolute',top:'-14px',right:'-14px',
-                width:'28px',height:'28px',borderRadius:'50%',
-                background:'rgba(0,10,20,0.9)',border:'1px solid rgba(0,245,255,0.4)',
-                color:'rgba(0,245,255,0.8)',fontSize:'0.8rem',cursor:'pointer',
-                display:'flex',alignItems:'center',justifyContent:'center',
-              }}
-            >✕</button>
+          <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', animation:'revealUp 0.4s 0.2s both' }}>
+            <NeonTag color='#00f5ff'>PYTHON</NeonTag>
+            <NeonTag color='#ff0080'>REACT.JS</NeonTag>
+            <NeonTag color='#00ff88'>FLUTTER</NeonTag>
+            <NeonTag color='#ffd700' delay={0.05}>NASA CITIZEN SCIENTIST</NeonTag>
           </div>
         </div>
-      )}
-    </>
-  )
-}
 
-// ─── Gallery Content (Sector 1) ───────────────────────────────────────────────
-function GalleryContent() {
-  const images = [
-    '/gallery/s1_1.jpg',
-    '/gallery/s1_2.jpg',
-    '/gallery/s1_3.jpg',
-    '/gallery/s1_4.jpg',
-  ]
-  return (
-    <GalleryGrid
-      images={images}
-      subtitle=""
-    />
-  )
-}
-
-// ─── Gallery2 Content (Sector 2) ─────────────────────────────────────────────
-function Gallery2Content() {
-  const images = [
-    '/gallery/s2_1.jpg',
-    '/gallery/s2_2.jpg',
-    '/gallery/s2_3.jpg',
-    '/gallery/s2_4.jpg',
-  ]
-  return (
-    <GalleryGrid
-      images={images}
-      subtitle=""
-    />
-  )
-}
-
-// ─── Gallery3 Content (Sector 3) ─────────────────────────────────────────────
-function Gallery3Content() {
-  const images = [
-    '/gallery/s3_1.jpg',
-    '/gallery/s3_2.jpg',
-    '/gallery/s3_3.jpg',
-    '/gallery/s3_4.jpg',
-  ]
-  return (
-    <GalleryGrid
-      images={images}
-      subtitle=""
-    />
-  )
-}
-
-// ─── Contact Content ─────────────────────────────────────────────────────────
-function ContactContent() {
-  const people = [
-    { name:'HARSHITA', role:'Event Coordinator', phone:'7209593922', photo:'/contact/harshita.jpg', color:'#00f5ff' },
-    { name:'BIBHUTI BISHAL', role:'Technical Lead', phone:'6201371315', photo:'/contact/bibhuti.jpg', color:'#ff0080' },
-    { name:'', phone:'', photo:'/contact/harshita.jpg' },
-    { name:'', phone:'', photo:'/contact/bibhuti.jpg' },
-  ]
-  return (
-    <div>
-      <div style={{textAlign:'center',marginBottom:'28px'}}>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}>◈ COMMAND UNITS ◈</div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}>Direct line to the commanders. Reach out for queries, registrations & collabs.</p>
-        <div style={{color:'rgba(0,245,255,0.5)',fontSize:'0.58rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.3em',marginBottom:'8px'}}></div>
-        <p style={{color:'rgba(255,255,255,0.45)',fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif"}}></p>
-      </div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'24px',maxWidth:'600px',margin:'0 auto'}}>
-        {people.map((p,i)=>(
-          <div key={i} style={{
-            border:`1.5px solid rgba(${p.color==='#00f5ff'?'0,245,255':'255,0,128'},0.22)`,
-            borderRadius:'10px', overflow:'hidden',
-            background:'linear-gradient(160deg,rgba(0,10,20,0.95),rgba(0,5,15,0.85))',
-            animation:`revealUp 0.4s ${i*0.18}s both`,
-            transition:'all 0.3s ease',
-            position:'relative',
-          }}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=p.color+'99';e.currentTarget.style.boxShadow=`0 0 32px ${p.color}22, 0 8px 40px rgba(0,0,0,0.5)`;e.currentTarget.style.transform='translateY(-3px)'}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor=p.color+'38';e.currentTarget.style.boxShadow='none';e.currentTarget.style.transform='translateY(0)'}}
-          >
-            {/* Top color strip */}
-            <div style={{height:'3px',background:`linear-gradient(90deg,transparent,${p.color},transparent)`}}/>
-
-            {/* Photo */}
-            <div style={{position:'relative',paddingTop:'90%',overflow:'hidden',background:'rgba(0,15,30,0.8)'}}>
-              <img src={p.photo} alt={p.name} style={{
-                position:'absolute',top:0,left:0,
-                width:'100%',height:'100%',
-                objectFit:'cover',objectPosition:'center top',
-                display:'block',
-              }}/>
-              <div style={{position:'absolute',inset:0,background:`linear-gradient(transparent 55%,rgba(0,0,0,0.65))`}}/>
-              {/* Active dot */}
-              <div style={{
-                position:'absolute',top:'10px',right:'10px',
-                display:'flex',alignItems:'center',gap:'5px',
-                background:'rgba(0,0,0,0.55)',borderRadius:'20px',padding:'3px 8px 3px 6px',
-                border:`1px solid rgba(0,255,136,0.3)`,
-              }}>
-                <div style={{width:'7px',height:'7px',borderRadius:'50%',background:'#00ff88',boxShadow:'0 0 8px #00ff88'}}/>
-                <span style={{color:'#00ff88',fontSize:'0.44rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em'}}>ONLINE</span>
+        {/* Right: Trait cards */}
+        <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
+          {traits.map((t,i)=>(
+            <div key={i} style={{
+              padding:'16px 18px', borderRadius:'6px',
+              border:`1px solid rgba(${t.glow},0.2)`,
+              background:`linear-gradient(135deg,rgba(${t.glow},0.06),rgba(0,4,14,0.8))`,
+              animation:`revealUp 0.4s ${i*0.12}s both`,
+              transition:'all 0.25s ease',
+            }}
+              onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${t.glow},0.55)`; e.currentTarget.style.boxShadow=`0 0 22px rgba(${t.glow},0.14)` }}
+              onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${t.glow},0.2)`; e.currentTarget.style.boxShadow='none' }}
+            >
+              <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'6px' }}>
+                <span style={{ color:t.color, fontSize:'1rem', filter:`drop-shadow(0 0 8px ${t.color}88)` }}>{t.icon}</span>
+                <span style={{ color:t.color, fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em', fontWeight:700 }}>{t.title}</span>
               </div>
-              {/* Role badge */}
-              <div style={{
-                position:'absolute',bottom:'10px',left:'10px',right:'10px',
-                background:'rgba(0,0,0,0.7)',borderRadius:'4px',padding:'5px 10px',
-                backdropFilter:'blur(6px)',
-                border:`1px solid ${p.color}33`,
-              }}>
-                <span style={{color:`${p.color}cc`,fontSize:'0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>{p.role.toUpperCase()}</span>
-              </div>
+              <div style={{ color:'rgba(255,255,255,0.5)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.55 }}>{t.desc}</div>
             </div>
-
-            {/* Info */}
-            <div style={{padding:'14px 16px 18px',textAlign:'center'}}>
-              <div style={{
-                color:'#ffffff',fontSize:'1rem',
-                fontFamily:"'Rajdhani',sans-serif",fontWeight:700,
-                letterSpacing:'0.08em',marginBottom:'12px',
-                textTransform:'uppercase',
-                textShadow:`0 0 14px ${p.color}44`,
-              }}>{p.name}</div>
-
-              {/* Phone */}
-              <a href={`tel:+91${p.phone}`} style={{
-                display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
-                border:`1px solid ${p.color}44`,
-                borderRadius:'6px',padding:'9px 14px',
-                background:`${p.color}08`,
-                textDecoration:'none',
-                transition:'all 0.2s ease',
-                marginBottom:'8px',
-                cursor:'pointer',
-              }}
-                onMouseEnter={e=>{e.currentTarget.style.background=`${p.color}18`;e.currentTarget.style.borderColor=`${p.color}88`}}
-                onMouseLeave={e=>{e.currentTarget.style.background=`${p.color}08`;e.currentTarget.style.borderColor=`${p.color}44`}}
-              >
-                <svg width='13' height='13' viewBox='0 0 24 24' fill='none'>
-                  <path d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z' fill={p.color} opacity='0.8'/>
-                </svg>
-                <span style={{
-                  color:p.color,fontSize:'0.8rem',
-                  fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',fontWeight:600,
-                }}>+91 {p.phone}</span>
-              </a>
-
-              {/* Copy hint */}
-              <div style={{color:'rgba(255,255,255,0.22)',fontSize:'0.48rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.12em'}}>
-                ◈ RIVIERA FEST 2026 — HIT HALDIA
-              </div>
-            </div>
+          ))}
+          {/* Status */}
+          <div style={{ display:'flex', alignItems:'center', gap:'8px', padding:'10px 16px', border:'1px solid rgba(0,255,136,0.2)', borderRadius:'5px', background:'rgba(0,255,136,0.04)', animation:'revealUp 0.4s 0.36s both' }}>
+            <div style={{ width:'8px', height:'8px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 10px #00ff88', flexShrink:0 }}/>
+            <span style={{ color:'#00ff88', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em' }}>AVAILABLE FOR OPPORTUNITIES</span>
           </div>
-        ))}
-      </div>
-
-      {/* Bottom info strip */}
-      <div style={{marginTop:'28px',textAlign:'center',padding:'14px 24px',border:'1px solid rgba(0,245,255,0.1)',borderRadius:'6px',background:'rgba(0,245,255,0.03)'}}>
-        <div style={{color:'rgba(0,245,255,0.4)',fontSize:'0.52rem',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.2em',marginBottom:'4px'}}>◉ VENUE</div>
-        <div style={{color:'rgba(255,255,255,0.7)',fontSize:'0.82rem',fontFamily:"'Rajdhani',sans-serif",letterSpacing:'0.05em'}}>Haldia Institute of Technology, Haldia, West Bengal, India — 721657</div>
+        </div>
       </div>
     </div>
   )
 }
 
+// ─── 2. EDUCATION ─────────────────────────────────────────────────────────────
+function EducationContent() {
+  const entries = [
+    {
+      period:'2024 – 2028', color:'#00f5ff', glow:'0,245,255',
+      institution:'Haldia Institute of Technology', location:'Haldia, West Bengal',
+      degree:'B.Tech — Electrical Engineering',
+      status:'ONGOING', icon:'🎓',
+      detail:'Core courses include circuit theory, microprocessors, control systems — combined with self-driven expertise in data science, ML, and full-stack development.',
+    },
+    {
+      period:'2024', color:'#ff0080', glow:'255,0,128',
+      institution:'SMGK High School', location:'Masaurhi, Patna, Bihar',
+      degree:'Class XII — CBSE', score:'78.6%',
+      status:'COMPLETED', icon:'◈',
+      detail:'Science stream with Physics, Chemistry, Mathematics.',
+    },
+    {
+      period:'2022', color:'#00ff88', glow:'0,255,136',
+      institution:'SMGK High School', location:'Masaurhi, Patna, Bihar',
+      degree:'Class X — CBSE', score:'88.5%',
+      status:'COMPLETED', icon:'◈',
+      detail:'Strong academic foundation with distinction in Mathematics and Science.',
+    },
+  ]
+  return (
+    <div>
+      <SectionLabel>ACADEMIC TIMELINE</SectionLabel>
+      <div style={{ display:'flex', flexDirection:'column', gap:'16px', position:'relative' }}>
+        {/* Timeline line */}
+        <div style={{ position:'absolute', left:'28px', top:'20px', bottom:'20px', width:'2px', background:'linear-gradient(180deg,#00f5ff,#ff0080,#00ff88)', opacity:0.25, zIndex:0 }}/>
+        {entries.map((e,i)=>(
+          <div key={i} style={{
+            display:'flex', gap:'20px', alignItems:'flex-start',
+            padding:'20px 22px', borderRadius:'6px',
+            border:`1px solid rgba(${e.glow},0.2)`,
+            background:`linear-gradient(135deg,rgba(0,4,14,0.95),rgba(${e.glow},0.04))`,
+            animation:`revealUp 0.45s ${i*0.14}s both`,
+            transition:'all 0.28s ease', position:'relative', zIndex:1,
+          }}
+            onMouseEnter={el=>{ el.currentTarget.style.borderColor=`rgba(${e.glow},0.55)`; el.currentTarget.style.transform='translateX(4px)' }}
+            onMouseLeave={el=>{ el.currentTarget.style.borderColor=`rgba(${e.glow},0.2)`; el.currentTarget.style.transform='translateX(0)' }}
+          >
+            {/* Timeline dot */}
+            <div style={{ width:'56px', flexShrink:0, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px' }}>
+              <div style={{ width:'38px', height:'38px', borderRadius:'8px', background:`rgba(${e.glow},0.1)`, border:`1.5px solid rgba(${e.glow},0.4)`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.1rem', boxShadow:`0 0 16px rgba(${e.glow},0.2)` }}>{e.icon}</div>
+              <span style={{ color:`rgba(${e.glow},0.7)`, fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.08em', textAlign:'center' }}>{e.period}</span>
+            </div>
+
+            <div style={{ flex:1 }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'4px', flexWrap:'wrap', gap:'6px' }}>
+                <span style={{ color:'#ffffff', fontSize:'1.05rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.05em', textTransform:'uppercase' }}>{e.institution}</span>
+                <span style={{ color: e.status==='ONGOING'?'#00ff88':`rgba(${e.glow},0.7)`, fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em', border:`1px solid ${e.status==='ONGOING'?'rgba(0,255,136,0.35)':`rgba(${e.glow},0.3)`}`, borderRadius:'3px', padding:'2px 8px', background: e.status==='ONGOING'?'rgba(0,255,136,0.06)':'transparent' }}>{e.status}</span>
+              </div>
+              <div style={{ color:`rgba(${e.glow},0.8)`, fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', marginBottom:'4px' }}>{e.degree}</div>
+              <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em', marginBottom:'10px' }}>📍 {e.location}</div>
+              {e.score && <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'10px' }}>
+                <span style={{ color:'rgba(255,255,255,0.4)', fontSize:'0.58rem', fontFamily:"'Rajdhani',sans-serif" }}>Score:</span>
+                <span style={{ color:`rgba(${e.glow},0.9)`, fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700 }}>{e.score}</span>
+              </div>}
+              <div style={{ color:'rgba(255,255,255,0.45)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.6 }}>{e.detail}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ─── 3. SKILLS ───────────────────────────────────────────────────────────────
+function SkillsContent() {
+  const panels = [
+    {
+      title:'CORE LANGUAGES', color:'#00FFA3', glow:'0,255,163', icon:'{ }',
+      skills:['Python','JavaScript','SQL','C / C++'],
+    },
+    {
+      title:'DATA SCIENCE STACK', color:'#00FFA3', glow:'0,255,163', icon:'◎',
+      skills:['Pandas','NumPy','Matplotlib','Seaborn','Scikit-learn','Machine Learning','Data Analysis'],
+    },
+    {
+      title:'FULL-STACK, APP & TOOLS', color:'#00FFA3', glow:'0,255,163', icon:'◈',
+      skills:['React.js','Node.js','Express.js','HTML/CSS','Tailwind CSS','Flutter','Dart','Firebase','MongoDB','MySQL','Git','GitHub','VS Code','Postman','Figma','REST APIs'],
+    },
+  ]
+  return (
+    <div>
+      {/* Hook line */}
+      <div style={{ color:'rgba(0,255,163,0.85)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.06em', marginBottom:'20px', animation:'revealUp 0.4s 0s both', textShadow:'0 0 14px rgba(0,255,163,0.4)' }}>
+        One stack, zero gaps — data pipeline to production app
+      </div>
+      <SectionLabel color='rgba(0,255,163,0.55)'>TECH ARSENAL</SectionLabel>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'16px' }}>
+        {panels.map((c,i)=>(
+          <div key={i} style={{
+            padding:'18px 16px', borderRadius:'8px',
+            border:`1px solid rgba(${c.glow},0.22)`,
+            background:`linear-gradient(160deg,rgba(0,4,14,0.95),rgba(${c.glow},0.05))`,
+            animation:`revealUp 0.4s ${i*0.12}s both`,
+            transition:'all 0.25s ease',
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${c.glow},0.55)`; e.currentTarget.style.boxShadow=`0 0 24px rgba(${c.glow},0.14)` }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${c.glow},0.22)`; e.currentTarget.style.boxShadow='none' }}
+          >
+            {/* Top accent */}
+            <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${c.color},transparent)`, marginBottom:'12px', borderRadius:'1px' }}/>
+            {/* Category header */}
+            <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'12px', paddingBottom:'8px', borderBottom:`1px solid rgba(${c.glow},0.15)` }}>
+              <span style={{ color:c.color, fontSize:'0.9rem', filter:`drop-shadow(0 0 6px ${c.color}88)` }}>{c.icon}</span>
+              <span style={{ color:c.color, fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em', fontWeight:700 }}>{c.title}</span>
+            </div>
+            {/* Skill pills */}
+            <div style={{ display:'flex', flexWrap:'wrap', gap:'5px' }}>
+              {c.skills.map((s,j)=>(
+                <span key={j} style={{
+                  color:`rgba(${c.glow},0.8)`, fontSize:'0.65rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.04em',
+                  background:`rgba(${c.glow},0.07)`, border:`1px solid rgba(${c.glow},0.2)`,
+                  borderRadius:'3px', padding:'3px 8px',
+                }}>{s}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Proficiency note */}
+      <div style={{ marginTop:'16px', padding:'10px 16px', border:'1px solid rgba(0,255,163,0.1)', borderRadius:'4px', background:'rgba(0,255,163,0.03)', display:'flex', alignItems:'center', gap:'10px' }}>
+        <span style={{ color:'rgba(0,255,163,0.4)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>◉</span>
+        <span style={{ color:'rgba(255,255,255,0.38)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif" }}>Actively applying these skills across 7 production projects, internships, and NASA-level research.</span>
+      </div>
+    </div>
+  )
+}
+
+// ─── 4. EXPERIENCE ───────────────────────────────────────────────────────────
+function ExperienceContent() {
+  const bullets = [
+    'Hands-on experience in Python, SQL, Machine Learning, and Data Analysis through real-world, industry-mentored projects.',
+    'Data wrangling, preprocessing, EDA, visualization, and predictive modeling to solve data-driven problems.',
+    'Collaborating with mentors and peers on statistics, ML, and industry-standard data science workflows.',
+  ]
+  return (
+    <div>
+      {/* Hook line */}
+      <div style={{ color:'rgba(255,184,0,0.9)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.04em', marginBottom:'20px', animation:'revealUp 0.35s 0s both', textShadow:'0 0 14px rgba(255,184,0,0.4)' }}>
+        Not a classroom simulation — live, mentor-guided data science work
+      </div>
+      <SectionLabel color='rgba(255,184,0,0.55)'>MISSION CONTROL</SectionLabel>
+
+      {/* Main experience card */}
+      <div style={{
+        border:'1.5px solid rgba(255,184,0,0.3)', borderRadius:'8px', overflow:'hidden',
+        background:'linear-gradient(160deg,rgba(0,8,20,0.98),rgba(255,184,0,0.04))',
+        boxShadow:'0 0 40px rgba(255,184,0,0.08)',
+        animation:'revealUp 0.45s 0.05s both',
+        marginBottom:'18px',
+      }}>
+        {/* Card top accent */}
+        <div style={{ height:'3px', background:'linear-gradient(90deg,transparent,#00f5ff,transparent)' }}/>
+
+        <div style={{ padding:'24px 28px' }}>
+          {/* Header */}
+          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'16px', flexWrap:'wrap', gap:'10px' }}>
+            <div>
+              <div style={{ color:'rgba(255,184,0,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ INTERNSHIP</div>
+              <div style={{ color:'#ffffff', fontSize:'1.3rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.08em', marginBottom:'4px' }}>DATA SCIENCE INTERN</div>
+              <div style={{ color:'rgba(255,184,0,0.85)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.1em' }}>SABUDH FOUNDATION</div>
+            </div>
+            <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'6px' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:'6px', background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.3)', borderRadius:'20px', padding:'4px 12px' }}>
+                <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 8px #00ff88' }}/>
+                <span style={{ color:'#00ff88', fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>ACTIVE</span>
+              </div>
+              <span style={{ color:'rgba(255,184,0,0.6)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>JUL 2026 — PRESENT</span>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div style={{ height:'1px', background:'rgba(0,245,255,0.08)', marginBottom:'18px' }}/>
+
+          {/* Bullet points */}
+          <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
+            {bullets.map((b,i)=>(
+              <div key={i} style={{ display:'flex', gap:'12px', animation:`revealUp 0.4s ${i*0.1}s both` }}>
+                <span style={{ color:'#00f5ff', fontSize:'0.65rem', marginTop:'2px', flexShrink:0, opacity:0.6 }}>▸</span>
+                <span style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.65 }}>{b}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Tags */}
+          <div style={{ display:'flex', flexWrap:'wrap', gap:'6px', marginTop:'18px' }}>
+            {['PYTHON','SQL','MACHINE LEARNING','EDA','DATA VISUALIZATION','PREDICTIVE MODELING'].map((t,i)=>(
+              <NeonTag key={i} color='#00f5ff' delay={i*0.04}>{t}</NeonTag>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Timeline note */}
+      <div style={{ padding:'12px 18px', border:'1px solid rgba(255,0,128,0.15)', borderRadius:'5px', background:'rgba(255,0,128,0.04)', display:'flex', gap:'12px', alignItems:'center' }}>
+        <span style={{ color:'rgba(255,0,128,0.5)', fontSize:'1rem' }}>◎</span>
+        <span style={{ color:'rgba(255,255,255,0.45)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif" }}>
+          Open to more internship and collaboration opportunities — especially in Data Science, ML Engineering, and Full Stack roles.
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// ─── 5. NASA ──────────────────────────────────────────────────────────────────
+function NasaContent() {
+  const highlights = [
+    { title:'GLOBAL SELECTION', desc:'Selected as a citizen scientist for NASA\'s AI/ML Analysis Working Group — contributing to real AI/ML research alongside a global network of researchers.', icon:'🛰' },
+    { title:'MONTHLY SESSIONS', desc:'Monthly working group sessions: research updates, technical discussions, expert talks.', icon:'◎' },
+    { title:'SUB-GROUP RESEARCH', desc:'Actively contributing to sub-group research initiatives in AI/ML.', icon:'⬡' },
+  ]
+  return (
+    <div>
+      {/* Hero badge — extra visual budget, brightest on the whole path */}
+      <div style={{
+        textAlign:'center', marginBottom:'28px', padding:'32px 28px',
+        border:'2px solid rgba(191,249,255,0.45)', borderRadius:'12px',
+        background:'linear-gradient(160deg,rgba(0,8,20,0.99),rgba(191,249,255,0.06))',
+        boxShadow:'0 0 80px rgba(191,249,255,0.18), inset 0 0 100px rgba(0,0,0,0.5)',
+        animation:'revealUp 0.5s 0s both', position:'relative', overflow:'hidden',
+      }}>
+        {/* Ice-cyan corner accents */}
+        {[{top:0,left:0,borderTop:'2px solid #BFF9FF',borderLeft:'2px solid #BFF9FF'},{top:0,right:0,borderTop:'2px solid #BFF9FF',borderRight:'2px solid #BFF9FF'},{bottom:0,left:0,borderBottom:'2px solid #BFF9FF',borderLeft:'2px solid #BFF9FF'},{bottom:0,right:0,borderBottom:'2px solid #BFF9FF',borderRight:'2px solid #BFF9FF'}].map((s,i)=>(
+          <div key={i} style={{ position:'absolute', width:'36px', height:'36px', ...s, opacity:0.75 }}/>
+        ))}
+
+        {/* NASA emblem */}
+        <div style={{ fontSize:'3.4rem', marginBottom:'12px', filter:'drop-shadow(0 0 28px rgba(191,249,255,0.8))' }}>🛸</div>
+        <div style={{ color:'rgba(191,249,255,0.6)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.4em', marginBottom:'8px' }}>◈ SELECTED ◈</div>
+        <div style={{ color:'#BFF9FF', fontSize:'clamp(1.1rem,2.2vw,1.6rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.1em', textShadow:'0 0 40px rgba(191,249,255,0.8)', marginBottom:'6px', lineHeight:1.25 }}>
+          NASA AI/ML ANALYSIS WORKING GROUP
+        </div>
+        <div style={{ color:'rgba(191,249,255,0.75)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', marginBottom:'14px' }}>
+          CITIZEN SCIENTIST · NASA CITIZEN SCIENCE PROGRAM
+        </div>
+        <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.3)', borderRadius:'20px', padding:'5px 16px' }}>
+          <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 10px #00ff88' }}/>
+          <span style={{ color:'#00ff88', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>ACTIVE — MAR 2026 → PRESENT</span>
+        </div>
+      </div>
+
+      {/* Highlights */}
+      <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
+        {highlights.map((h,i)=>(
+          <div key={i} style={{
+            display:'flex', gap:'16px', alignItems:'flex-start',
+            padding:'16px 18px', borderRadius:'6px',
+            border:'1px solid rgba(191,249,255,0.18)',
+            background:'linear-gradient(135deg,rgba(191,249,255,0.04),rgba(0,4,14,0.97))',
+            animation:`revealUp 0.4s ${0.15+i*0.12}s both`,
+            transition:'all 0.25s ease',
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(191,249,255,0.5)'; e.currentTarget.style.boxShadow='0 0 24px rgba(191,249,255,0.12)' }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(191,249,255,0.18)'; e.currentTarget.style.boxShadow='none' }}
+          >
+            <div style={{ width:'44px', height:'44px', borderRadius:'8px', background:'rgba(191,249,255,0.08)', border:'1.5px solid rgba(191,249,255,0.35)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.4rem', flexShrink:0 }}>{h.icon}</div>
+            <div>
+              <div style={{ color:'#BFF9FF', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', fontWeight:700, marginBottom:'6px' }}>{h.title}</div>
+              <div style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.65 }}>{h.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ─── 6. PROJECTS I ───────────────────────────────────────────────────────────
+function Projects1Content() {
+  const projects = [
+    {
+      color:'#9B5CFF', glow:'155,92,255', num:'01',
+      title:'AI GALLERY APP',
+      subtitle:'on-device intelligence, zero-lag search',
+      stack:['Flutter','Python','TensorFlow','Firebase'],
+      bullets:[
+        'Engineered an AI-powered gallery app that classifies and organizes images using trained ML models — on-device recognition, smart search, and Firebase-synced cloud storage.',
+      ],
+    },
+    {
+      color:'#9B5CFF', glow:'155,92,255', num:'02',
+      title:'MOBILE VIDEO EDITOR',
+      subtitle:'full editing suite, powered by FFmpeg',
+      stack:['Flutter','FFmpeg','Dart'],
+      bullets:[
+        'Built a mobile video editor with trimming, merging, filters, effects, and transitions — FFmpeg integrated for advanced processing and export.',
+      ],
+    },
+  ]
+  return <ProjectList projects={projects} offset={0} accentColor='#9B5CFF' />
+}
+
+// ─── 7. PROJECTS II ──────────────────────────────────────────────────────────
+function Projects2Content() {
+  const projects = [
+    {
+      color:'#B24BFF', glow:'178,75,255', num:'03',
+      title:'VIDEO STREAMING APP',
+      subtitle:'full-stack platform, built from scratch',
+      stack:['React Native','Node.js','Express.js','MongoDB'],
+      bullets:[
+        'Engineered a full-stack video streaming platform: RESTful APIs for auth, uploads, watch history, and playlists, with MongoDB models tuned for smooth delivery and playback.',
+      ],
+    },
+    {
+      color:'#B24BFF', glow:'178,75,255', num:'04',
+      title:'BANKING APP',
+      subtitle:'secure by design',
+      stack:['Flutter','Node.js','MySQL','JWT'],
+      bullets:[
+        'Built a secure banking application with JWT authentication, real-time money transfers, and transaction history — MySQL schema engineered for data integrity.',
+      ],
+    },
+  ]
+  return <ProjectList projects={projects} offset={2} accentColor='#B24BFF' />
+}
+
+// ─── 8. PROJECTS III ─────────────────────────────────────────────────────────
+function Projects3Content() {
+  const projects = [
+    {
+      color:'#FF4FD8', glow:'255,79,216', num:'05',
+      title:'APP BROWSER',
+      subtitle:'fast, private, multi-tab',
+      stack:['Flutter','Dart'],
+      bullets:[
+        'Built a lightweight browser with multi-tab support, bookmarks, history, and incognito mode.',
+      ],
+    },
+    {
+      color:'#FF4FD8', glow:'255,79,216', num:'06',
+      title:'DATING APP',
+      subtitle:'real-time, location-aware',
+      stack:['Flutter','Node.js','MongoDB','Socket.io'],
+      bullets:[
+        'Built a real-time dating app with live matching, Socket.io-powered chat, and geolocation features.',
+      ],
+    },
+    {
+      color:'#FF4FD8', glow:'255,79,216', num:'07',
+      title:'TARUGUARDIANS CLUB WEBSITE',
+      subtitle:'live and running',
+      stack:['React.js','Tailwind CSS','Firebase'],
+      bullets:[
+        'Designed and shipped the official club website — responsive UI, dynamic content, smooth UX.',
+      ],
+    },
+  ]
+  return <ProjectList projects={projects} offset={4} accentColor='#FF4FD8' />
+}
+
+// ─── Shared project list renderer ────────────────────────────────────────────
+function ProjectList({ projects, offset, accentColor }) {
+  const labelColor = accentColor ? `${accentColor}88` : 'rgba(0,245,255,0.5)'
+  return (
+    <div>
+      <SectionLabel color={labelColor}>BUILD MANIFEST</SectionLabel>
+      <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
+        {projects.map((p,i)=>(
+          <div key={i} style={{
+            border:`1.5px solid rgba(${p.glow},0.22)`, borderRadius:'8px', overflow:'hidden',
+            background:`linear-gradient(160deg,rgba(0,4,14,0.97),rgba(${p.glow},0.05))`,
+            animation:`revealUp 0.4s ${i*0.14}s both`,
+            transition:'all 0.28s ease',
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${p.glow},0.6)`; e.currentTarget.style.boxShadow=`0 0 28px rgba(${p.glow},0.15)` }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${p.glow},0.22)`; e.currentTarget.style.boxShadow='none' }}
+          >
+            {/* Top accent */}
+            <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${p.color},transparent)` }}/>
+            <div style={{ padding:'18px 22px' }}>
+              {/* Header */}
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'8px', gap:'12px', flexWrap:'wrap' }}>
+                <div style={{ display:'flex', alignItems:'center', gap:'12px', flexWrap:'wrap' }}>
+                  <div style={{ color:`rgba(${p.glow},0.45)`, fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', background:`rgba(${p.glow},0.07)`, border:`1px solid rgba(${p.glow},0.22)`, borderRadius:'4px', padding:'3px 8px' }}>PROJECT {p.num}</div>
+                  <span style={{ color:'#ffffff', fontSize:'1.1rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.06em', textShadow:`0 0 18px rgba(${p.glow},0.35)` }}>{p.title}</span>
+                </div>
+                <div style={{ display:'flex', alignItems:'center', gap:'5px', background:'rgba(0,255,136,0.06)', border:'1px solid rgba(0,255,136,0.22)', borderRadius:'3px', padding:'2px 8px' }}>
+                  <div style={{ width:'5px', height:'5px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 5px #00ff88' }}/>
+                  <span style={{ color:'#00ff88', fontSize:'0.42rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.08em' }}>SHIPPED</span>
+                </div>
+              </div>
+              {/* Subtitle */}
+              {p.subtitle && (
+                <div style={{ color:`rgba(${p.glow},0.65)`, fontSize:'0.7rem', fontFamily:"'Rajdhani',sans-serif", fontStyle:'italic', marginBottom:'10px', letterSpacing:'0.02em' }}>
+                  — {p.subtitle}
+                </div>
+              )}
+              {/* Stack tags */}
+              <div style={{ display:'flex', flexWrap:'wrap', gap:'5px', marginBottom:'14px' }}>
+                {p.stack.map((s,j)=><NeonTag key={j} color={p.color} delay={j*0.04}>{s}</NeonTag>)}
+              </div>
+              {/* Bullets */}
+              <div style={{ display:'flex', flexDirection:'column', gap:'7px' }}>
+                {p.bullets.map((b,j)=>(
+                  <div key={j} style={{ display:'flex', gap:'10px' }}>
+                    <span style={{ color:p.color, fontSize:'0.55rem', marginTop:'3px', flexShrink:0, opacity:0.8 }}>→</span>
+                    <span style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.6 }}>{b}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ─── 9. LEADERSHIP ───────────────────────────────────────────────────────────
+function LeadershipContent() {
+  const bullets = [
+    'Founded and grew a community of 2000+ working professionals, developers, and students.',
+    'Organized webinars, technical discussions, and networking events for the community.',
+    'Built and maintained an active, engaged network across multiple platforms.',
+  ]
+  return (
+    <div>
+      <SectionLabel color='rgba(255,107,53,0.6)'>COMMAND BRIDGE</SectionLabel>
+
+      {/* Main GRID card */}
+      <div style={{
+        border:'2px solid rgba(255,107,53,0.35)', borderRadius:'10px', overflow:'hidden',
+        background:'linear-gradient(160deg,rgba(8,4,0,0.98),rgba(255,107,53,0.05))',
+        boxShadow:'0 0 50px rgba(255,107,53,0.1)',
+        animation:'revealUp 0.45s 0s both', marginBottom:'16px',
+      }}>
+        <div style={{ height:'3px', background:'linear-gradient(90deg,transparent,#FF6B35,transparent)' }}/>
+        <div style={{ padding:'26px 30px' }}>
+          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'20px', flexWrap:'wrap', gap:'12px' }}>
+            <div>
+              <div style={{ color:'rgba(255,107,53,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ FOUNDER & COMMUNITY LEAD</div>
+              <div style={{ color:'#ffffff', fontSize:'1.6rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.12em', textShadow:'0 0 22px rgba(255,107,53,0.4)', marginBottom:'4px' }}>GRID</div>
+              <div style={{ color:'rgba(255,107,53,0.75)', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>MAY 2026 — PRESENT</div>
+            </div>
+            <div style={{ textAlign:'right' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:'6px', justifyContent:'flex-end' }}>
+                <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 10px #00ff88' }}/>
+                <span style={{ color:'#00ff88', fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>ACTIVE</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 2000+ MEMBERS hero metric — center, glowing */}
+          <div style={{ textAlign:'center', padding:'24px 20px', borderRadius:'10px', border:'1.5px solid rgba(255,107,53,0.25)', background:'linear-gradient(160deg,rgba(255,107,53,0.06),rgba(0,0,0,0.7))', marginBottom:'22px' }}>
+            <div style={{ color:'#FF6B35', fontSize:'clamp(2.8rem,5vw,4rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:'0 0 50px rgba(255,107,53,0.7)', lineHeight:1, letterSpacing:'0.04em' }}>2000+</div>
+            <div style={{ color:'rgba(255,107,53,0.9)', fontSize:'0.65rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginTop:'8px', fontWeight:700 }}>MEMBERS — BUILT FROM ZERO</div>
+            <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.6rem', fontFamily:"'Rajdhani',sans-serif", marginTop:'6px' }}>WORKING PROFESSIONALS · DEVELOPERS · STUDENTS</div>
+          </div>
+
+          {/* Bullets */}
+          <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
+            {bullets.map((b,i)=>(
+              <div key={i} style={{ display:'flex', gap:'12px', animation:`revealUp 0.4s ${0.2+i*0.1}s both` }}>
+                <span style={{ color:'#FF6B35', fontSize:'0.65rem', marginTop:'2px', flexShrink:0, opacity:0.8 }}>→</span>
+                <span style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.65 }}>{b}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── 10. ACHIEVEMENTS ────────────────────────────────────────────────────────
+function AchievementsContent() {
+  const plaques = [
+    { val:'06',    label:'Production apps shipped',                   color:'#FFD700', glow:'255,215,0'  },
+    { val:'01',    label:'Full-stack platform, live in production',   color:'#FFD700', glow:'255,215,0'  },
+    { val:'2000+', label:'Community built from the ground up',        color:'#FFD700', glow:'255,215,0'  },
+    { val:'∞',     label:'Hackathons & tech events, consistently active', color:'#FFD700', glow:'255,215,0' },
+  ]
+  return (
+    <div>
+      <SectionLabel color='rgba(255,215,0,0.6)'>TROPHY HALL</SectionLabel>
+      {/* 4 plaques in a row — stat-card style */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:'16px' }}>
+        {plaques.map((pl,i)=>(
+          <div key={i} style={{
+            padding:'28px 24px', borderRadius:'8px',
+            border:`1.5px solid rgba(${pl.glow},0.28)`,
+            background:`linear-gradient(150deg,rgba(10,8,0,0.98),rgba(${pl.glow},0.07))`,
+            animation:`revealUp 0.4s ${i*0.12}s both`,
+            transition:'all 0.28s ease', cursor:'default',
+            textAlign:'center', position:'relative', overflow:'hidden',
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${pl.glow},0.7)`; e.currentTarget.style.transform='translateY(-4px)'; e.currentTarget.style.boxShadow=`0 12px 40px rgba(${pl.glow},0.2)` }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${pl.glow},0.28)`; e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='none' }}
+          >
+            {/* Top + bottom accent lines */}
+            <div style={{ position:'absolute', top:0, left:0, right:0, height:'2px', background:`linear-gradient(90deg,transparent,${pl.color},transparent)` }}/>
+            <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'1px', background:`linear-gradient(90deg,transparent,rgba(${pl.glow},0.3),transparent)` }}/>
+            {/* Big number */}
+            <div style={{ color:pl.color, fontSize:'clamp(2.4rem,4vw,3.2rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:`0 0 40px rgba(${pl.glow},0.7)`, lineHeight:1, marginBottom:'12px' }}>
+              {pl.val}
+            </div>
+            {/* Label */}
+            <div style={{ color:'rgba(255,255,255,0.65)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.5, letterSpacing:'0.03em' }}>
+              {pl.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ─── 11. CONTACT ─────────────────────────────────────────────────────────────
+function ContactContent() {
+  const links = [
+    { icon:'☎', label:'PHONE',  value:'9507542854',             href:`tel:+919507542854`,           color:'#00F0FF', glow:'0,240,255',   desc:'Available between 10 AM – 8 PM IST' },
+    { icon:'✉', label:'EMAIL',  value:OWNER.email,              href:`mailto:${OWNER.email}`,       color:'#00F0FF', glow:'0,240,255',   desc:'Response within 24 hours' },
+    { icon:'⌥', label:'GITHUB', value:OWNER.github,             href:`https://${OWNER.github}`,    color:'#00F0FF', glow:'0,240,255',   desc:'Open source projects and code repositories' },
+    { icon:'◎', label:'WEB',    value:OWNER.club,               href:`https://${OWNER.club}`,      color:'#00F0FF', glow:'0,240,255',   desc:'TaruGuardians Club — official website' },
+  ]
+  return (
+    <div>
+      {/* Header */}
+      <div style={{ textAlign:'center', marginBottom:'24px', animation:'revealUp 0.4s 0s both' }}>
+        <div style={{ color:'#00F0FF', fontSize:'clamp(1.4rem,3vw,2.2rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.08em', textShadow:'0 0 40px rgba(0,240,255,0.6)', marginBottom:'8px' }}>
+          Let's Build What's Next
+        </div>
+        <SectionLabel color='rgba(0,240,255,0.5)'>RETURN BEACON — OPEN CHANNEL</SectionLabel>
+      </div>
+
+      {/* Contact links */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:'14px', marginBottom:'20px' }}>
+        {links.map((l,i)=>(
+          <a key={i} href={l.href} target='_blank' rel='noreferrer' style={{
+            border:`1.5px solid rgba(${l.glow},0.25)`, borderRadius:'8px',
+            background:`linear-gradient(160deg,rgba(0,4,14,0.97),rgba(${l.glow},0.05))`,
+            padding:'18px 20px', textDecoration:'none',
+            animation:`revealUp 0.4s ${0.1+i*0.1}s both`,
+            transition:'all 0.28s ease', display:'block',
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor=`rgba(${l.glow},0.7)`; e.currentTarget.style.boxShadow=`0 0 30px rgba(${l.glow},0.2)`; e.currentTarget.style.transform='translateY(-2px)' }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor=`rgba(${l.glow},0.25)`; e.currentTarget.style.boxShadow='none'; e.currentTarget.style.transform='translateY(0)' }}
+          >
+            <div style={{ height:'2px', background:`linear-gradient(90deg,transparent,${l.color},transparent)`, marginBottom:'14px' }}/>
+            <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'8px' }}>
+              <span style={{ color:l.color, fontSize:'1.1rem', filter:`drop-shadow(0 0 8px ${l.color}88)` }}>{l.icon}</span>
+              <span style={{ color:`rgba(${l.glow},0.65)`, fontSize:'0.46rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>{l.label}</span>
+            </div>
+            <div style={{ color:'#ffffff', fontSize:'0.82rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, marginBottom:'6px', letterSpacing:'0.04em' }}>{l.value}</div>
+            <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.7rem', fontFamily:"'Rajdhani',sans-serif", lineHeight:1.5 }}>{l.desc}</div>
+          </a>
+        ))}
+      </div>
+
+      {/* CTAs */}
+      <div style={{ display:'flex', gap:'14px', justifyContent:'center', flexWrap:'wrap', marginBottom:'18px', animation:'revealUp 0.4s 0.5s both' }}>
+        <a href='/Ganpati_Raj_Resume.pdf' download='Ganpati_Raj_Resume.pdf' style={{
+          background:'linear-gradient(135deg,rgba(0,240,255,0.15),rgba(0,240,255,0.05))',
+          border:'1.5px solid rgba(0,240,255,0.5)', borderRadius:'6px', padding:'12px 28px',
+          color:'#00F0FF', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
+          fontWeight:700, cursor:'pointer', textDecoration:'none', display:'inline-block',
+          boxShadow:'0 0 20px rgba(0,240,255,0.2)',
+        }}>[ Download Resume ]</a>
+        <a href='https://wa.me/919507542854' target='_blank' rel='noreferrer' style={{
+          background:'transparent',
+          border:'1.5px solid rgba(0,240,255,0.35)', borderRadius:'6px', padding:'12px 28px',
+          color:'rgba(0,240,255,0.8)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
+          cursor:'pointer', textDecoration:'none', display:'inline-block',
+        }}>[ Message on WhatsApp ]</a>
+      </div>
+
+      {/* Location footer */}
+      <div style={{ padding:'10px 20px', border:'1px solid rgba(0,240,255,0.08)', borderRadius:'5px', background:'rgba(0,240,255,0.03)', display:'flex', justifyContent:'center', gap:'16px', alignItems:'center', flexWrap:'wrap' }}>
+        <span style={{ color:'rgba(0,240,255,0.35)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.15em' }}>📍 HALDIA INSTITUTE OF TECHNOLOGY, WEST BENGAL</span>
+      </div>
+    </div>
+  )
+}
 // ─── DSA Challenges ──────────────────────────────────────────────────────────
 const CHALLENGES = [
   {
@@ -1879,7 +2009,7 @@ function TerminalBar({ onClick }) {
         <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#27c93f',boxShadow:'0 0 5px #27c93f99'}}/>
       </div>
       <div style={{width:'1px',height:'18px',background:'rgba(0,245,255,0.18)',flexShrink:0}}/>
-      <span style={{color:'rgba(0,245,255,0.5)',fontSize:'12px',fontFamily:"'JetBrains Mono',Consolas,monospace"}}>riviera@fest-2026:~$</span>
+      <span style={{color:'rgba(0,245,255,0.5)',fontSize:'12px',fontFamily:"'JetBrains Mono',Consolas,monospace"}}>ganpati@portfolio:~$</span>
       <span style={{color:'#e6edf3',fontSize:'12px',fontFamily:"'JetBrains Mono',Consolas,monospace"}}> ./dsa_challenges.sh</span>
       <span style={{
         color:'#00f5ff',fontSize:'14px',
@@ -2002,7 +2132,7 @@ function CodingTerminal({ open, onSolve }) {
         </div>
         <div style={{flex:1,display:'flex',justifyContent:'center'}}>
           <span style={{color:C.dim,fontSize:'12px',letterSpacing:'0.02em'}}>
-            riviera@fest-2026 — ~/challenges/q{String(currentQ+1).padStart(2,'0')}_{challenge.fn}.js
+            ganpati@portfolio — ~/challenges/q{String(currentQ+1).padStart(2,'0')}_{challenge.fn}.js
           </span>
         </div>
         <div style={{
@@ -2286,6 +2416,8 @@ export default function App() {
   const [scrollsLeft, setScrollsLeft] = useState(SCROLL_THRESHOLD)
   const [activeNav,   setActiveNav]   = useState('home')
   const [termOpen,    setTermOpen]    = useState(false)
+  const [wpFlash,     setWpFlash]     = useState(false)
+  const prevWp = useRef(-1)
 
   useEffect(() => {
     const onKey = e => {
@@ -2300,7 +2432,6 @@ export default function App() {
   }, [])
 
   const scrollLock = useRef({ lockedWpIdx: -1, count: 0 })
-  const time = useCountdown()
 
   const navigateToWaypoint = useCallback((wpIdx) => {
     sharedRefs.targetT.current = wpIdx
@@ -2320,6 +2451,15 @@ export default function App() {
     const t = setTimeout(() => setLoaderVisible(false), 950)
     return () => clearTimeout(t)
   }, [ready])
+
+  // Fallback: if 3D never loads (WebGL blocked, GLB 404, etc.),
+  // dismiss the loader after 6 s so the UI is still usable
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setReady(true)
+    }, 6000)
+    return () => clearTimeout(t)
+  }, [])
 
   const getDisplayWpIdx = useCallback((t) => {
     const rounded = Math.round(t)
@@ -2472,6 +2612,17 @@ export default function App() {
     }, 80)
     return () => clearInterval(id)
   }, [getDisplayWpIdx])
+
+  // Waypoint arrive flash
+  useEffect(() => {
+    if (!ready) return
+    if (prevWp.current === currentWp) return
+    if (prevWp.current === -1) { prevWp.current = currentWp; return }
+    prevWp.current = currentWp
+    setWpFlash(true)
+    const t = setTimeout(() => setWpFlash(false), 450)
+    return () => clearTimeout(t)
+  }, [currentWp, ready])
 
   const absorbed = SCROLL_THRESHOLD - scrollsLeft
   const fillerProgress = activeSection ? absorbed / SCROLL_THRESHOLD : 0
@@ -2639,12 +2790,51 @@ export default function App() {
           0%,100% { box-shadow:0 0 18px rgba(0,245,255,0.15), inset 0 1px 0 rgba(255,255,255,0.04); }
           50%     { box-shadow:0 0 30px rgba(0,245,255,0.28), inset 0 1px 0 rgba(255,255,255,0.07); }
         }
+        @keyframes wpArrivePulse {
+          0%   { opacity: 1; transform: scale(0.85); }
+          100% { opacity: 0; transform: scale(1.25); }
+        }
         ::-webkit-scrollbar { width: 4px }
         ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.25); border-radius: 4px }
         ::-webkit-scrollbar-track { background: transparent }
       `}</style>
 
-      {/* Terminal overlay (left half) */}
+      {/* Loading screen */}
+      {loaderVisible && <LoadingScreen fading={loaderFading} />}
+
+      {/* Navigation */}
+      <Navbar activeSection={activeNav} onNav={navigateTo} />
+
+      {/* Waypoint arrive pulse */}
+      {wpFlash && (
+        <div
+          key={currentWp}
+          style={{
+            position:'fixed', inset:0, zIndex:95, pointerEvents:'none',
+            background:'radial-gradient(circle at 50% 60%, rgba(0,245,255,0.1) 0%, transparent 65%)',
+            animation:'wpArrivePulse 0.45s ease-out forwards',
+          }}
+        />
+      )}
+
+      {/* Section progress filler bar */}
+      {activeSection && <FillerBar progress={fillerProgress} />}
+
+      {/* Home panel (waypoint 0) */}
+      <HomePanel
+        visible={atHome && !loaderVisible}
+        onEnter={() => navigateTo('about')}
+        onJumpToNasa={() => navigateToWaypoint(8)}
+      />
+
+      {/* Section overlay panels (waypoints 1–11) */}
+      <SectionPanel
+        section={activeSection}
+        visible={!!activeSection}
+        scrollsLeft={scrollsLeft}
+      />
+
+      {/* Coding terminal overlay (left half) */}
       <CodingTerminal open={termOpen} onSolve={navigateToWaypoint} />
 
       {/* Split divider + close button */}
@@ -2678,14 +2868,8 @@ export default function App() {
       {!termOpen && <TerminalBar onClick={()=>setTermOpen(true)} />}
 
       <Switch2DBar />
-      <div style={{
-        width: termOpen ? '50vw' : '100vw',
-        height:'100vh', overflow:'hidden', background:'#030a0f', paddingTop:'38px',
-        marginLeft: termOpen ? '50vw' : 0,
-        transition:'width 0.38s cubic-bezier(0.22,1,0.36,1), margin-left 0.38s cubic-bezier(0.22,1,0.36,1)',
-      }}>
       <div style={{ position:'fixed', top:0, left:0, right:0, bottom:0, overflow:'hidden', background:'#030a0f', transform:'translateZ(0)', WebkitTransform:'translateZ(0)' }}>
-        <CanvasErrorBoundary>
+        <CanvasErrorBoundary onFail={() => setReady(true)}>
           <Canvas
             camera={{ fov:65, near:1, far:9000000 }}
             gl={{ antialias:true }}
@@ -2703,6 +2887,11 @@ export default function App() {
         </CanvasErrorBoundary>
         <ScrollIndicator visible={true} sharedRefs={sharedRefs} />
       </div>
+      <WaypointHUD
+        currentWp={currentWp}
+        numWps={numWps}
+        visible={!loaderVisible && numWps > 0}
+      />
     </>
   )
 }

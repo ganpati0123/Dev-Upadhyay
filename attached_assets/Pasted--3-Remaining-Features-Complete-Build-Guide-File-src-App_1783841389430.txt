@@ -1,0 +1,226 @@
+🚀 3 Remaining Features — Complete Build Guide
+File: src/App.jsx (single file, ~2749 lines)
+Feature 1 — "Jump to Highlights" badge at Waypoint 1 (Launch Pad)
+Kya karna hai: Waypoint 0 (Home) pe ek glowing floating badge add karo — click karo toh directly Waypoint 9 (NASA) pe fly kare.
+
+Step 1A — HomePanel component ko onJumpToNasa prop do
+Find karo yeh line (~line 508):
+
+function HomePanel({ visible, onEnter }) {
+
+Replace karo:
+
+function HomePanel({ visible, onEnter, onJumpToNasa }) {
+
+Step 1B — Badge insert karo HomePanel ke andar (Desktop version)
+Desktop version mein, CTAs ke just neeche (~line 600, after the ▶ EXPLORE PORTFOLIO button div), add karo:
+
+{/* Jump to Highlights badge */}
+{onJumpToNasa && (
+  <div style={{ marginTop: '12px' }}>
+    <button
+      onClick={onJumpToNasa}
+      style={{
+        background: 'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))',
+        border: '1px solid rgba(191,249,255,0.45)',
+        borderRadius: '20px',
+        padding: '6px 18px',
+        color: '#BFF9FF',
+        fontSize: '0.58rem',
+        fontFamily: "'Orbitron',sans-serif",
+        letterSpacing: '0.14em',
+        fontWeight: 600,
+        cursor: 'pointer',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '7px',
+        boxShadow: '0 0 16px rgba(191,249,255,0.18)',
+        transition: 'all 0.25s ease',
+        animation: 'blinkDot 2.5s ease-in-out infinite',
+      }}
+      onMouseEnter={e => {
+        e.currentTarget.style.boxShadow = '0 0 30px rgba(191,249,255,0.45)'
+        e.currentTarget.style.background = 'rgba(191,249,255,0.18)'
+      }}
+      onMouseLeave={e => {
+        e.currentTarget.style.boxShadow = '0 0 16px rgba(191,249,255,0.18)'
+        e.currentTarget.style.background = 'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))'
+      }}
+    >
+      🛸 Jump to NASA Highlight
+      <span style={{ fontSize: '0.5rem', opacity: 0.7 }}>→ WP 9</span>
+    </button>
+  </div>
+)}
+
+Mobile version mein bhi (line ~532, after the two CTAs div), wahi button add karo, textAlign: 'center' ke saath.
+
+Step 1C — Main App mein navigateToWaypoint pass karo
+Find karo (~line 2682):
+
+<HomePanel
+  visible={atHome && !loaderVisible}
+  onEnter={() => navigateTo('about')}
+/>
+
+Replace karo:
+
+<HomePanel
+  visible={atHome && !loaderVisible}
+  onEnter={() => navigateTo('about')}
+  onJumpToNasa={() => navigateToWaypoint(8)}
+/>
+
+Feature 2 — Mini-map HUD corner indicator ("4 / 12")
+Kya karna hai: Screen ke bottom-right corner mein ek small fixed component — always shows current stop number / total.
+
+Step 2A — New component banao (kisi bhi function ke baad paste karo, e.g. after FillerBar)
+// ─── Waypoint HUD ─────────────────────────────────────────────────────────────
+function WaypointHUD({ currentWp, numWps, visible }) {
+  if (!visible || numWps < 2) return null
+  const display = Math.min(currentWp + 1, numWps)
+  const pct = ((display - 1) / (numWps - 1)) * 100
+  return (
+    <div style={{
+      position: 'fixed',
+      bottom: '28px',
+      right: '28px',
+      zIndex: 150,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'flex-end',
+      gap: '6px',
+      opacity: visible ? 1 : 0,
+      transition: 'opacity 0.5s ease',
+      pointerEvents: 'none',
+    }}>
+      {/* Progress bar vertical */}
+      <div style={{
+        width: '2px',
+        height: '60px',
+        background: 'rgba(0,245,255,0.1)',
+        borderRadius: '2px',
+        position: 'relative',
+        alignSelf: 'center',
+        overflow: 'hidden',
+      }}>
+        <div style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: `${pct}%`,
+          background: 'linear-gradient(0deg,#00f5ff,#BFF9FF)',
+          borderRadius: '2px',
+          transition: 'height 0.4s ease',
+          boxShadow: '0 0 8px rgba(0,245,255,0.8)',
+        }}/>
+      </div>
+      {/* Counter */}
+      <div style={{
+        background: 'rgba(0,4,14,0.85)',
+        border: '1px solid rgba(0,245,255,0.25)',
+        borderRadius: '6px',
+        padding: '5px 10px',
+        backdropFilter: 'blur(8px)',
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: '3px',
+      }}>
+        <span style={{
+          color: '#00f5ff',
+          fontSize: '0.75rem',
+          fontFamily: "'Orbitron',sans-serif",
+          fontWeight: 700,
+          textShadow: '0 0 10px rgba(0,245,255,0.7)',
+        }}>{String(display).padStart(2, '0')}</span>
+        <span style={{
+          color: 'rgba(0,245,255,0.3)',
+          fontSize: '0.5rem',
+          fontFamily: "'Orbitron',sans-serif",
+        }}>/</span>
+        <span style={{
+          color: 'rgba(0,245,255,0.4)',
+          fontSize: '0.5rem',
+          fontFamily: "'Orbitron',sans-serif",
+        }}>{String(numWps).padStart(2, '0')}</span>
+      </div>
+    </div>
+  )
+}
+
+Step 2B — Main App render mein add karo
+Find karo (<ScrollIndicator visible={true} sharedRefs={sharedRefs} /> ke just neeche):
+
+<ScrollIndicator visible={true} sharedRefs={sharedRefs} />
+
+Uske baad add karo:
+
+<WaypointHUD
+  currentWp={currentWp}
+  numWps={numWps}
+  visible={!loaderVisible && numWps > 0}
+/>
+
+Feature 3 — Light-pulse animation on waypoint arrive
+Kya karna hai: Jab bhi camera kisi naye waypoint pe land kare, ek brief radial glow pulse screen pe flash kare (~400ms).
+
+Step 3A — State add karo App component mein
+Find karo existing state declarations (~line 2313):
+
+const [termOpen,    setTermOpen]    = useState(false)
+
+Uske baad add karo:
+
+const [wpFlash,     setWpFlash]     = useState(false)
+const prevWp = useRef(-1)
+
+Step 3B — useEffect add karo (existing state interval ke baad, ~line 2499)
+// Waypoint arrive flash
+useEffect(() => {
+  if (!ready) return
+  if (prevWp.current === currentWp) return
+  if (prevWp.current === -1) { prevWp.current = currentWp; return }
+  prevWp.current = currentWp
+  setWpFlash(true)
+  const t = setTimeout(() => setWpFlash(false), 450)
+  return () => clearTimeout(t)
+}, [currentWp, ready])
+
+Step 3C — Flash overlay JSX add karo (render section mein)
+Find karo (~line 2676, after <Navbar>):
+
+{/* Navigation */}
+<Navbar activeSection={activeNav} onNav={navigateTo} />
+
+Uske baad add karo:
+
+{/* Waypoint arrive pulse */}
+{wpFlash && (
+  <div
+    key={currentWp}
+    style={{
+      position: 'fixed',
+      inset: 0,
+      zIndex: 95,
+      pointerEvents: 'none',
+      background: 'radial-gradient(circle at 50% 60%, rgba(0,245,255,0.1) 0%, transparent 65%)',
+      animation: 'wpArrivePulse 0.45s ease-out forwards',
+    }}
+  />
+)}
+
+Step 3D — CSS keyframe add karo
+Inside the <style>{ block (anywhere before the closing backtick, ~line 2670), add:
+
+@keyframes wpArrivePulse {
+  0%   { opacity: 1; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+✅ Summary — Kahan kya change hota hai
+Feature	Component	Lines approx
+Jump to Highlights	HomePanel props + button + App render	~508, ~592, ~2682
+WaypointHUD	New component + App render	After FillerBar, ~2745
+Light-pulse	State + useEffect + JSX + CSS	~2313, ~2500, ~2677, ~2670
+Koi new dependency install nahi karni — sab kuch existing React + inline CSS se kaam karega.
