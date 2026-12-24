@@ -464,7 +464,44 @@ function Navbar({ activeSection, onNav }) {
           }} onClick={()=>handleNav('contact')}>⚡ HIRE ME</button>
         </div>
       )}
-    </>
+    </nav>
+
+    {/* Mobile dropdown */}
+    {isMobile && menuOpen && (
+      <div style={{
+        position:'fixed', top:'52px', left:0, right:0, zIndex:199,
+        background:'rgba(8,4,4,0.97)',
+        borderBottom:'1px solid rgba(180,20,20,0.3)',
+        backdropFilter:'blur(12px)',
+        padding:'8px 0 12px',
+        animation:'mobileMenuOpen 0.2s ease',
+      }}>
+        {links.map(link=>(
+          <button key={link} onClick={()=>handleNav(link.toLowerCase())} style={{
+            display:'block',width:'100%',
+            background:'none',border:'none',cursor:'pointer',
+            padding:'10px 20px',textAlign:'left',
+            color:activeSection===link.toLowerCase()?'#ffffff':'rgba(255,255,255,0.6)',
+            fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif",
+            letterSpacing:'0.06em',fontWeight:600,
+            borderLeft:activeSection===link.toLowerCase()?'2px solid #cc1a1a':'2px solid transparent',
+            transition:'all 0.15s',
+          }}
+            onMouseEnter={e=>{e.currentTarget.style.color='#fff';e.currentTarget.style.background='rgba(200,20,20,0.08)'}}
+            onMouseLeave={e=>{e.currentTarget.style.color=activeSection===link.toLowerCase()?'#fff':'rgba(255,255,255,0.6)';e.currentTarget.style.background='none'}}
+          >{link}</button>
+        ))}
+        <div style={{height:'1px',background:'rgba(255,255,255,0.06)',margin:'8px 20px'}}/>
+        <button style={{
+          display:'block',margin:'0 16px',width:'calc(100% - 32px)',
+          background:'linear-gradient(135deg,rgba(200,40,40,0.15),rgba(200,40,40,0.05))',
+          border:'1px solid rgba(200,40,40,0.45)',borderRadius:'4px',
+          padding:'9px',color:'rgba(255,255,255,0.8)',fontSize:'0.78rem',
+          fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',cursor:'pointer',
+        }} onClick={()=>handleNav('schedule')}>⚡ ENTER GAMES</button>
+      </div>
+    )}
+  </>
   )
 }
 
