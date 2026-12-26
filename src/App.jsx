@@ -59,14 +59,14 @@ const SCROLL_THRESHOLD = 3
 
 // ─── Portfolio owner info ─────────────────────────────────────────────────
 const OWNER = {
-  name:   'GANPATI RAJ',
-  role1:  'DATA SCIENTIST',
-  role2:  'FULL STACK DEV',
-  tag:    '2ND YEAR B.TECH EE — HIT HALDIA',
-  email:  'ganpatirajt4x@gmail.com',
-  phone:  '+91 9507542854',
-  github: 'github.com/ganpati0123',
-  club:   'taruguardians.club',
+  name:   'DEV KUMAR UPADHYAY',
+  role1:  'AI / ML ENGINEER',
+  role2:  'FULL STACK DEVELOPER',
+  tag:    'B.TECH CSE (AI & ML) — HIT HALDIA',
+  email:  'devkrupadhyay@gmail.com',
+  phone:  '+91 7903392582',
+  github: 'github.com/WAKANDA2000',
+  linkedin:'linkedin.com/in/dev-upadhyay-b44a73322',
 }
 
 function useWindowWidth() {
@@ -158,27 +158,23 @@ function LoadingScreen({ fading }) {
         <div style={{ position:'absolute', inset:'-1px', borderRadius:'50%', background:'#030a12', zIndex:1 }}/>
         {/* outer pulse glow */}
         <div style={{ position:'absolute', inset:'-12px', borderRadius:'50%', border:'1px solid rgba(0,245,255,0.12)', animation:'siOrbitReverse 8s linear infinite', zIndex:0 }}/>
-        {/* photo */}
-        <img
-          src='/ganpati_photo.png'
-          alt='Ganpati Raj'
-          style={{
-            position:'absolute', inset:'3px', borderRadius:'50%',
-            width:'calc(100% - 6px)', height:'calc(100% - 6px)',
-            objectFit:'cover', objectPosition:'center top',
-            zIndex:2,
-            boxShadow:'0 0 32px rgba(0,245,255,0.3)',
-          }}
-        />
+        {/* identity mark */}
+        <div style={{
+          position:'absolute', inset:'3px', borderRadius:'50%', zIndex:2,
+          display:'flex', alignItems:'center', justifyContent:'center',
+          background:'radial-gradient(circle at 35% 30%,rgba(0,245,255,0.28),rgba(3,10,18,0.96) 68%)',
+          color:'#fff', fontSize:'2.1rem', fontWeight:900, letterSpacing:'0.06em',
+          boxShadow:'0 0 32px rgba(0,245,255,0.3)',
+        }}>DU</div>
         {/* subtle scan overlay */}
         <div style={{ position:'absolute', inset:'3px', borderRadius:'50%', background:'linear-gradient(180deg,transparent 55%,rgba(0,245,255,0.07) 100%)', zIndex:3, pointerEvents:'none' }}/>
       </div>
 
       {/* Name */}
-      <div style={{ fontSize:'clamp(2rem,5vw,3.5rem)',fontWeight:900, color:'#fff',letterSpacing:'0.1em', textShadow:'0 0 48px rgba(255,255,255,0.15)', marginBottom:'8px', animation:'titleFlicker 5s ease-in-out infinite' }}>GANPATI RAJ</div>
+      <div style={{ fontSize:'clamp(2rem,5vw,3.5rem)',fontWeight:900, color:'#fff',letterSpacing:'0.1em', textShadow:'0 0 48px rgba(255,255,255,0.15)', marginBottom:'8px', animation:'titleFlicker 5s ease-in-out infinite' }}>DEV KUMAR UPADHYAY</div>
 
       {/* Role */}
-      <div style={{ fontSize:'0.55rem',letterSpacing:'0.32em', background:'linear-gradient(90deg,#00f5ff,#ff0080)', WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent', marginBottom:'52px',fontWeight:700 }}>DATA SCIENTIST · FULL STACK DEV</div>
+      <div style={{ fontSize:'0.55rem',letterSpacing:'0.32em', background:'linear-gradient(90deg,#00f5ff,#ff0080)', WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent', marginBottom:'52px',fontWeight:700 }}>AI/ML · FULL STACK · MEDIA</div>
 
       {/* Progress bar */}
       <div style={{ width:'min(300px,75vw)',marginBottom:'14px' }}>
@@ -325,14 +321,14 @@ function NeonCorners({ color='#00f5ff', size=28, thick=3 }) {
   )
 }
 
-// ─── Riviera Navbar ─────────────────────────────────────────────────────────
+// ─── Portfolio Navbar ────────────────────────────────────────────────────────
 function Navbar({ activeSection, onNav }) {
   const NAV_ITEMS = [
     { key:'home',     label:'HOME'     },
     { key:'about',    label:'ABOUT'    },
     { key:'skills',   label:'SKILLS'   },
     { key:'projects', label:'PROJECTS' },
-    { key:'nasa',     label:'NASA'     },
+    { key:'nasa',     label:'COMMUNITY' },
     { key:'contact',  label:'CONTACT'  },
   ]
   const [menuOpen, setMenuOpen] = useState(false)
@@ -360,13 +356,13 @@ function Navbar({ activeSection, onNav }) {
             display:'flex', alignItems:'center', justifyContent:'center',
             boxShadow:'0 0 18px rgba(0,245,255,0.2)',
           }}>
-            <span style={{ color:'#00f5ff', fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'-0.02em' }}>GR</span>
+            <span style={{ color:'#00f5ff', fontSize:'0.75rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'-0.02em' }}>DU</span>
           </div>
           <span style={{
             color:'#ffffff', fontSize: isMobile ? '0.88rem' : '1rem', fontWeight:700,
             fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
             textShadow:'0 0 16px rgba(0,245,255,0.35)',
-          }}>GANPATI RAJ</span>
+          }}>DEV UPADHYAY</span>
         </div>
 
         {/* Desktop links */}
@@ -464,43 +460,7 @@ function Navbar({ activeSection, onNav }) {
           }} onClick={()=>handleNav('contact')}>⚡ HIRE ME</button>
         </div>
       )}
-    </nav>
 
-    {/* Mobile dropdown */}
-    {isMobile && menuOpen && (
-      <div style={{
-        position:'fixed', top:'52px', left:0, right:0, zIndex:199,
-        background:'rgba(8,4,4,0.97)',
-        borderBottom:'1px solid rgba(180,20,20,0.3)',
-        backdropFilter:'blur(12px)',
-        padding:'8px 0 12px',
-        animation:'mobileMenuOpen 0.2s ease',
-      }}>
-        {links.map(link=>(
-          <button key={link} onClick={()=>handleNav(link.toLowerCase())} style={{
-            display:'block',width:'100%',
-            background:'none',border:'none',cursor:'pointer',
-            padding:'10px 20px',textAlign:'left',
-            color:activeSection===link.toLowerCase()?'#ffffff':'rgba(255,255,255,0.6)',
-            fontSize:'0.85rem',fontFamily:"'Rajdhani',sans-serif",
-            letterSpacing:'0.06em',fontWeight:600,
-            borderLeft:activeSection===link.toLowerCase()?'2px solid #cc1a1a':'2px solid transparent',
-            transition:'all 0.15s',
-          }}
-            onMouseEnter={e=>{e.currentTarget.style.color='#fff';e.currentTarget.style.background='rgba(200,20,20,0.08)'}}
-            onMouseLeave={e=>{e.currentTarget.style.color=activeSection===link.toLowerCase()?'#fff':'rgba(255,255,255,0.6)';e.currentTarget.style.background='none'}}
-          >{link}</button>
-        ))}
-        <div style={{height:'1px',background:'rgba(255,255,255,0.06)',margin:'8px 20px'}}/>
-        <button style={{
-          display:'block',margin:'0 16px',width:'calc(100% - 32px)',
-          background:'linear-gradient(135deg,rgba(200,40,40,0.15),rgba(200,40,40,0.05))',
-          border:'1px solid rgba(200,40,40,0.45)',borderRadius:'4px',
-          padding:'9px',color:'rgba(255,255,255,0.8)',fontSize:'0.78rem',
-          fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.1em',cursor:'pointer',
-        }} onClick={()=>handleNav('schedule')}>⚡ ENTER GAMES</button>
-      </div>
-    )}
   </>
   )
 }
@@ -572,7 +532,7 @@ function CountdownBox({ time, isMobile }) {
 function HomePanel({ visible, onEnter, onJumpToNasa }) {
   const w = useWindowWidth()
   const isMobile = w <= 500
-  const STATS = [['7+','PROJECTS'],['2000+','COMMUNITY'],['NASA','PROGRAM']]
+  const STATS = [['8.09','CGPA'],['2028','GRADUATION'],['4+','EXPERIENCES']]
 
   if (isMobile) return (
     <div style={{
@@ -585,13 +545,13 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
       transform:'translateZ(0)', WebkitTransform:'translateZ(0)', willChange:'transform',
     }}>
       <div style={{ color:'rgba(0,245,255,0.55)', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginBottom:'5px', textAlign:'center' }}>
-        2ND YEAR B.TECH EE — HIT HALDIA
+        B.TECH CSE (AI & ML) — HIT HALDIA
       </div>
       <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'1.5rem', lineHeight:1.0, color:'#ffffff', letterSpacing:'0.06em', textAlign:'center', textShadow:'0 0 28px rgba(0,245,255,0.25)', animation:'titleFlicker 6s ease-in-out infinite', marginBottom:'2px' }}>
-        GANPATI RAJ
+        DEV KUMAR UPADHYAY
       </div>
       <div style={{ color:'rgba(191,249,255,0.88)', fontSize:'0.55rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, textAlign:'center', letterSpacing:'0.04em', marginBottom:'8px' }}>
-        7 Projects Shipped · 2000+ Community Built · NASA Research Contributor
+        Video Editing · AI/ML · Event Leadership
       </div>
       <div style={{ display:'flex', gap:'8px', marginBottom:'10px' }}>
         <button onClick={onEnter} style={{ flex:1, background:'linear-gradient(135deg,rgba(0,245,255,0.2),rgba(0,245,255,0.08))', border:'1.5px solid rgba(0,245,255,0.55)', borderRadius:'5px', padding:'7px 0', color:'#00f5ff', fontSize:'0.42rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em', fontWeight:700, cursor:'pointer', boxShadow:'0 0 18px rgba(0,245,255,0.25)' }}>
@@ -605,7 +565,7 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
       {onJumpToNasa && (
         <div style={{ textAlign:'center', marginBottom:'8px' }}>
           <button onClick={onJumpToNasa} style={{ background:'linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))', border:'1px solid rgba(191,249,255,0.45)', borderRadius:'20px', padding:'5px 14px', color:'#BFF9FF', fontSize:'0.36rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.14em', fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:'6px', boxShadow:'0 0 16px rgba(191,249,255,0.18)', animation:'blinkDot 2.5s ease-in-out infinite' }}>
-            🛸 Jump to NASA Highlight <span style={{ fontSize:'0.3rem', opacity:0.7 }}>→ WP 9</span>
+            ◈ Jump to Community Highlights <span style={{ fontSize:'0.3rem', opacity:0.7 }}>→ WP 9</span>
           </button>
         </div>
       )}
@@ -634,29 +594,29 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
         {/* Tag line */}
         <div style={{ color:'rgba(0,245,255,0.65)', fontSize:'0.6rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.34em', marginBottom:'16px', display:'flex', alignItems:'center', gap:'10px' }}>
           <span style={{ display:'inline-block', width:'38px', height:'1px', background:'rgba(0,245,255,0.4)' }}/>
-          2ND YEAR B.TECH EE — HIT HALDIA
+          B.TECH CSE (AI & ML) — HIT HALDIA
           <span style={{ display:'inline-block', width:'38px', height:'1px', background:'rgba(0,245,255,0.4)' }}/>
         </div>
 
         {/* Name */}
         <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'clamp(2.8rem,5.5vw,5.2rem)', lineHeight:1.0, color:'#ffffff', letterSpacing:'0.05em', textShadow:'0 0 48px rgba(0,245,255,0.18)', marginBottom:'4px', animation:'titleFlicker 6s ease-in-out infinite' }}>
-          GANPATI RAJ
+          DEV KUMAR UPADHYAY
         </div>
 
         {/* Role */}
         <div style={{ fontFamily:"'Orbitron',sans-serif", fontWeight:900, fontSize:'clamp(1.1rem,2.2vw,1.9rem)', lineHeight:1.1, background:'linear-gradient(90deg,#00f5ff,#ff0080,#ffd700)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', letterSpacing:'0.06em', marginBottom:'20px', filter:'drop-shadow(0 0 22px #00f5ff55)' }}>
-          DATA SCIENTIST / FULL STACK DEV
+          AI/ML ENGINEER / FULL STACK DEVELOPER
         </div>
 
         {/* Stat-hook line */}
         <div style={{ color:'rgba(191,249,255,0.9)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.10em', marginBottom:'14px', textShadow:'0 0 14px #00f5ff55' }}>
-          7 Projects Shipped · 2000+ Community Built · NASA Research Contributor
+          Video Editing · AI/ML · Event Leadership
         </div>
 
         {/* Bio */}
         <p style={{ color:'rgba(255,255,255,0.55)', fontSize:'0.88rem', lineHeight:1.8, maxWidth:'440px', marginBottom:'32px', fontFamily:"'Rajdhani',sans-serif" }}>
-          A cross-domain builder — Data Science, full-stack web, and mobile apps, end to end.
-          Ships instead of just studying: 6 production-level apps live, a 2000+ member community built from scratch, and active research with NASA's AI/ML Analysis Working Group.
+          Computer Science student building across AI/ML, web development, media, and community leadership.
+          Combining strong technical fundamentals with hands-on event operations, video production, and team coordination.
         </p>
 
         {/* CTAs */}
@@ -678,7 +638,7 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
               onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 30px rgba(191,249,255,0.45)'; e.currentTarget.style.background='rgba(191,249,255,0.18)' }}
               onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 16px rgba(191,249,255,0.18)'; e.currentTarget.style.background='linear-gradient(135deg,rgba(191,249,255,0.12),rgba(191,249,255,0.04))' }}
             >
-              🛸 Jump to NASA Highlight
+              ◈ Jump to Community Highlights
               <span style={{ fontSize:'0.5rem', opacity:0.7 }}>→ WP 9</span>
             </button>
           </div>
@@ -700,7 +660,7 @@ function HomePanel({ visible, onEnter, onJumpToNasa }) {
         {[
           { label:'GITHUB', href:`https://${OWNER.github}`, color:'#00f5ff' },
           { label:'EMAIL', href:`mailto:${OWNER.email}`, color:'#ff0080' },
-          { label:'COMMUNITY', href:`https://${OWNER.club}`, color:'#ffd700' },
+          { label:'LINKEDIN', href:`https://${OWNER.linkedin}`, color:'#ffd700' },
         ].map(({label,href,color},i)=>(
           <a key={i} href={href} target='_blank' rel='noreferrer' style={{
             color: `${color}99`, fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif",
@@ -1031,7 +991,7 @@ function SectionPanel({ section, visible, scrollsLeft }) {
     education:    { tag:'ACADEMY LOG',             title:'EDUCATION'             },
     skills:       { tag:'TECH ARSENAL',            title:'SKILLS'                },
     experience:   { tag:'MISSION CONTROL',         title:'EXPERIENCE'            },
-    nasa:         { tag:'DEEP SPACE OBSERVATORY',  title:'NASA AWG'              },
+    nasa:         { tag:'COMMUNITY OPERATIONS',       title:'HACKTOBERFEST 2026'   },
     projects1:    { tag:'PROJECT LAB α',           title:'PROJECTS I'            },
     projects2:    { tag:'PROJECT LAB β',           title:'PROJECTS II'           },
     projects3:    { tag:'PROJECT LAB γ',           title:'PROJECTS III'          },
@@ -1248,9 +1208,9 @@ const SectionLabel = ({ children, color='rgba(0,245,255,0.5)' }) => (
 // ─── 1. ABOUT ────────────────────────────────────────────────────────────────
 function AboutContent() {
   const traits = [
-    { icon:'⬡', color:'#00f5ff', glow:'0,245,255', title:'DATA SCIENCE', desc:'Machine learning, EDA, predictive modeling — turning raw data into decisions.' },
-    { icon:'◈', color:'#E8FBFF', glow:'200,240,255', title:'FULL STACK + APP DEV', desc:'End-to-end products: React frontends, Node backends, Flutter mobile apps.' },
-    { icon:'★', color:'#ffd700', glow:'255,215,0', title:'COMMUNITY BUILDER', desc:'Founded GRID — 2000+ developers, students & professionals in one network.' },
+    { icon:'⬡', color:'#00f5ff', glow:'0,245,255', title:'AI & MACHINE LEARNING', desc:'Strong Python, ML, data structures, algorithms, and analytical problem-solving foundation.' },
+    { icon:'◈', color:'#E8FBFF', glow:'200,240,255', title:'WEB DEVELOPMENT', desc:'Building responsive products with ReactJS, NodeJS, HTML, CSS, JavaScript, Git, and GitHub.' },
+    { icon:'★', color:'#ffd700', glow:'255,215,0', title:'LEADERSHIP & MEDIA', desc:'Event organizer, community lead, and video editor using Premiere Pro, After Effects, and CapCut.' },
   ]
   return (
     <div>
@@ -1267,26 +1227,26 @@ function AboutContent() {
               display:'flex', alignItems:'center', justifyContent:'center',
               boxShadow:'0 0 28px rgba(0,245,255,0.2)',
             }}>
-              <span style={{ color:'#00f5ff', fontSize:'1.8rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900 }}>GR</span>
+              <span style={{ color:'#00f5ff', fontSize:'1.8rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900 }}>DU</span>
             </div>
             <div>
-              <div style={{ color:'#ffffff', fontSize:'1.15rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.1em', marginBottom:'4px' }}>GANPATI RAJ</div>
-              <div style={{ color:'rgba(0,245,255,0.65)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em' }}>DATA SCIENTIST · FULL STACK DEV</div>
+              <div style={{ color:'#ffffff', fontSize:'1.15rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.1em', marginBottom:'4px' }}>DEV KUMAR UPADHYAY</div>
+              <div style={{ color:'rgba(0,245,255,0.65)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em' }}>AI/ML · WEB · MEDIA · COMMUNITY</div>
             </div>
           </div>
 
           <p style={{ color:'rgba(255,255,255,0.75)', fontSize:'0.9rem', lineHeight:1.85, fontFamily:"'Rajdhani',sans-serif", marginBottom:'16px', animation:'revealUp 0.4s 0.1s both' }}>
-            A cross-domain builder — Data Science, full-stack web, and mobile apps, end to end.
+            B.Tech CSE (AI & ML) student at Haldia Institute of Technology, combining software, AI, media, and leadership.
           </p>
           <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'0.85rem', lineHeight:1.8, fontFamily:"'Rajdhani',sans-serif", marginBottom:'22px', animation:'revealUp 0.4s 0.15s both' }}>
-            2nd-year B.Tech Electrical Engineering student who ships instead of just studying: 6 production-level apps live, a 2000+ member community built from scratch, and active research with NASA's AI/ML Analysis Working Group.
+            Based in Haldia, West Bengal, with experience in web development, video editing, event organization, team coordination, and community initiatives.
           </p>
 
           <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', animation:'revealUp 0.4s 0.2s both' }}>
             <NeonTag color='#00f5ff'>PYTHON</NeonTag>
             <NeonTag color='#ff0080'>REACT.JS</NeonTag>
-            <NeonTag color='#00ff88'>FLUTTER</NeonTag>
-            <NeonTag color='#ffd700' delay={0.05}>NASA CITIZEN SCIENTIST</NeonTag>
+            <NeonTag color='#00ff88'>AFTER EFFECTS</NeonTag>
+            <NeonTag color='#ffd700' delay={0.05}>EVENT LEADERSHIP</NeonTag>
           </div>
         </div>
 
@@ -1327,23 +1287,23 @@ function EducationContent() {
     {
       period:'2024 – 2028', color:'#00f5ff', glow:'0,245,255',
       institution:'Haldia Institute of Technology', location:'Haldia, West Bengal',
-      degree:'B.Tech — Electrical Engineering',
-      status:'ONGOING', icon:'🎓',
-      detail:'Core courses include circuit theory, microprocessors, control systems — combined with self-driven expertise in data science, ML, and full-stack development.',
+      degree:'B.Tech — Computer Science & Engineering (AI & ML)',
+      status:'ONGOING', icon:'🎓', score:'CGPA 8.09 / 10',
+      detail:'Studying AI/ML alongside core computer science, software development, data structures, and algorithms.',
     },
     {
-      period:'2024', color:'#ff0080', glow:'255,0,128',
-      institution:'SMGK High School', location:'Masaurhi, Patna, Bihar',
-      degree:'Class XII — CBSE', score:'78.6%',
+      period:'2023', color:'#ff0080', glow:'255,0,128',
+      institution:'Chinmaya Vidyalaya Bokaro', location:'Bokaro Steel City, Jharkhand',
+      degree:'Class XII — CBSE', score:'73 / 100',
       status:'COMPLETED', icon:'◈',
-      detail:'Science stream with Physics, Chemistry, Mathematics.',
+      detail:'Completed higher secondary education through CBSE.',
     },
     {
-      period:'2022', color:'#00ff88', glow:'0,255,136',
-      institution:'SMGK High School', location:'Masaurhi, Patna, Bihar',
-      degree:'Class X — CBSE', score:'88.5%',
+      period:'2021', color:'#00ff88', glow:'0,255,136',
+      institution:'Carmel School Madhupur', location:'Madhupur, Jharkhand',
+      degree:'Class X — CISCE', score:'94 / 100',
       status:'COMPLETED', icon:'◈',
-      detail:'Strong academic foundation with distinction in Mathematics and Science.',
+      detail:'Completed secondary education through CISCE with 94 / 100.',
     },
   ]
   return (
@@ -1395,15 +1355,15 @@ function SkillsContent() {
   const panels = [
     {
       title:'CORE LANGUAGES', color:'#00FFA3', glow:'0,255,163', icon:'{ }',
-      skills:['Python','JavaScript','SQL','C / C++'],
+      skills:['C','C++','Java','Python','JavaScript'],
     },
     {
-      title:'DATA SCIENCE STACK', color:'#00FFA3', glow:'0,255,163', icon:'◎',
-      skills:['Pandas','NumPy','Matplotlib','Seaborn','Scikit-learn','Machine Learning','Data Analysis'],
+      title:'WEB & SOFTWARE', color:'#00FFA3', glow:'0,255,163', icon:'◎',
+      skills:['HTML','CSS','ReactJS','NodeJS','Web Development','REST APIs'],
     },
     {
-      title:'FULL-STACK, APP & TOOLS', color:'#00FFA3', glow:'0,255,163', icon:'◈',
-      skills:['React.js','Node.js','Express.js','HTML/CSS','Tailwind CSS','Flutter','Dart','Firebase','MongoDB','MySQL','Git','GitHub','VS Code','Postman','Figma','REST APIs'],
+      title:'TOOLS & DELIVERY', color:'#00FFA3', glow:'0,255,163', icon:'◈',
+      skills:['Git','GitHub','Premiere Pro','After Effects','CapCut','ML','Data Structures','Algorithms'],
     },
   ]
   return (
@@ -1449,7 +1409,7 @@ function SkillsContent() {
       {/* Proficiency note */}
       <div style={{ marginTop:'16px', padding:'10px 16px', border:'1px solid rgba(0,255,163,0.1)', borderRadius:'4px', background:'rgba(0,255,163,0.03)', display:'flex', alignItems:'center', gap:'10px' }}>
         <span style={{ color:'rgba(0,255,163,0.4)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em' }}>◉</span>
-        <span style={{ color:'rgba(255,255,255,0.38)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif" }}>Actively applying these skills across 7 production projects, internships, and NASA-level research.</span>
+        <span style={{ color:'rgba(255,255,255,0.38)', fontSize:'0.72rem', fontFamily:"'Rajdhani',sans-serif" }}>Actively applying these skills across software, media, ML, and community projects.</span>
       </div>
     </div>
   )
@@ -1458,15 +1418,15 @@ function SkillsContent() {
 // ─── 4. EXPERIENCE ───────────────────────────────────────────────────────────
 function ExperienceContent() {
   const bullets = [
-    'Hands-on experience in Python, SQL, Machine Learning, and Data Analysis through real-world, industry-mentored projects.',
-    'Data wrangling, preprocessing, EDA, visualization, and predictive modeling to solve data-driven problems.',
-    'Collaborating with mentors and peers on statistics, ML, and industry-standard data science workflows.',
+    'Created promotional videos, Instagram Reels, and marketing content for ANAV Infra Builders Private Limited.',
+    'Managed social media presence across Instagram and Facebook with consistent, engaging visual communication.',
+    'Used Adobe Premiere Pro, After Effects, and CapCut for professional editing, motion graphics, and delivery.',
   ]
   return (
     <div>
       {/* Hook line */}
       <div style={{ color:'rgba(255,184,0,0.9)', fontSize:'0.78rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:700, letterSpacing:'0.04em', marginBottom:'20px', animation:'revealUp 0.35s 0s both', textShadow:'0 0 14px rgba(255,184,0,0.4)' }}>
-        Not a classroom simulation — live, mentor-guided data science work
+        Freelance media delivery — professional client work and social storytelling
       </div>
       <SectionLabel color='rgba(255,184,0,0.55)'>MISSION CONTROL</SectionLabel>
 
@@ -1485,16 +1445,16 @@ function ExperienceContent() {
           {/* Header */}
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'16px', flexWrap:'wrap', gap:'10px' }}>
             <div>
-              <div style={{ color:'rgba(255,184,0,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ INTERNSHIP</div>
-              <div style={{ color:'#ffffff', fontSize:'1.3rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.08em', marginBottom:'4px' }}>DATA SCIENCE INTERN</div>
-              <div style={{ color:'rgba(255,184,0,0.85)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.1em' }}>SABUDH FOUNDATION</div>
+              <div style={{ color:'rgba(255,184,0,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ PROFESSIONAL EXPERIENCE</div>
+              <div style={{ color:'#ffffff', fontSize:'1.3rem', fontFamily:"'Orbitron',sans-serif", fontWeight:700, letterSpacing:'0.08em', marginBottom:'4px' }}>FREELANCE VIDEO EDITOR</div>
+              <div style={{ color:'rgba(255,184,0,0.85)', fontSize:'0.85rem', fontFamily:"'Rajdhani',sans-serif", fontWeight:600, letterSpacing:'0.1em' }}>ANAV INFRA BUILDERS PRIVATE LIMITED</div>
             </div>
             <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'6px' }}>
               <div style={{ display:'flex', alignItems:'center', gap:'6px', background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.3)', borderRadius:'20px', padding:'4px 12px' }}>
                 <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 8px #00ff88' }}/>
                 <span style={{ color:'#00ff88', fontSize:'0.44rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>ACTIVE</span>
               </div>
-              <span style={{ color:'rgba(255,184,0,0.6)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>JUL 2026 — PRESENT</span>
+              <span style={{ color:'rgba(255,184,0,0.6)', fontSize:'0.52rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.1em' }}>01 SEP 2026 — 30 NOV 2026</span>
             </div>
           </div>
 
@@ -1513,7 +1473,7 @@ function ExperienceContent() {
 
           {/* Tags */}
           <div style={{ display:'flex', flexWrap:'wrap', gap:'6px', marginTop:'18px' }}>
-            {['PYTHON','SQL','MACHINE LEARNING','EDA','DATA VISUALIZATION','PREDICTIVE MODELING'].map((t,i)=>(
+            {['PREMIERE PRO','AFTER EFFECTS','CAPCUT','SOCIAL MEDIA','REELS','MOTION EDITING'].map((t,i)=>(
               <NeonTag key={i} color='#00f5ff' delay={i*0.04}>{t}</NeonTag>
             ))}
           </div>
@@ -1534,9 +1494,9 @@ function ExperienceContent() {
 // ─── 5. NASA ──────────────────────────────────────────────────────────────────
 function NasaContent() {
   const highlights = [
-    { title:'GLOBAL SELECTION', desc:'Selected as a citizen scientist for NASA\'s AI/ML Analysis Working Group — contributing to real AI/ML research alongside a global network of researchers.', icon:'🛰' },
-    { title:'MONTHLY SESSIONS', desc:'Monthly working group sessions: research updates, technical discussions, expert talks.', icon:'◎' },
-    { title:'SUB-GROUP RESEARCH', desc:'Actively contributing to sub-group research initiatives in AI/ML.', icon:'⬡' },
+    { title:'HACKTOBERFEST × VOYAGE', desc:'Hosted Hack Day Haldia × Voyage on October 29, 2026 and contributed to organizing the Hacktoberfest community event.', icon:'◈' },
+    { title:'HACKTOBERFEST × GRID', desc:'Hosted Hack Day Haldia × GRID Community on October 30, 2026, supporting open-source collaboration and the developer community.', icon:'◎' },
+    { title:'OPERATIONS LEAD', desc:'Supported planning and on-ground execution for MLH Hacktoberfest Haldia across a two-day community event.', icon:'⬡' },
   ]
   return (
     <div>
@@ -1553,18 +1513,18 @@ function NasaContent() {
           <div key={i} style={{ position:'absolute', width:'36px', height:'36px', ...s, opacity:0.75 }}/>
         ))}
 
-        {/* NASA emblem */}
-        <div style={{ fontSize:'3.4rem', marginBottom:'12px', filter:'drop-shadow(0 0 28px rgba(191,249,255,0.8))' }}>🛸</div>
-        <div style={{ color:'rgba(191,249,255,0.6)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.4em', marginBottom:'8px' }}>◈ SELECTED ◈</div>
+        {/* Community emblem */}
+        <div style={{ fontSize:'3.4rem', marginBottom:'12px', filter:'drop-shadow(0 0 28px rgba(191,249,255,0.8))' }}>◈</div>
+        <div style={{ color:'rgba(191,249,255,0.6)', fontSize:'0.5rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.4em', marginBottom:'8px' }}>◈ COMMUNITY IMPACT ◈</div>
         <div style={{ color:'#BFF9FF', fontSize:'clamp(1.1rem,2.2vw,1.6rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.1em', textShadow:'0 0 40px rgba(191,249,255,0.8)', marginBottom:'6px', lineHeight:1.25 }}>
-          NASA AI/ML ANALYSIS WORKING GROUP
+          HACKTOBERFEST HALDIA
         </div>
         <div style={{ color:'rgba(191,249,255,0.75)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.18em', marginBottom:'14px' }}>
-          CITIZEN SCIENTIST · NASA CITIZEN SCIENCE PROGRAM
+          EVENT HOST · COMMUNITY ORGANIZER
         </div>
         <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.3)', borderRadius:'20px', padding:'5px 16px' }}>
           <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#00ff88', boxShadow:'0 0 10px #00ff88' }}/>
-          <span style={{ color:'#00ff88', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>ACTIVE — MAR 2026 → PRESENT</span>
+          <span style={{ color:'#00ff88', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>HACKTOBERFEST 2026</span>
         </div>
       </div>
 
@@ -1599,20 +1559,20 @@ function Projects1Content() {
   const projects = [
     {
       color:'#9B5CFF', glow:'155,92,255', num:'01',
-      title:'AI GALLERY APP',
-      subtitle:'on-device intelligence, zero-lag search',
-      stack:['Flutter','Python','TensorFlow','Firebase'],
+      title:'MLVISION',
+      subtitle:'certificate of organization',
+      stack:['Leadership','Event Management','Team Coordination','Project Planning'],
       bullets:[
-        'Engineered an AI-powered gallery app that classifies and organizes images using trained ML models — on-device recognition, smart search, and Firebase-synced cloud storage.',
+        'Contributed to MLVision as an organization team member for the AIML Club at Haldia Institute of Technology.',
       ],
     },
     {
       color:'#9B5CFF', glow:'155,92,255', num:'02',
-      title:'MOBILE VIDEO EDITOR',
-      subtitle:'full editing suite, powered by FFmpeg',
-      stack:['Flutter','FFmpeg','Dart'],
+      title:'PYVERSE',
+      subtitle:'Python workshop · organizer',
+      stack:['Workshop Organization','Python','Communication','Team Coordination'],
       bullets:[
-        'Built a mobile video editor with trimming, merging, filters, effects, and transitions — FFmpeg integrated for advanced processing and export.',
+        'Served as an organizer for PyVerse, contributing to planning, team coordination, management, and successful execution.',
       ],
     },
   ]
@@ -1624,20 +1584,20 @@ function Projects2Content() {
   const projects = [
     {
       color:'#B24BFF', glow:'178,75,255', num:'03',
-      title:'VIDEO STREAMING APP',
-      subtitle:'full-stack platform, built from scratch',
-      stack:['React Native','Node.js','Express.js','MongoDB'],
+      title:'PROMOTIONAL MEDIA',
+      subtitle:'freelance video production',
+      stack:['Premiere Pro','After Effects','CapCut','Social Media'],
       bullets:[
-        'Engineered a full-stack video streaming platform: RESTful APIs for auth, uploads, watch history, and playlists, with MongoDB models tuned for smooth delivery and playback.',
+        'Produced promotional videos, Instagram Reels, marketing content, and visual edits for ANAV Infra Builders Private Limited.',
       ],
     },
     {
       color:'#B24BFF', glow:'178,75,255', num:'04',
-      title:'BANKING APP',
-      subtitle:'secure by design',
-      stack:['Flutter','Node.js','MySQL','JWT'],
+      title:'AIML CLUB MEDIA',
+      subtitle:'video editor · present',
+      stack:['Video Editing','Event Highlights','Reels','Digital Outreach'],
       bullets:[
-        'Built a secure banking application with JWT authentication, real-time money transfers, and transaction history — MySQL schema engineered for data integrity.',
+        'Creates promotional visuals, event highlights, and social media content to enhance club outreach and digital presence.',
       ],
     },
   ]
@@ -1649,29 +1609,38 @@ function Projects3Content() {
   const projects = [
     {
       color:'#FF4FD8', glow:'255,79,216', num:'05',
-      title:'APP BROWSER',
-      subtitle:'fast, private, multi-tab',
-      stack:['Flutter','Dart'],
+      title:'HACKTOBERFEST × VOYAGE',
+      subtitle:'Hack Day Haldia · event host',
+      stack:['Event Hosting','Open Source','Community','Coordination'],
       bullets:[
-        'Built a lightweight browser with multi-tab support, bookmarks, history, and incognito mode.',
+        'Hosted the October 29, 2026 Hacktoberfest Hack Day Haldia × Voyage event and received a Certificate of Appreciation.',
       ],
     },
     {
       color:'#FF4FD8', glow:'255,79,216', num:'06',
-      title:'DATING APP',
-      subtitle:'real-time, location-aware',
-      stack:['Flutter','Node.js','MongoDB','Socket.io'],
+      title:'HACKTOBERFEST × GRID',
+      subtitle:'Hack Day Haldia · event host',
+      stack:['Event Hosting','Developer Community','Open Source','Operations'],
       bullets:[
-        'Built a real-time dating app with live matching, Socket.io-powered chat, and geolocation features.',
+        'Hosted the October 30, 2026 Hack Day Haldia × GRID Community event and supported the open-source developer community.',
       ],
     },
     {
       color:'#FF4FD8', glow:'255,79,216', num:'07',
-      title:'TARUGUARDIANS CLUB WEBSITE',
-      subtitle:'live and running',
-      stack:['React.js','Tailwind CSS','Firebase'],
+      title:'MLH HACKTOBERFEST',
+      subtitle:'operations lead · two-day event',
+      stack:['Event Operations','Planning','On-ground Coordination','Community'],
       bullets:[
-        'Designed and shipped the official club website — responsive UI, dynamic content, smooth UX.',
+        'Supported planning and on-ground execution for the two-day MLH Hacktoberfest Haldia event.',
+      ],
+    },
+    {
+      color:'#FF4FD8', glow:'255,79,216', num:'08',
+      title:'PROMPTWAR',
+      subtitle:'event organizer',
+      stack:['Event Organization','Coordination','Community'],
+      bullets:[
+        'Contributed to event planning and coordination as an organizer.',
       ],
     },
   ]
@@ -1739,9 +1708,9 @@ function ProjectList({ projects, offset, accentColor }) {
 // ─── 9. LEADERSHIP ───────────────────────────────────────────────────────────
 function LeadershipContent() {
   const bullets = [
-    'Founded and grew a community of 2000+ working professionals, developers, and students.',
-    'Organized webinars, technical discussions, and networking events for the community.',
-    'Built and maintained an active, engaged network across multiple platforms.',
+    'Supports community management, team coordination, and student-focused initiatives.',
+    'Coordinates event planning, operations, workshop organization, and on-ground execution.',
+    'Contributes to the AIML Club, GRID Community, and MLH Hacktoberfest Haldia.',
   ]
   return (
     <div>
@@ -1758,9 +1727,9 @@ function LeadershipContent() {
         <div style={{ padding:'26px 30px' }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'20px', flexWrap:'wrap', gap:'12px' }}>
             <div>
-              <div style={{ color:'rgba(255,107,53,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ FOUNDER & COMMUNITY LEAD</div>
-              <div style={{ color:'#ffffff', fontSize:'1.6rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.12em', textShadow:'0 0 22px rgba(255,107,53,0.4)', marginBottom:'4px' }}>GRID</div>
-              <div style={{ color:'rgba(255,107,53,0.75)', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>MAY 2026 — PRESENT</div>
+              <div style={{ color:'rgba(255,107,53,0.55)', fontSize:'0.48rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.24em', marginBottom:'6px' }}>◈ MANAGEMENT & COMMUNITY</div>
+              <div style={{ color:'#ffffff', fontSize:'1.6rem', fontFamily:"'Orbitron',sans-serif", fontWeight:900, letterSpacing:'0.12em', textShadow:'0 0 22px rgba(255,107,53,0.4)', marginBottom:'4px' }}>GRID COMMUNITY</div>
+              <div style={{ color:'rgba(255,107,53,0.75)', fontSize:'0.58rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.12em' }}>MANAGEMENT LEAD · PRESENT</div>
             </div>
             <div style={{ textAlign:'right' }}>
               <div style={{ display:'flex', alignItems:'center', gap:'6px', justifyContent:'flex-end' }}>
@@ -1772,9 +1741,9 @@ function LeadershipContent() {
 
           {/* 2000+ MEMBERS hero metric — center, glowing */}
           <div style={{ textAlign:'center', padding:'24px 20px', borderRadius:'10px', border:'1.5px solid rgba(255,107,53,0.25)', background:'linear-gradient(160deg,rgba(255,107,53,0.06),rgba(0,0,0,0.7))', marginBottom:'22px' }}>
-            <div style={{ color:'#FF6B35', fontSize:'clamp(2.8rem,5vw,4rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:'0 0 50px rgba(255,107,53,0.7)', lineHeight:1, letterSpacing:'0.04em' }}>2000+</div>
-            <div style={{ color:'rgba(255,107,53,0.9)', fontSize:'0.65rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginTop:'8px', fontWeight:700 }}>MEMBERS — BUILT FROM ZERO</div>
-            <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.6rem', fontFamily:"'Rajdhani',sans-serif", marginTop:'6px' }}>WORKING PROFESSIONALS · DEVELOPERS · STUDENTS</div>
+            <div style={{ color:'#FF6B35', fontSize:'clamp(2.8rem,5vw,4rem)', fontFamily:"'Orbitron',sans-serif", fontWeight:900, textShadow:'0 0 50px rgba(255,107,53,0.7)', lineHeight:1, letterSpacing:'0.04em' }}>LEAD</div>
+            <div style={{ color:'rgba(255,107,53,0.9)', fontSize:'0.65rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.28em', marginTop:'8px', fontWeight:700 }}>COMMUNITY MANAGEMENT</div>
+            <div style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.6rem', fontFamily:"'Rajdhani',sans-serif", marginTop:'6px' }}>COORDINATION · STUDENT INITIATIVES · TEAM SUPPORT</div>
           </div>
 
           {/* Bullets */}
@@ -1795,10 +1764,10 @@ function LeadershipContent() {
 // ─── 10. ACHIEVEMENTS ────────────────────────────────────────────────────────
 function AchievementsContent() {
   const plaques = [
-    { val:'06',    label:'Production apps shipped',                   color:'#FFD700', glow:'255,215,0'  },
-    { val:'01',    label:'Full-stack platform, live in production',   color:'#FFD700', glow:'255,215,0'  },
-    { val:'2000+', label:'Community built from the ground up',        color:'#FFD700', glow:'255,215,0'  },
-    { val:'∞',     label:'Hackathons & tech events, consistently active', color:'#FFD700', glow:'255,215,0' },
+    { val:'2×',    label:'Hacktoberfest Hack Day Haldia host',        color:'#FFD700', glow:'255,215,0' },
+    { val:'3',     label:'Community certificates and certifications',  color:'#FFD700', glow:'255,215,0' },
+    { val:'2026',  label:'Hacktoberfest event operations',             color:'#FFD700', glow:'255,215,0' },
+    { val:'4+',    label:'Roles across media, community, and tech',    color:'#FFD700', glow:'255,215,0' },
   ]
   return (
     <div>
@@ -1838,10 +1807,10 @@ function AchievementsContent() {
 // ─── 11. CONTACT ─────────────────────────────────────────────────────────────
 function ContactContent() {
   const links = [
-    { icon:'☎', label:'PHONE',  value:'9507542854',             href:`tel:+919507542854`,           color:'#00F0FF', glow:'0,240,255',   desc:'Available between 10 AM – 8 PM IST' },
+    { icon:'☎', label:'PHONE',  value:OWNER.phone,              href:`tel:${OWNER.phone.replace(/\s/g,'')}`, color:'#00F0FF', glow:'0,240,255', desc:'Available for opportunities and collaborations' },
     { icon:'✉', label:'EMAIL',  value:OWNER.email,              href:`mailto:${OWNER.email}`,       color:'#00F0FF', glow:'0,240,255',   desc:'Response within 24 hours' },
     { icon:'⌥', label:'GITHUB', value:OWNER.github,             href:`https://${OWNER.github}`,    color:'#00F0FF', glow:'0,240,255',   desc:'Open source projects and code repositories' },
-    { icon:'◎', label:'WEB',    value:OWNER.club,               href:`https://${OWNER.club}`,      color:'#00F0FF', glow:'0,240,255',   desc:'TaruGuardians Club — official website' },
+    { icon:'◎', label:'LINKEDIN', value:OWNER.linkedin,         href:`https://${OWNER.linkedin}`,  color:'#00F0FF', glow:'0,240,255',   desc:'Professional profile and experience' },
   ]
   return (
     <div>
@@ -1879,14 +1848,14 @@ function ContactContent() {
 
       {/* CTAs */}
       <div style={{ display:'flex', gap:'14px', justifyContent:'center', flexWrap:'wrap', marginBottom:'18px', animation:'revealUp 0.4s 0.5s both' }}>
-        <a href='/Ganpati_Raj_Resume.pdf' download='Ganpati_Raj_Resume.pdf' style={{
+        <a href='/Dev_Kumar_Upadhyay_Resume.pdf' download='Dev_Kumar_Upadhyay_Resume.pdf' style={{
           background:'linear-gradient(135deg,rgba(0,240,255,0.15),rgba(0,240,255,0.05))',
           border:'1.5px solid rgba(0,240,255,0.5)', borderRadius:'6px', padding:'12px 28px',
           color:'#00F0FF', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
           fontWeight:700, cursor:'pointer', textDecoration:'none', display:'inline-block',
           boxShadow:'0 0 20px rgba(0,240,255,0.2)',
         }}>[ Download Resume ]</a>
-        <a href='https://wa.me/919507542854' target='_blank' rel='noreferrer' style={{
+        <a href='https://wa.me/917903392582' target='_blank' rel='noreferrer' style={{
           background:'transparent',
           border:'1.5px solid rgba(0,240,255,0.35)', borderRadius:'6px', padding:'12px 28px',
           color:'rgba(0,240,255,0.8)', fontSize:'0.68rem', fontFamily:"'Orbitron',sans-serif", letterSpacing:'0.16em',
@@ -1947,9 +1916,9 @@ const CHALLENGES = [
     id:6,wp:6,fn:'countVowels',
     title:'COUNT VOWELS',tag:'STRINGS',difficulty:'EASY',diffColor:'#00ff88',
     desc:'Count vowels (a,e,i,o,u) in a string. Case-insensitive.',
-    examples:['countVowels("riviera")  →  4','countVowels("HELLO")    →  2'],
+    examples:['countVowels("portfolio")  →  4','countVowels("HELLO")    →  2'],
     starter:`function countVowels(s) {\n  // write your solution here\n  \n}`,
-    validate(code){const fn=new Function(code+'\nreturn countVowels;')();if(fn('riviera')!==4)throw new Error("countVowels('riviera') → expected 4");if(fn('hello')!==2)throw new Error("countVowels('hello') → expected 2");if(fn('AEIOU')!==5)throw new Error("countVowels('AEIOU') → expected 5")},
+    validate(code){const fn=new Function(code+'\nreturn countVowels;')();if(fn('portfolio')!==4)throw new Error("countVowels('portfolio') → expected 4");if(fn('hello')!==2)throw new Error("countVowels('hello') → expected 2");if(fn('AEIOU')!==5)throw new Error("countVowels('AEIOU') → expected 5")},
   },
   {
     id:7,wp:7,fn:'factorial',
@@ -2009,7 +1978,7 @@ function TerminalBar({ onClick }) {
         <div style={{width:'10px',height:'10px',borderRadius:'50%',background:'#27c93f',boxShadow:'0 0 5px #27c93f99'}}/>
       </div>
       <div style={{width:'1px',height:'18px',background:'rgba(0,245,255,0.18)',flexShrink:0}}/>
-      <span style={{color:'rgba(0,245,255,0.5)',fontSize:'12px',fontFamily:"'JetBrains Mono',Consolas,monospace"}}>ganpati@portfolio:~$</span>
+      <span style={{color:'rgba(0,245,255,0.5)',fontSize:'12px',fontFamily:"'JetBrains Mono',Consolas,monospace"}}>dev@portfolio:~$</span>
       <span style={{color:'#e6edf3',fontSize:'12px',fontFamily:"'JetBrains Mono',Consolas,monospace"}}> ./dsa_challenges.sh</span>
       <span style={{
         color:'#00f5ff',fontSize:'14px',
@@ -2132,7 +2101,7 @@ function CodingTerminal({ open, onSolve }) {
         </div>
         <div style={{flex:1,display:'flex',justifyContent:'center'}}>
           <span style={{color:C.dim,fontSize:'12px',letterSpacing:'0.02em'}}>
-            ganpati@portfolio — ~/challenges/q{String(currentQ+1).padStart(2,'0')}_{challenge.fn}.js
+            dev@portfolio — ~/challenges/q{String(currentQ+1).padStart(2,'0')}_{challenge.fn}.js
           </span>
         </div>
         <div style={{
@@ -2202,7 +2171,7 @@ function CodingTerminal({ open, onSolve }) {
           </div>
 
           <div style={{height:'6px'}}/>
-          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>RIVIERA_2026</div>
+          <div style={{padding:'5px 0 2px 14px',color:'#8b949e',fontSize:'10px',letterSpacing:'0.05em'}}>DEV_PORTFOLIO_2026</div>
           <div style={{padding:'3px 8px 3px 14px',display:'flex',alignItems:'center',gap:'5px',color:'#8b949e',cursor:'default',fontSize:'11px'}}>
             <span>▼</span><span>📁</span><span>challenges</span>
           </div>
@@ -2372,7 +2341,7 @@ function CodingTerminal({ open, onSolve }) {
         display:'flex',alignItems:'center',padding:'0 12px',gap:'16px',
         flexShrink:0,userSelect:'none',
       }}>
-        <span style={{color:C.accent,fontSize:'11px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◈ RIVIERA FEST 2026</span>
+        <span style={{color:C.accent,fontSize:'11px',fontFamily:"'Orbitron',sans-serif",letterSpacing:'0.08em'}}>◈ DEV KUMAR UPADHYAY</span>
         <div style={{display:'flex',gap:'3px',alignItems:'center'}}>
           <span style={{color:'#27c93f',fontSize:'10px'}}>◉</span>
           <span style={{color:C.dim,fontSize:'11px'}}>main</span>
